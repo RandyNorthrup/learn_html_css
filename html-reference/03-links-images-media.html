@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Reference: Links, Images & Media</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .tag-name { font-family: 'Courier New', monospace; font-size: 1.3em; color: #e44d26; font-weight: bold; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #e44d26; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        .placeholder-img { background: #ddd; display: flex; align-items: center; justify-content: center; color: #666; font-size: 14px; border: 2px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<h1>🔗 HTML Reference: Links, Images & Media</h1>
+
+<div class="nav-links">
+    <a href="02-text-content.html">← Text Content</a>
+    <a href="04-lists-and-tables.html">Lists & Tables →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>Links: &lt;a&gt; (Anchor Element)</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;a&gt;</div>
+    <p><strong>What it does:</strong> Creates a hyperlink — clickable text or content that takes you to another page, file, or location.</p>
+    <p><strong>Why it's needed:</strong> Links are the foundation of the web. Without them, every page would be an isolated dead end.</p>
+
+    <h3>Basic Links</h3>
+    <div class="code-block"><span class="comment">&lt;!-- Link to another website (external) --&gt;</span>
+&lt;a href="https://www.mozilla.org"&gt;Visit Mozilla&lt;/a&gt;
+
+<span class="comment">&lt;!-- Link to a page on your own site (relative path) --&gt;</span>
+&lt;a href="about.html"&gt;About Us&lt;/a&gt;
+&lt;a href="pages/contact.html"&gt;Contact&lt;/a&gt;
+&lt;a href="../index.html"&gt;Back to Home&lt;/a&gt;
+
+<span class="comment">&lt;!-- Link that opens in a new tab --&gt;</span>
+&lt;a href="https://www.mozilla.org" target="_blank" rel="noopener noreferrer"&gt;
+    Visit Mozilla (opens in new tab)
+&lt;/a&gt;</div>
+
+    <div class="why-box">💡 <strong>Why <code>rel="noopener noreferrer"</code>?</strong> When using <code>target="_blank"</code>, always add this attribute. It prevents the new page from being able to access your page (a security concern) and improves performance.</div>
+
+    <h3>Link Types</h3>
+    <div class="code-block"><span class="comment">&lt;!-- Email link --&gt;</span>
+&lt;a href="mailto:info@coffeecorner.com"&gt;Email Us&lt;/a&gt;
+&lt;a href="mailto:info@coffeecorner.com?subject=Hello&amp;body=I have a question"&gt;
+    Email with subject
+&lt;/a&gt;
+
+<span class="comment">&lt;!-- Phone link (great for mobile!) --&gt;</span>
+&lt;a href="tel:+15551234567"&gt;Call (555) 123-4567&lt;/a&gt;
+
+<span class="comment">&lt;!-- Download link --&gt;</span>
+&lt;a href="files/menu.pdf" download&gt;Download Our Menu (PDF)&lt;/a&gt;
+
+<span class="comment">&lt;!-- Link to a specific section on the SAME page --&gt;</span>
+&lt;a href="#contact-section"&gt;Jump to Contact Info&lt;/a&gt;
+...
+&lt;section id="contact-section"&gt;
+    &lt;h2&gt;Contact Us&lt;/h2&gt;
+&lt;/section&gt;
+
+<span class="comment">&lt;!-- Link to a section on ANOTHER page --&gt;</span>
+&lt;a href="about.html#our-team"&gt;Meet Our Team&lt;/a&gt;</div>
+
+    <h3>Link Attributes</h3>
+    <table>
+        <tr><th>Attribute</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td><code>href</code></td><td>The URL or destination</td><td><code>"about.html"</code>, <code>"https://..."</code></td></tr>
+        <tr><td><code>target</code></td><td>Where to open the link</td><td><code>"_blank"</code> (new tab), <code>"_self"</code> (same tab, default)</td></tr>
+        <tr><td><code>rel</code></td><td>Relationship to linked page</td><td><code>"noopener noreferrer"</code>, <code>"nofollow"</code></td></tr>
+        <tr><td><code>download</code></td><td>Download instead of navigate</td><td><code>download</code> or <code>download="filename.pdf"</code></td></tr>
+        <tr><td><code>title</code></td><td>Tooltip text on hover</td><td><code>"Click to read more"</code></td></tr>
+    </table>
+
+    <div class="do-box">✅ <strong>DO:</strong>
+        <br>• Write descriptive link text: <code>&lt;a href="..."&gt;Read the full report&lt;/a&gt;</code>
+        <br>• Use relative paths for your own pages: <code>href="about.html"</code>
+        <br>• Use <code>tel:</code> links for phone numbers (especially on mobile sites)
+    </div>
+    <div class="dont-box">❌ <strong>DON'T:</strong>
+        <br>• Don't use "click here" as link text: <code>&lt;a href="..."&gt;click here&lt;/a&gt;</code> — screen readers can't tell what the link is about
+        <br>• Don't link to <code>javascript:void(0)</code> — use a <code>&lt;button&gt;</code> for actions
+        <br>• Don't make everything open in a new tab — only external links
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Images: &lt;img&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;img&gt;</div>
+    <p><strong>What it does:</strong> Embeds an image in the page. It's a self-closing tag (no closing tag needed).</p>
+    <p><strong>Why it's needed:</strong> Displays photos, illustrations, icons, and graphics on your page.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Basic image --&gt;</span>
+&lt;img src="images/coffee-cup.jpg" alt="A steaming cup of cappuccino on a wooden table"&gt;
+
+<span class="comment">&lt;!-- Image with width and height (prevents layout shift while loading) --&gt;</span>
+&lt;img src="images/coffee-cup.jpg"
+     alt="A steaming cup of cappuccino on a wooden table"
+     width="600"
+     height="400"&gt;
+
+<span class="comment">&lt;!-- Image with lazy loading (loads only when scrolled into view) --&gt;</span>
+&lt;img src="images/coffee-cup.jpg"
+     alt="A steaming cup of cappuccino"
+     loading="lazy"
+     width="600"
+     height="400"&gt;</div>
+
+    <h3>Image Attributes</h3>
+    <table>
+        <tr><th>Attribute</th><th>Purpose</th><th>Required?</th></tr>
+        <tr><td><code>src</code></td><td>Path or URL to the image file</td><td>Yes</td></tr>
+        <tr><td><code>alt</code></td><td>Text description (for screen readers and broken images)</td><td>Yes (always!)</td></tr>
+        <tr><td><code>width</code></td><td>Width in pixels (prevents layout shift)</td><td>Recommended</td></tr>
+        <tr><td><code>height</code></td><td>Height in pixels (prevents layout shift)</td><td>Recommended</td></tr>
+        <tr><td><code>loading</code></td><td><code>"lazy"</code> = load when visible, <code>"eager"</code> = load immediately</td><td>Optional</td></tr>
+    </table>
+
+    <div class="why-box">💡 <strong>Why alt text matters SO much:</strong>
+        <br>• <strong>Accessibility:</strong> Screen readers read it aloud to blind users
+        <br>• <strong>SEO:</strong> Search engines use it to understand images
+        <br>• <strong>Broken images:</strong> If the image fails to load, the alt text appears instead
+        <br>• It's also the law in many countries (accessibility requirements)
+    </div>
+
+    <h3>How to Write Good Alt Text</h3>
+    <div class="code-block"><span class="comment">&lt;!-- GOOD: Describes what's in the image --&gt;</span>
+&lt;img src="team.jpg" alt="Five team members standing in front of the office, smiling"&gt;
+
+<span class="comment">&lt;!-- GOOD: For decorative images that add no information, use empty alt --&gt;</span>
+&lt;img src="decorative-border.png" alt=""&gt;
+
+<span class="comment">&lt;!-- BAD: Too vague --&gt;</span>
+&lt;img src="team.jpg" alt="image"&gt;
+&lt;img src="team.jpg" alt="photo"&gt;
+
+<span class="comment">&lt;!-- BAD: Redundant (screen readers already say "image") --&gt;</span>
+&lt;img src="team.jpg" alt="Image of the team"&gt;
+
+<span class="comment">&lt;!-- BAD: Missing entirely --&gt;</span>
+&lt;img src="team.jpg"&gt;</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Figure and Caption: &lt;figure&gt; &lt;figcaption&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;figure&gt; and &lt;figcaption&gt;</div>
+    <p><strong>What it does:</strong> Groups an image (or other content) with a visible caption. The <code>&lt;figure&gt;</code> is the container, <code>&lt;figcaption&gt;</code> is the caption.</p>
+    <p><strong>Why it's needed:</strong> Properly associates a caption with the image — for accessibility and SEO.</p>
+
+    <div class="code-block">&lt;figure&gt;
+    &lt;img src="images/latte-art.jpg"
+         alt="A latte with a rosetta pattern in milk foam"
+         width="500" height="350"&gt;
+    &lt;figcaption&gt;A barista's rosetta latte art, crafted with steamed milk.&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+<span class="comment">&lt;!-- figure can also wrap code blocks, diagrams, charts, etc. --&gt;</span>
+&lt;figure&gt;
+    &lt;pre&gt;&lt;code&gt;
+    const greeting = "Hello!";
+    console.log(greeting);
+    &lt;/code&gt;&lt;/pre&gt;
+    &lt;figcaption&gt;Example: A simple JavaScript greeting.&lt;/figcaption&gt;
+&lt;/figure&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <figure style="margin: 10px 0;">
+            <div class="placeholder-img" style="width: 300px; height: 200px;">[ latte-art.jpg ]</div>
+            <figcaption style="font-style: italic; color: #666; margin-top: 5px;">A barista's rosetta latte art, crafted with steamed milk.</figcaption>
+        </figure>
+    </div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use <code>&lt;figure&gt;</code> when an image needs a visible caption. The caption provides additional context beyond the alt text.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't wrap every image in a figure — only when a caption is useful. A hero banner image doesn't need a figure/figcaption.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Responsive Images: &lt;picture&gt; and srcset</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;picture&gt; and srcset</div>
+    <p><strong>What they do:</strong> Serve different images based on screen size, resolution, or format. This is key for performance — don't send a 4000px image to a phone screen.</p>
+
+    <h3>srcset (different sizes of the same image)</h3>
+    <div class="code-block"><span class="comment">&lt;!-- Browser picks the best size based on screen width --&gt;</span>
+&lt;img src="images/hero-800.jpg"
+     srcset="images/hero-400.jpg 400w,
+             images/hero-800.jpg 800w,
+             images/hero-1200.jpg 1200w"
+     sizes="(max-width: 600px) 400px,
+            (max-width: 1000px) 800px,
+            1200px"
+     alt="Coffee shop interior with exposed brick walls"&gt;</div>
+
+    <div class="why-box">💡 <strong>How srcset works:</strong>
+        <br>• <code>400w</code> means "this image is 400 pixels wide"
+        <br>• <code>sizes</code> tells the browser how wide the image will be displayed at each screen size
+        <br>• The browser then picks the best image to download — saving bandwidth on mobile!
+    </div>
+
+    <h3>&lt;picture&gt; (different images for different situations)</h3>
+    <div class="code-block"><span class="comment">&lt;!-- Different crop for mobile vs desktop --&gt;</span>
+&lt;picture&gt;
+    <span class="comment">&lt;!-- On small screens, use a square cropped version --&gt;</span>
+    &lt;source media="(max-width: 600px)" srcset="images/hero-square.jpg"&gt;
+
+    <span class="comment">&lt;!-- On medium screens, use a 4:3 crop --&gt;</span>
+    &lt;source media="(max-width: 1000px)" srcset="images/hero-medium.jpg"&gt;
+
+    <span class="comment">&lt;!-- Default (large screens) --&gt;</span>
+    &lt;img src="images/hero-wide.jpg" alt="Coffee shop storefront panorama"&gt;
+&lt;/picture&gt;
+
+<span class="comment">&lt;!-- Serve modern formats with fallback --&gt;</span>
+&lt;picture&gt;
+    &lt;source srcset="images/hero.avif" type="image/avif"&gt;
+    &lt;source srcset="images/hero.webp" type="image/webp"&gt;
+    &lt;img src="images/hero.jpg" alt="Coffee shop storefront"&gt;
+&lt;/picture&gt;</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Video: &lt;video&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;video&gt;</div>
+    <p><strong>What it does:</strong> Embeds a video player directly in your page.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Basic video with controls --&gt;</span>
+&lt;video src="videos/coffee-making.mp4" controls width="640" height="360"&gt;
+    Your browser does not support the video tag.
+&lt;/video&gt;
+
+<span class="comment">&lt;!-- Video with multiple formats and poster image --&gt;</span>
+&lt;video controls width="640" height="360"
+       poster="images/video-thumbnail.jpg"&gt;
+    &lt;source src="videos/coffee-making.webm" type="video/webm"&gt;
+    &lt;source src="videos/coffee-making.mp4" type="video/mp4"&gt;
+    &lt;p&gt;Your browser doesn't support HTML video.
+       &lt;a href="videos/coffee-making.mp4"&gt;Download the video&lt;/a&gt;.&lt;/p&gt;
+&lt;/video&gt;
+
+<span class="comment">&lt;!-- Autoplay muted loop (for background videos) --&gt;</span>
+&lt;video autoplay muted loop playsinline width="100%"&gt;
+    &lt;source src="videos/background.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</div>
+
+    <h3>Video Attributes</h3>
+    <table>
+        <tr><th>Attribute</th><th>Purpose</th></tr>
+        <tr><td><code>controls</code></td><td>Show play/pause/volume buttons</td></tr>
+        <tr><td><code>autoplay</code></td><td>Start playing automatically (must be <code>muted</code> too)</td></tr>
+        <tr><td><code>muted</code></td><td>Start with no sound</td></tr>
+        <tr><td><code>loop</code></td><td>Restart when finished</td></tr>
+        <tr><td><code>poster</code></td><td>Image shown before the video plays</td></tr>
+        <tr><td><code>playsinline</code></td><td>Play inline on mobile (not fullscreen)</td></tr>
+        <tr><td><code>preload</code></td><td><code>"none"</code>, <code>"metadata"</code>, or <code>"auto"</code></td></tr>
+    </table>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong> Never autoplay video with sound — it's the most annoying thing on the web. Browsers actually block it now. Autoplay only works if the video is muted.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Audio: &lt;audio&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;audio&gt;</div>
+    <p><strong>What it does:</strong> Embeds an audio player.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Basic audio player --&gt;</span>
+&lt;audio controls&gt;
+    &lt;source src="audio/podcast-ep1.mp3" type="audio/mpeg"&gt;
+    &lt;source src="audio/podcast-ep1.ogg" type="audio/ogg"&gt;
+    Your browser does not support the audio element.
+&lt;/audio&gt;
+
+<span class="comment">&lt;!-- Podcast player example --&gt;</span>
+&lt;figure&gt;
+    &lt;figcaption&gt;Episode 1: The History of Espresso&lt;/figcaption&gt;
+    &lt;audio controls src="audio/ep1-espresso-history.mp3"&gt;&lt;/audio&gt;
+&lt;/figure&gt;</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Embedded Content: &lt;iframe&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;iframe&gt;</div>
+    <p><strong>What it does:</strong> Embeds another HTML page within your page. Commonly used for YouTube videos, Google Maps, and other third-party content.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Embed a YouTube video --&gt;</span>
+&lt;iframe width="560" height="315"
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+        title="Video title for accessibility"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
+        allowfullscreen&gt;
+&lt;/iframe&gt;
+
+<span class="comment">&lt;!-- Embed Google Maps --&gt;</span>
+&lt;iframe src="https://www.google.com/maps/embed?pb=..."
+        width="600" height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        title="Map showing our cafe location"&gt;
+&lt;/iframe&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong>
+        <br>• Always include a <code>title</code> attribute for accessibility
+        <br>• Use <code>loading="lazy"</code> for iframes below the fold
+        <br>• Set explicit <code>width</code> and <code>height</code>
+    </div>
+    <div class="dont-box">❌ <strong>DON'T:</strong>
+        <br>• Don't embed untrusted content in iframes — it can be a security risk
+        <br>• Don't use iframes for content that should be part of your page
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>SVG (Scalable Vector Graphics)</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;svg&gt;</div>
+    <p><strong>What it does:</strong> Displays vector graphics directly in HTML. Unlike JPG/PNG, SVGs scale perfectly to any size without getting blurry.</p>
+    <p><strong>When to use:</strong> Icons, logos, simple illustrations, charts, decorative shapes.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Inline SVG — a simple circle --&gt;</span>
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+    &lt;circle cx="50" cy="50" r="40" fill="#e44d26" /&gt;
+&lt;/svg&gt;
+
+<span class="comment">&lt;!-- SVG as an image file --&gt;</span>
+&lt;img src="images/logo.svg" alt="Company Logo" width="200" height="60"&gt;
+
+<span class="comment">&lt;!-- Inline SVG — a coffee cup icon --&gt;</span>
+&lt;svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
+    &lt;path d="M18 8h1a4 4 0 0 1 0 8h-1" /&gt;
+    &lt;path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /&gt;
+    &lt;line x1="6" y1="1" x2="6" y2="4" /&gt;
+    &lt;line x1="10" y1="1" x2="10" y2="4" /&gt;
+    &lt;line x1="14" y1="1" x2="14" y2="4" /&gt;
+&lt;/svg&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How inline SVG renders:</div>
+        <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="#e44d26" />
+        </svg>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+            <line x1="6" y1="1" x2="6" y2="4" />
+            <line x1="10" y1="1" x2="10" y2="4" />
+            <line x1="14" y1="1" x2="14" y2="4" />
+        </svg>
+    </div>
+
+    <div class="why-box">💡 <strong>SVG vs PNG/JPG:</strong>
+        <br>• SVG is perfect for: icons, logos, simple graphics — they scale to any size
+        <br>• PNG/JPG is better for: photographs, complex images with many colors
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Canvas: &lt;canvas&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;canvas&gt;</div>
+    <p><strong>What it does:</strong> Provides a drawable surface controlled by JavaScript. Used for games, data visualizations, image manipulation.</p>
+    <p><strong>When to use:</strong> Dynamic graphics, charts, games, animations that can't be done with CSS alone.</p>
+
+    <div class="code-block">&lt;canvas id="myChart" width="400" height="200"&gt;
+    Your browser does not support the canvas element.
+&lt;/canvas&gt;
+
+&lt;script&gt;
+    const canvas = document.getElementById('myChart');
+    const ctx = canvas.getContext('2d');
+
+    // Draw a red rectangle
+    ctx.fillStyle = '#e44d26';
+    ctx.fillRect(10, 10, 150, 80);
+
+    // Draw text
+    ctx.fillStyle = '#333';
+    ctx.font = '16px Arial';
+    ctx.fillText('Hello Canvas!', 20, 55);
+&lt;/script&gt;</div>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use canvas for content that could be done with regular HTML/CSS. Canvas content is invisible to screen readers and search engines.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>File Paths Explained</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Understanding file paths is essential for images, links, and stylesheets:</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- RELATIVE PATHS (relative to the current file's location) --&gt;</span>
+
+<span class="comment">&lt;!-- Same folder --&gt;</span>
+&lt;img src="photo.jpg"&gt;
+
+<span class="comment">&lt;!-- Inside a subfolder --&gt;</span>
+&lt;img src="images/photo.jpg"&gt;
+
+<span class="comment">&lt;!-- Up one folder, then into images --&gt;</span>
+&lt;img src="../images/photo.jpg"&gt;
+
+<span class="comment">&lt;!-- Up two folders --&gt;</span>
+&lt;img src="../../photo.jpg"&gt;
+
+<span class="comment">&lt;!-- ABSOLUTE PATHS (full URL) --&gt;</span>
+&lt;img src="https://example.com/images/photo.jpg"&gt;
+
+<span class="comment">&lt;!-- ROOT-RELATIVE (from the website's root) --&gt;</span>
+&lt;img src="/images/photo.jpg"&gt;</div>
+
+    <div class="why-box">💡 <strong>Folder structure example:</strong>
+<pre style="background: transparent; margin: 10px 0;">
+my-website/
+├── index.html          ← You are here
+├── about.html
+├── images/
+│   ├── logo.png
+│   └── hero.jpg
+├── css/
+│   └── styles.css
+└── pages/
+    ├── blog.html       ← Or here
+    └── contact.html
+</pre>
+    From <code>index.html</code>: <code>src="images/logo.png"</code><br>
+    From <code>pages/blog.html</code>: <code>src="../images/logo.png"</code> (go up one folder first)
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="02-text-content.html">← Text Content</a>
+    <strong>Next up:</strong> <a href="04-lists-and-tables.html">Lists & Tables →</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Reference: Forms & Inputs</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .tag-name { font-family: 'Courier New', monospace; font-size: 1.3em; color: #e44d26; font-weight: bold; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #e44d26; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        /* Form demo styles */
+        .demo-form label { display: block; margin-top: 10px; font-weight: bold; }
+        .demo-form input, .demo-form select, .demo-form textarea { margin: 5px 0; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; }
+        .demo-form input[type="text"], .demo-form input[type="email"], .demo-form input[type="password"], .demo-form select, .demo-form textarea { width: 100%; max-width: 400px; }
+        .demo-form button { background: #e44d26; color: white; border: none; padding: 10px 25px; border-radius: 4px; cursor: pointer; font-size: 1em; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>📝 HTML Reference: Forms & Inputs</h1>
+
+<div class="nav-links">
+    <a href="04-lists-and-tables.html">← Lists & Tables</a>
+    <a href="06-semantic-and-misc.html">Semantic Elements →</a>
+</div>
+
+<p>Forms are how users <strong>send data</strong> to you — logins, registrations, search boxes, contact forms, checkout pages, surveys, and more. This is one of the most important sections to master.</p>
+
+<!-- ============================================================ -->
+<h2>The &lt;form&gt; Element</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;form&gt;</div>
+    <p><strong>What it does:</strong> Wraps all form controls (inputs, buttons) and defines where and how the data is sent.</p>
+
+    <div class="code-block">&lt;form action="/submit-contact" method="POST"&gt;
+    <span class="comment">&lt;!-- form controls go here --&gt;</span>
+    &lt;label for="name"&gt;Name:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+
+    &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</div>
+
+    <h3>Form Attributes</h3>
+    <table>
+        <tr><th>Attribute</th><th>Purpose</th><th>Example Values</th></tr>
+        <tr><td><code>action</code></td><td>URL where form data is sent</td><td><code>"/submit"</code>, <code>"https://api.example.com/contact"</code></td></tr>
+        <tr><td><code>method</code></td><td>HTTP method</td><td><code>"GET"</code> (for searches), <code>"POST"</code> (for submissions)</td></tr>
+        <tr><td><code>enctype</code></td><td>Encoding type (needed for file uploads)</td><td><code>"multipart/form-data"</code></td></tr>
+        <tr><td><code>novalidate</code></td><td>Disable browser validation</td><td>(boolean — just add the attribute)</td></tr>
+    </table>
+
+    <div class="why-box">💡 <strong>GET vs POST:</strong>
+        <br>• <code>GET</code> — Data appears in the URL. Use for searches, filters. Bookmarkable.
+        <br>• <code>POST</code> — Data is hidden in the request body. Use for logins, sign-ups, anything with sensitive data.
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Labels: &lt;label&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;label&gt;</div>
+    <p><strong>What it does:</strong> Labels a form control. Clicking the label focuses the input.</p>
+    <p><strong>Why it's needed:</strong> ESSENTIAL for accessibility. Screen readers read the label aloud. Without labels, users don't know what each input is for.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Method 1: for/id matching (PREFERRED) --&gt;</span>
+&lt;label for="email"&gt;Email Address:&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;
+
+<span class="comment">&lt;!-- Method 2: wrapping (also valid) --&gt;</span>
+&lt;label&gt;
+    Email Address:
+    &lt;input type="email" name="email"&gt;
+&lt;/label&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> EVERY input must have a label. No exceptions. The <code>for</code> attribute on the label must match the <code>id</code> on the input.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use placeholder text as a substitute for labels. Placeholders disappear when you start typing — users forget what the field is for.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>All Input Types</h2>
+<!-- ============================================================ -->
+
+<p>The <code>&lt;input&gt;</code> element is the most versatile form element. The <code>type</code> attribute changes what it does:</p>
+
+<!-- Text inputs -->
+<div class="tag-card">
+    <h3>Text-Based Inputs</h3>
+
+    <div class="code-block"><span class="comment">&lt;!-- Plain text --&gt;</span>
+&lt;label for="username"&gt;Username:&lt;/label&gt;
+&lt;input type="text" id="username" name="username" placeholder="e.g., coffee_lover42"&gt;
+
+<span class="comment">&lt;!-- Email (validates email format, shows @ keyboard on mobile) --&gt;</span>
+&lt;label for="email"&gt;Email:&lt;/label&gt;
+&lt;input type="email" id="email" name="email" placeholder="you@example.com" required&gt;
+
+<span class="comment">&lt;!-- Password (hides characters) --&gt;</span>
+&lt;label for="password"&gt;Password:&lt;/label&gt;
+&lt;input type="password" id="password" name="password" minlength="8" required&gt;
+
+<span class="comment">&lt;!-- URL --&gt;</span>
+&lt;label for="website"&gt;Website:&lt;/label&gt;
+&lt;input type="url" id="website" name="website" placeholder="https://example.com"&gt;
+
+<span class="comment">&lt;!-- Phone number (shows number pad on mobile) --&gt;</span>
+&lt;label for="phone"&gt;Phone:&lt;/label&gt;
+&lt;input type="tel" id="phone" name="phone" placeholder="(555) 123-4567"&gt;
+
+<span class="comment">&lt;!-- Search (may have a clear button) --&gt;</span>
+&lt;label for="search"&gt;Search:&lt;/label&gt;
+&lt;input type="search" id="search" name="q" placeholder="Search articles..."&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How they render:</div>
+        <div class="demo-form">
+            <label for="demo-user">Username:</label>
+            <input type="text" id="demo-user" placeholder="e.g., coffee_lover42">
+            <label for="demo-email">Email:</label>
+            <input type="email" id="demo-email" placeholder="you@example.com">
+            <label for="demo-pass">Password:</label>
+            <input type="password" id="demo-pass" placeholder="min 8 characters">
+            <label for="demo-search">Search:</label>
+            <input type="search" id="demo-search" placeholder="Search articles...">
+        </div>
+    </div>
+</div>
+
+<!-- Number/Date inputs -->
+<div class="tag-card">
+    <h3>Number & Date Inputs</h3>
+
+    <div class="code-block"><span class="comment">&lt;!-- Number (with up/down arrows) --&gt;</span>
+&lt;label for="quantity"&gt;Quantity:&lt;/label&gt;
+&lt;input type="number" id="quantity" name="quantity" min="1" max="99" value="1"&gt;
+
+<span class="comment">&lt;!-- Range slider --&gt;</span>
+&lt;label for="rating"&gt;Rating (1-10):&lt;/label&gt;
+&lt;input type="range" id="rating" name="rating" min="1" max="10" value="5"&gt;
+
+<span class="comment">&lt;!-- Date picker --&gt;</span>
+&lt;label for="date"&gt;Appointment Date:&lt;/label&gt;
+&lt;input type="date" id="date" name="date" min="2026-01-01" max="2026-12-31"&gt;
+
+<span class="comment">&lt;!-- Time picker --&gt;</span>
+&lt;label for="time"&gt;Preferred Time:&lt;/label&gt;
+&lt;input type="time" id="time" name="time" min="09:00" max="17:00"&gt;
+
+<span class="comment">&lt;!-- Date and time --&gt;</span>
+&lt;label for="datetime"&gt;Meeting:&lt;/label&gt;
+&lt;input type="datetime-local" id="datetime" name="datetime"&gt;
+
+<span class="comment">&lt;!-- Month --&gt;</span>
+&lt;label for="month"&gt;Birth Month:&lt;/label&gt;
+&lt;input type="month" id="month" name="month"&gt;
+
+<span class="comment">&lt;!-- Week --&gt;</span>
+&lt;label for="week"&gt;Which Week:&lt;/label&gt;
+&lt;input type="week" id="week" name="week"&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How they render:</div>
+        <div class="demo-form">
+            <label for="demo-qty">Quantity:</label>
+            <input type="number" id="demo-qty" min="1" max="99" value="1" style="width: 80px;">
+            <label for="demo-range">Rating (1-10):</label>
+            <input type="range" id="demo-range" min="1" max="10" value="5">
+            <label for="demo-date">Date:</label>
+            <input type="date" id="demo-date">
+            <label for="demo-time">Time:</label>
+            <input type="time" id="demo-time">
+        </div>
+    </div>
+</div>
+
+<!-- Choice inputs -->
+<div class="tag-card">
+    <h3>Choice Inputs: Checkboxes & Radio Buttons</h3>
+
+    <div class="code-block"><span class="comment">&lt;!-- CHECKBOXES: Select multiple options --&gt;</span>
+&lt;fieldset&gt;
+    &lt;legend&gt;What extras would you like?&lt;/legend&gt;
+    &lt;label&gt;
+        &lt;input type="checkbox" name="extras" value="whipped-cream"&gt;
+        Whipped cream
+    &lt;/label&gt;
+    &lt;label&gt;
+        &lt;input type="checkbox" name="extras" value="caramel"&gt;
+        Caramel drizzle
+    &lt;/label&gt;
+    &lt;label&gt;
+        &lt;input type="checkbox" name="extras" value="extra-shot" checked&gt;
+        Extra espresso shot
+    &lt;/label&gt;
+&lt;/fieldset&gt;
+
+<span class="comment">&lt;!-- RADIO BUTTONS: Select ONE option --&gt;</span>
+&lt;fieldset&gt;
+    &lt;legend&gt;Choose your size:&lt;/legend&gt;
+    &lt;label&gt;
+        &lt;input type="radio" name="size" value="small"&gt;
+        Small (8oz)
+    &lt;/label&gt;
+    &lt;label&gt;
+        &lt;input type="radio" name="size" value="medium" checked&gt;
+        Medium (12oz)
+    &lt;/label&gt;
+    &lt;label&gt;
+        &lt;input type="radio" name="size" value="large"&gt;
+        Large (16oz)
+    &lt;/label&gt;
+&lt;/fieldset&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How they render:</div>
+        <fieldset style="border: 1px solid #ccc; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
+            <legend style="font-weight: bold;">What extras would you like?</legend>
+            <label style="display: block; margin: 5px 0;"><input type="checkbox" name="demo-extras" value="whipped-cream"> Whipped cream</label>
+            <label style="display: block; margin: 5px 0;"><input type="checkbox" name="demo-extras" value="caramel"> Caramel drizzle</label>
+            <label style="display: block; margin: 5px 0;"><input type="checkbox" name="demo-extras" value="extra-shot" checked> Extra espresso shot</label>
+        </fieldset>
+        <fieldset style="border: 1px solid #ccc; padding: 10px; border-radius: 4px;">
+            <legend style="font-weight: bold;">Choose your size:</legend>
+            <label style="display: block; margin: 5px 0;"><input type="radio" name="demo-size" value="small"> Small (8oz)</label>
+            <label style="display: block; margin: 5px 0;"><input type="radio" name="demo-size" value="medium" checked> Medium (12oz)</label>
+            <label style="display: block; margin: 5px 0;"><input type="radio" name="demo-size" value="large"> Large (16oz)</label>
+        </fieldset>
+    </div>
+
+    <div class="why-box">💡 <strong>Key difference:</strong>
+        <br>• <strong>Checkboxes:</strong> Independent — user can check multiple. Each has its own <code>name</code> or the same <code>name</code> with different <code>value</code>s.
+        <br>• <strong>Radio buttons:</strong> Grouped by sharing the SAME <code>name</code>. Only one can be selected at a time.
+    </div>
+</div>
+
+<!-- Other input types -->
+<div class="tag-card">
+    <h3>Other Input Types</h3>
+
+    <div class="code-block"><span class="comment">&lt;!-- Color picker --&gt;</span>
+&lt;label for="color"&gt;Favorite Color:&lt;/label&gt;
+&lt;input type="color" id="color" name="color" value="#e44d26"&gt;
+
+<span class="comment">&lt;!-- File upload --&gt;</span>
+&lt;label for="avatar"&gt;Upload Profile Picture:&lt;/label&gt;
+&lt;input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg"&gt;
+
+<span class="comment">&lt;!-- Multiple file upload --&gt;</span>
+&lt;label for="photos"&gt;Upload Photos:&lt;/label&gt;
+&lt;input type="file" id="photos" name="photos" accept="image/*" multiple&gt;
+
+<span class="comment">&lt;!-- Hidden field (sends data without showing to user) --&gt;</span>
+&lt;input type="hidden" name="form_id" value="contact-v2"&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How they render:</div>
+        <div class="demo-form">
+            <label for="demo-color">Favorite Color:</label>
+            <input type="color" id="demo-color" value="#e44d26">
+            <label for="demo-file">Upload Profile Picture:</label>
+            <input type="file" id="demo-file" accept="image/*">
+        </div>
+    </div>
+
+    <div class="why-box">💡 <strong>For file uploads:</strong> The form must use <code>method="POST"</code> and <code>enctype="multipart/form-data"</code>:
+        <br><code>&lt;form action="/upload" method="POST" enctype="multipart/form-data"&gt;</code>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Select Dropdowns: &lt;select&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;select&gt;</div>
+    <p><strong>What it does:</strong> Creates a dropdown menu for selecting one (or more) options.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Basic dropdown --&gt;</span>
+&lt;label for="roast"&gt;Choose a roast:&lt;/label&gt;
+&lt;select id="roast" name="roast"&gt;
+    &lt;option value=""&gt;-- Select a roast --&lt;/option&gt;
+    &lt;option value="light"&gt;Light Roast&lt;/option&gt;
+    &lt;option value="medium" selected&gt;Medium Roast&lt;/option&gt;
+    &lt;option value="dark"&gt;Dark Roast&lt;/option&gt;
+&lt;/select&gt;
+
+<span class="comment">&lt;!-- Grouped options --&gt;</span>
+&lt;label for="drink"&gt;Choose a drink:&lt;/label&gt;
+&lt;select id="drink" name="drink"&gt;
+    &lt;option value=""&gt;-- Select a drink --&lt;/option&gt;
+    &lt;optgroup label="Hot Drinks"&gt;
+        &lt;option value="espresso"&gt;Espresso&lt;/option&gt;
+        &lt;option value="latte"&gt;Latte&lt;/option&gt;
+        &lt;option value="cappuccino"&gt;Cappuccino&lt;/option&gt;
+    &lt;/optgroup&gt;
+    &lt;optgroup label="Cold Drinks"&gt;
+        &lt;option value="iced-coffee"&gt;Iced Coffee&lt;/option&gt;
+        &lt;option value="cold-brew"&gt;Cold Brew&lt;/option&gt;
+        &lt;option value="frappe"&gt;Frappe&lt;/option&gt;
+    &lt;/optgroup&gt;
+&lt;/select&gt;
+
+<span class="comment">&lt;!-- Multi-select --&gt;</span>
+&lt;label for="toppings"&gt;Choose toppings (hold Ctrl to select multiple):&lt;/label&gt;
+&lt;select id="toppings" name="toppings" multiple size="4"&gt;
+    &lt;option value="chocolate"&gt;Chocolate&lt;/option&gt;
+    &lt;option value="vanilla"&gt;Vanilla&lt;/option&gt;
+    &lt;option value="cinnamon"&gt;Cinnamon&lt;/option&gt;
+    &lt;option value="nutmeg"&gt;Nutmeg&lt;/option&gt;
+&lt;/select&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How they render:</div>
+        <div class="demo-form">
+            <label for="demo-roast">Choose a roast:</label>
+            <select id="demo-roast">
+                <option value="">-- Select a roast --</option>
+                <option value="light">Light Roast</option>
+                <option value="medium" selected>Medium Roast</option>
+                <option value="dark">Dark Roast</option>
+            </select>
+            <label for="demo-drink">Choose a drink:</label>
+            <select id="demo-drink">
+                <option value="">-- Select a drink --</option>
+                <optgroup label="Hot Drinks">
+                    <option value="espresso">Espresso</option>
+                    <option value="latte">Latte</option>
+                    <option value="cappuccino">Cappuccino</option>
+                </optgroup>
+                <optgroup label="Cold Drinks">
+                    <option value="iced-coffee">Iced Coffee</option>
+                    <option value="cold-brew">Cold Brew</option>
+                </optgroup>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Textarea: &lt;textarea&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;textarea&gt;</div>
+    <p><strong>What it does:</strong> A multi-line text input for longer content like messages, comments, or bios.</p>
+
+    <div class="code-block">&lt;label for="message"&gt;Your Message:&lt;/label&gt;
+&lt;textarea id="message" name="message" rows="5" cols="40"
+          placeholder="Write your message here..."
+          maxlength="500" required&gt;&lt;/textarea&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <div class="demo-form">
+            <label for="demo-msg">Your Message:</label>
+            <textarea id="demo-msg" rows="4" placeholder="Write your message here..." style="width: 100%; max-width: 400px; padding: 8px; font-size: 1em; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+        </div>
+    </div>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't put whitespace between the opening and closing tags unless you want it as default text:
+        <br><code>&lt;textarea&gt;&lt;/textarea&gt;</code> ← Correct (empty)
+        <br><code>&lt;textarea&gt;   &lt;/textarea&gt;</code> ← Will show spaces as content
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Datalist (Autocomplete Suggestions)</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;datalist&gt;</div>
+    <p><strong>What it does:</strong> Provides autocomplete suggestions for a text input, but the user can still type anything.</p>
+
+    <div class="code-block">&lt;label for="flavor"&gt;Favorite Flavor:&lt;/label&gt;
+&lt;input type="text" id="flavor" name="flavor" list="flavors"&gt;
+&lt;datalist id="flavors"&gt;
+    &lt;option value="Vanilla"&gt;
+    &lt;option value="Chocolate"&gt;
+    &lt;option value="Caramel"&gt;
+    &lt;option value="Hazelnut"&gt;
+    &lt;option value="Mocha"&gt;
+    &lt;option value="Pumpkin Spice"&gt;
+&lt;/datalist&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Try typing in the box:</div>
+        <div class="demo-form">
+            <label for="demo-flavor">Favorite Flavor:</label>
+            <input type="text" id="demo-flavor" list="demo-flavors">
+            <datalist id="demo-flavors">
+                <option value="Vanilla">
+                <option value="Chocolate">
+                <option value="Caramel">
+                <option value="Hazelnut">
+                <option value="Mocha">
+                <option value="Pumpkin Spice">
+            </datalist>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Fieldset & Legend (Grouping)</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;fieldset&gt; and &lt;legend&gt;</div>
+    <p><strong>What they do:</strong> Group related form controls with a visible border and title.</p>
+    <p><strong>Why they're needed:</strong> Essential for accessibility — screen readers announce the legend for each group.</p>
+
+    <div class="code-block">&lt;form action="/register" method="POST"&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Personal Information&lt;/legend&gt;
+        &lt;label for="firstname"&gt;First Name:&lt;/label&gt;
+        &lt;input type="text" id="firstname" name="firstname" required&gt;
+
+        &lt;label for="lastname"&gt;Last Name:&lt;/label&gt;
+        &lt;input type="text" id="lastname" name="lastname" required&gt;
+
+        &lt;label for="dob"&gt;Date of Birth:&lt;/label&gt;
+        &lt;input type="date" id="dob" name="dob"&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+        &lt;legend&gt;Account Details&lt;/legend&gt;
+        &lt;label for="reg-email"&gt;Email:&lt;/label&gt;
+        &lt;input type="email" id="reg-email" name="email" required&gt;
+
+        &lt;label for="reg-pass"&gt;Password:&lt;/label&gt;
+        &lt;input type="password" id="reg-pass" name="password" minlength="8" required&gt;
+    &lt;/fieldset&gt;
+
+    &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Buttons</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;button&gt;</div>
+    <p><strong>What it does:</strong> A clickable button. The <code>type</code> attribute determines its behavior:</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Submit button: sends the form data --&gt;</span>
+&lt;button type="submit"&gt;Submit Order&lt;/button&gt;
+
+<span class="comment">&lt;!-- Reset button: clears all form fields --&gt;</span>
+&lt;button type="reset"&gt;Clear Form&lt;/button&gt;
+
+<span class="comment">&lt;!-- Generic button: for JavaScript actions (no form behavior) --&gt;</span>
+&lt;button type="button"&gt;Add to Cart&lt;/button&gt;
+
+<span class="comment">&lt;!-- Button with icon --&gt;</span>
+&lt;button type="submit"&gt;
+    🔍 Search
+&lt;/button&gt;</div>
+
+    <div class="why-box">💡 <strong>button vs input[type=submit]:</strong>
+        <br>• <code>&lt;button&gt;</code> can contain HTML inside it (icons, styled text) — use this
+        <br>• <code>&lt;input type="submit" value="Send"&gt;</code> is the old way — text only
+    </div>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use <code>&lt;a&gt;</code> for buttons or <code>&lt;button&gt;</code> for navigation. Links go somewhere, buttons do something.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Form Validation Attributes</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>HTML has built-in validation — no JavaScript needed for basic checks:</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Required: must be filled in --&gt;</span>
+&lt;input type="text" name="name" required&gt;
+
+<span class="comment">&lt;!-- Minimum and maximum length --&gt;</span>
+&lt;input type="text" name="username" minlength="3" maxlength="20" required&gt;
+
+<span class="comment">&lt;!-- Number range --&gt;</span>
+&lt;input type="number" name="age" min="18" max="120"&gt;
+
+<span class="comment">&lt;!-- Pattern: custom regex validation --&gt;</span>
+&lt;input type="text" name="zipcode" pattern="[0-9]{5}"
+       title="Please enter a 5-digit ZIP code"&gt;
+
+<span class="comment">&lt;!-- Email and URL types have built-in format validation --&gt;</span>
+&lt;input type="email" name="email" required&gt;
+&lt;input type="url" name="website"&gt;
+
+<span class="comment">&lt;!-- Step for numbers --&gt;</span>
+&lt;input type="number" name="price" step="0.01" min="0"&gt;</div>
+
+    <table>
+        <tr><th>Attribute</th><th>What it validates</th></tr>
+        <tr><td><code>required</code></td><td>Field cannot be empty</td></tr>
+        <tr><td><code>minlength</code> / <code>maxlength</code></td><td>Text length</td></tr>
+        <tr><td><code>min</code> / <code>max</code></td><td>Number/date range</td></tr>
+        <tr><td><code>pattern</code></td><td>Regex pattern match</td></tr>
+        <tr><td><code>type="email"</code></td><td>Must be valid email format</td></tr>
+        <tr><td><code>type="url"</code></td><td>Must be valid URL format</td></tr>
+        <tr><td><code>step</code></td><td>Valid increments (e.g., 0.01 for money)</td></tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<h2>Complete Real-World Form Example</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Contact Form</h3>
+
+    <div class="code-block">&lt;form action="/api/contact" method="POST"&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Contact Us&lt;/legend&gt;
+
+        &lt;label for="contact-name"&gt;Full Name:&lt;/label&gt;
+        &lt;input type="text" id="contact-name" name="name"
+               required minlength="2" maxlength="100"
+               placeholder="John Doe"&gt;
+
+        &lt;label for="contact-email"&gt;Email Address:&lt;/label&gt;
+        &lt;input type="email" id="contact-email" name="email"
+               required placeholder="john@example.com"&gt;
+
+        &lt;label for="contact-subject"&gt;Subject:&lt;/label&gt;
+        &lt;select id="contact-subject" name="subject" required&gt;
+            &lt;option value=""&gt;-- Choose a topic --&lt;/option&gt;
+            &lt;option value="general"&gt;General Inquiry&lt;/option&gt;
+            &lt;option value="support"&gt;Technical Support&lt;/option&gt;
+            &lt;option value="billing"&gt;Billing Question&lt;/option&gt;
+            &lt;option value="feedback"&gt;Feedback&lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;label for="contact-priority"&gt;Priority:&lt;/label&gt;
+        &lt;fieldset&gt;
+            &lt;legend&gt;Priority Level&lt;/legend&gt;
+            &lt;label&gt;&lt;input type="radio" name="priority" value="low"&gt; Low&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="priority" value="medium" checked&gt; Medium&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="priority" value="high"&gt; High&lt;/label&gt;
+        &lt;/fieldset&gt;
+
+        &lt;label for="contact-message"&gt;Message:&lt;/label&gt;
+        &lt;textarea id="contact-message" name="message"
+                  rows="6" required minlength="20" maxlength="2000"
+                  placeholder="Please describe your issue or question..."&gt;&lt;/textarea&gt;
+
+        &lt;label&gt;
+            &lt;input type="checkbox" name="newsletter" value="yes"&gt;
+            Subscribe to our newsletter
+        &lt;/label&gt;
+
+        &lt;button type="submit"&gt;Send Message&lt;/button&gt;
+    &lt;/fieldset&gt;
+&lt;/form&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders (try submitting without filling fields!):</div>
+        <form onsubmit="event.preventDefault(); alert('Form would be submitted!');" style="max-width: 500px;">
+            <fieldset style="border: 1px solid #ccc; padding: 15px; border-radius: 4px;">
+                <legend style="font-weight: bold;">Contact Us</legend>
+                <div class="demo-form">
+                    <label for="real-name">Full Name:</label>
+                    <input type="text" id="real-name" required minlength="2" placeholder="John Doe">
+                    <label for="real-email">Email Address:</label>
+                    <input type="email" id="real-email" required placeholder="john@example.com">
+                    <label for="real-subject">Subject:</label>
+                    <select id="real-subject" required>
+                        <option value="">-- Choose a topic --</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="support">Technical Support</option>
+                        <option value="billing">Billing Question</option>
+                    </select>
+                    <label for="real-msg">Message:</label>
+                    <textarea id="real-msg" rows="4" required minlength="20" placeholder="Describe your issue..." style="width: 100%; max-width: 400px; padding: 8px; font-size: 1em; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                    <br>
+                    <label><input type="checkbox"> Subscribe to our newsletter</label>
+                    <br>
+                    <button type="submit" style="background: #e44d26; color: white; border: none; padding: 10px 25px; border-radius: 4px; cursor: pointer;">Send Message</button>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="04-lists-and-tables.html">← Lists & Tables</a>
+    <strong>Next up:</strong> <a href="06-semantic-and-misc.html">Semantic & Misc Elements →</a>
+</div>
+
+</body>
+</html>

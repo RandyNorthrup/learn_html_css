@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Practice: Tables & Lists</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .exercise { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .goal { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .solution-toggle { background: #264de4; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin: 10px 0; font-size: 0.95em; }
+        .solution { display: none; background: #e8f4f8; border: 1px solid #bee5eb; border-radius: 8px; padding: 20px; margin: 10px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 5px 0; padding-left: 30px; position: relative; }
+        .checklist li::before { content: "☐"; position: absolute; left: 0; font-size: 1.2em; }
+        .difficulty { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+        .rendered table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        .rendered th, .rendered td { border: 1px solid #dee2e6; padding: 8px 12px; text-align: left; }
+        .rendered th { background: #e44d26; color: white; }
+        .rendered tr:nth-child(even) { background: #f8f9fa; }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+
+<h1>📊 HTML Practice: Tables & Lists</h1>
+
+<div class="nav-links">
+    <a href="02-build-a-form.html">← Form Exercise</a>
+    <a href="../css-exercises/01-style-a-card.html">CSS Exercises →</a>
+</div>
+
+<p>Tables and lists are essential for presenting structured data. Create a file called <code>my-tables-lists.html</code> and work through these exercises.</p>
+
+<!-- ============================================================ -->
+<h2>Exercise 1: Simple Product Table</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a basic table with headers and rows.</div>
+
+    <h3>Build this table:</h3>
+    <div class="rendered">
+        <table>
+            <thead>
+                <tr><th>Product</th><th>Price</th><th>In Stock</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Laptop</td><td>$999</td><td>Yes</td></tr>
+                <tr><td>Mouse</td><td>$29</td><td>Yes</td></tr>
+                <tr><td>Monitor</td><td>$449</td><td>No</td></tr>
+                <tr><td>Keyboard</td><td>$79</td><td>Yes</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Use <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code></li>
+        <li>Headers in <code>&lt;th&gt;</code> cells</li>
+        <li>Data in <code>&lt;td&gt;</code> cells</li>
+        <li>At least 4 rows of data</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol1')">Show Solution</button>
+    <div class="solution" id="sol1">
+        <div class="code-block">&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Product&lt;/th&gt;
+            &lt;th&gt;Price&lt;/th&gt;
+            &lt;th&gt;In Stock&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Laptop&lt;/td&gt;
+            &lt;td&gt;$999&lt;/td&gt;
+            &lt;td&gt;Yes&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Mouse&lt;/td&gt;
+            &lt;td&gt;$29&lt;/td&gt;
+            &lt;td&gt;Yes&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Monitor&lt;/td&gt;
+            &lt;td&gt;$449&lt;/td&gt;
+            &lt;td&gt;No&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Keyboard&lt;/td&gt;
+            &lt;td&gt;$79&lt;/td&gt;
+            &lt;td&gt;Yes&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 2: Table with Colspan & Rowspan</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a schedule table using colspan and rowspan to merge cells.</div>
+
+    <h3>Build this weekly schedule:</h3>
+    <div class="rendered">
+        <table>
+            <caption style="font-weight: bold; margin-bottom: 8px;">Weekly Class Schedule</caption>
+            <thead>
+                <tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>9:00</td><td rowspan="2">Math</td><td>English</td><td rowspan="2">Math</td><td>English</td><td rowspan="2">Math</td></tr>
+                <tr><td>10:00</td><td>Science</td><td>Science</td></tr>
+                <tr><td>11:00</td><td colspan="5" style="text-align: center; font-style: italic;">Lunch Break</td></tr>
+                <tr><td>12:00</td><td>Art</td><td>Music</td><td>Art</td><td>Music</td><td>Art</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Use <code>rowspan="2"</code> for Math classes (span 2 rows)</li>
+        <li>Use <code>colspan="5"</code> for the Lunch Break row (span all 5 days)</li>
+        <li>Include a <code>&lt;caption&gt;</code> element</li>
+        <li>Use <code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code></li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> When a cell uses <code>rowspan="2"</code>, the next row should have one fewer <code>&lt;td&gt;</code> in that column position. The spanning cell "fills" the spot.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol2')">Show Solution</button>
+    <div class="solution" id="sol2">
+        <div class="code-block">&lt;table&gt;
+    &lt;caption&gt;Weekly Class Schedule&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Time&lt;/th&gt;
+            &lt;th&gt;Monday&lt;/th&gt;
+            &lt;th&gt;Tuesday&lt;/th&gt;
+            &lt;th&gt;Wednesday&lt;/th&gt;
+            &lt;th&gt;Thursday&lt;/th&gt;
+            &lt;th&gt;Friday&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;9:00&lt;/td&gt;
+            &lt;td rowspan="2"&gt;Math&lt;/td&gt;
+            &lt;td&gt;English&lt;/td&gt;
+            &lt;td rowspan="2"&gt;Math&lt;/td&gt;
+            &lt;td&gt;English&lt;/td&gt;
+            &lt;td rowspan="2"&gt;Math&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            <span class="comment">&lt;!-- No Monday/Wednesday/Friday cells —
+                 they're filled by the rowspan above --&gt;</span>
+            &lt;td&gt;10:00&lt;/td&gt;
+            &lt;td&gt;Science&lt;/td&gt;
+            &lt;td&gt;Science&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;11:00&lt;/td&gt;
+            &lt;td colspan="5"&gt;Lunch Break&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;12:00&lt;/td&gt;
+            &lt;td&gt;Art&lt;/td&gt;
+            &lt;td&gt;Music&lt;/td&gt;
+            &lt;td&gt;Art&lt;/td&gt;
+            &lt;td&gt;Music&lt;/td&gt;
+            &lt;td&gt;Art&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 3: Nested Lists — Recipe</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a recipe using multiple list types.</div>
+
+    <h3>Create a recipe page with:</h3>
+    <ul class="checklist">
+        <li>Recipe title in an <code>&lt;h2&gt;</code></li>
+        <li>An unordered list of ingredients</li>
+        <li>An ordered list of steps</li>
+        <li>At least one step has a nested unordered list (sub-steps or notes)</li>
+        <li>A description list (<code>&lt;dl&gt;</code>) for recipe info: Prep Time, Cook Time, Serves, Difficulty</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol3')">Show Solution</button>
+    <div class="solution" id="sol3">
+        <div class="code-block">&lt;article&gt;
+    &lt;h2&gt;Classic Chocolate Chip Cookies&lt;/h2&gt;
+
+    &lt;dl&gt;
+        &lt;dt&gt;Prep Time&lt;/dt&gt;
+        &lt;dd&gt;15 minutes&lt;/dd&gt;
+        &lt;dt&gt;Cook Time&lt;/dt&gt;
+        &lt;dd&gt;12 minutes&lt;/dd&gt;
+        &lt;dt&gt;Serves&lt;/dt&gt;
+        &lt;dd&gt;24 cookies&lt;/dd&gt;
+        &lt;dt&gt;Difficulty&lt;/dt&gt;
+        &lt;dd&gt;Easy&lt;/dd&gt;
+    &lt;/dl&gt;
+
+    &lt;h3&gt;Ingredients&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;2 1/4 cups all-purpose flour&lt;/li&gt;
+        &lt;li&gt;1 cup butter, softened&lt;/li&gt;
+        &lt;li&gt;3/4 cup sugar&lt;/li&gt;
+        &lt;li&gt;3/4 cup brown sugar&lt;/li&gt;
+        &lt;li&gt;2 large eggs&lt;/li&gt;
+        &lt;li&gt;1 tsp vanilla extract&lt;/li&gt;
+        &lt;li&gt;1 tsp baking soda&lt;/li&gt;
+        &lt;li&gt;1 tsp salt&lt;/li&gt;
+        &lt;li&gt;2 cups chocolate chips&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h3&gt;Instructions&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Preheat oven to 375°F (190°C).&lt;/li&gt;
+        &lt;li&gt;
+            Mix the dry ingredients together:
+            &lt;ul&gt;
+                &lt;li&gt;Flour&lt;/li&gt;
+                &lt;li&gt;Baking soda&lt;/li&gt;
+                &lt;li&gt;Salt&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;In a separate bowl, cream butter and sugars until fluffy.&lt;/li&gt;
+        &lt;li&gt;Beat in eggs and vanilla.&lt;/li&gt;
+        &lt;li&gt;Gradually mix in the dry ingredients.&lt;/li&gt;
+        &lt;li&gt;Stir in chocolate chips.&lt;/li&gt;
+        &lt;li&gt;Drop rounded tablespoons onto ungreased cookie sheets.&lt;/li&gt;
+        &lt;li&gt;Bake for 9 to 12 minutes or until golden brown.&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/article&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 4: Accessible Data Table</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a fully accessible, complex data table.</div>
+
+    <h3>Build an employee directory table with:</h3>
+    <ul class="checklist">
+        <li>A <code>&lt;caption&gt;</code> describing the table</li>
+        <li>Column headers in <code>&lt;thead&gt;</code> using <code>scope="col"</code></li>
+        <li>Columns: Name, Department, Role, Email, Start Date</li>
+        <li>At least 6 rows of data in <code>&lt;tbody&gt;</code></li>
+        <li>A <code>&lt;tfoot&gt;</code> row showing "Total Employees: 6"</li>
+        <li>Use <code>colspan</code> in the footer to span all columns</li>
+        <li>Emails should be clickable <code>&lt;a href="mailto:..."&gt;</code> links</li>
+        <li>Dates should use <code>&lt;time&gt;</code> elements</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> The <code>scope="col"</code> attribute on <code>&lt;th&gt;</code> tells screen readers which direction the header applies. Use <code>scope="row"</code> for row headers. Check the <a href="../../html-reference/04-lists-and-tables.html">Tables Reference</a> for details.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol4')">Show Solution</button>
+    <div class="solution" id="sol4">
+        <div class="code-block">&lt;table&gt;
+    &lt;caption&gt;Engineering Team Directory&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope="col"&gt;Name&lt;/th&gt;
+            &lt;th scope="col"&gt;Department&lt;/th&gt;
+            &lt;th scope="col"&gt;Role&lt;/th&gt;
+            &lt;th scope="col"&gt;Email&lt;/th&gt;
+            &lt;th scope="col"&gt;Start Date&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Alice Chen&lt;/td&gt;
+            &lt;td&gt;Frontend&lt;/td&gt;
+            &lt;td&gt;Senior Developer&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:alice@example.com"&gt;alice@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;time datetime="2020-03-15"&gt;Mar 15, 2020&lt;/time&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Bob Smith&lt;/td&gt;
+            &lt;td&gt;Backend&lt;/td&gt;
+            &lt;td&gt;Lead Developer&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:bob@example.com"&gt;bob@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;time datetime="2019-07-01"&gt;Jul 1, 2019&lt;/time&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Carol Davis&lt;/td&gt;
+            &lt;td&gt;Design&lt;/td&gt;
+            &lt;td&gt;UX Designer&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:carol@example.com"&gt;carol@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;time datetime="2021-01-10"&gt;Jan 10, 2021&lt;/time&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;David Lee&lt;/td&gt;
+            &lt;td&gt;Frontend&lt;/td&gt;
+            &lt;td&gt;Junior Developer&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:david@example.com"&gt;david@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;time datetime="2024-06-01"&gt;Jun 1, 2024&lt;/time&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Eva Martinez&lt;/td&gt;
+            &lt;td&gt;Backend&lt;/td&gt;
+            &lt;td&gt;Developer&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:eva@example.com"&gt;eva@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;time datetime="2022-09-20"&gt;Sep 20, 2022&lt;/time&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Frank Wilson&lt;/td&gt;
+            &lt;td&gt;DevOps&lt;/td&gt;
+            &lt;td&gt;Infrastructure Engineer&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:frank@example.com"&gt;frank@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;time datetime="2023-02-14"&gt;Feb 14, 2023&lt;/time&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;td colspan="5"&gt;&lt;strong&gt;Total Employees: 6&lt;/strong&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 5: Navigation with Nested Lists</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a multi-level navigation using nested unordered lists.</div>
+
+    <h3>Build this navigation structure:</h3>
+    <ul class="checklist">
+        <li>A <code>&lt;nav&gt;</code> element wrapping everything</li>
+        <li>Top level: Home, Products, Services, About, Contact</li>
+        <li>"Products" has sub-items: Software, Hardware, Accessories</li>
+        <li>"Services" has sub-items: Consulting, Training, Support</li>
+        <li>"About" has sub-items: Team, History, Careers</li>
+        <li>All items are links using <code>&lt;a href="#"&gt;</code></li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> Put a nested <code>&lt;ul&gt;</code> <em>inside</em> the parent <code>&lt;li&gt;</code>, after the <code>&lt;a&gt;</code> tag. This is the standard pattern for dropdown/mega menus.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol5')">Show Solution</button>
+    <div class="solution" id="sol5">
+        <div class="code-block">&lt;nav&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href="#"&gt;Products&lt;/a&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Software&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Hardware&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Accessories&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href="#"&gt;Services&lt;/a&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Consulting&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Training&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Support&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href="#"&gt;About&lt;/a&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Team&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;History&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Careers&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</div>
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="02-build-a-form.html">← Form Exercise</a>
+    <strong>Start CSS exercises:</strong> <a href="../css-exercises/01-style-a-card.html">Style a Card →</a>
+</div>
+
+</body>
+</html>

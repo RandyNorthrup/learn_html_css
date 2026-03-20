@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference: CSS Grid — The Complete Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #264de4; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+
+        /* Grid demo styles */
+        .grid-item { background: #264de4; color: white; padding: 12px; border-radius: 4px; text-align: center; font-weight: 600; }
+        .grid-item:nth-child(2) { background: #e44d26; }
+        .grid-item:nth-child(3) { background: #28a745; }
+        .grid-item:nth-child(4) { background: #ffc107; color: #333; }
+        .grid-item:nth-child(5) { background: #6f42c1; }
+        .grid-item:nth-child(6) { background: #17a2b8; }
+        .grid-item:nth-child(7) { background: #e83e8c; }
+        .grid-item:nth-child(8) { background: #fd7e14; }
+        .grid-item:nth-child(9) { background: #20c997; }
+    </style>
+</head>
+<body>
+
+<h1>🔲 CSS Reference: CSS Grid — The Complete Guide</h1>
+
+<div class="nav-links">
+    <a href="04-flexbox.html">← Flexbox</a>
+    <a href="06-responsive-design.html">Responsive Design →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>What is CSS Grid?</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>CSS Grid</strong> is a layout system for creating <strong>two-dimensional layouts</strong> — controlling rows AND columns at the same time. While Flexbox is great for one direction, Grid excels at full page layouts.</p>
+
+    <div class="why-box">💡 <strong>Flexbox vs Grid:</strong>
+        <br>• <strong>Flexbox</strong> = one direction at a time (a row of nav links, a column of items)
+        <br>• <strong>Grid</strong> = two directions at once (rows AND columns, like a spreadsheet)
+        <br>• You can (and should!) use both together — Grid for page layout, Flexbox for components
+    </div>
+
+    <div class="code-block"><span class="comment">/* Turn any element into a grid container */</span>
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;  <span class="comment">/* 3 equal columns */</span>
+    gap: 20px;                             <span class="comment">/* space between items */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">3-column grid:</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+            <div class="grid-item">1</div>
+            <div class="grid-item">2</div>
+            <div class="grid-item">3</div>
+            <div class="grid-item">4</div>
+            <div class="grid-item">5</div>
+            <div class="grid-item">6</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Defining Columns and Rows</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>grid-template-columns</h3>
+
+    <div class="code-block"><span class="comment">/* Fixed pixel widths */</span>
+.grid { grid-template-columns: 200px 300px 200px; }
+
+<span class="comment">/* Fractional units (fr) — share available space proportionally */</span>
+.grid { grid-template-columns: 1fr 1fr 1fr; }     <span class="comment">/* 3 equal columns */</span>
+.grid { grid-template-columns: 1fr 2fr 1fr; }     <span class="comment">/* middle is twice as wide */</span>
+.grid { grid-template-columns: 250px 1fr; }        <span class="comment">/* fixed sidebar + fluid main */</span>
+
+<span class="comment">/* repeat() — shorthand for repeated patterns */</span>
+.grid { grid-template-columns: repeat(3, 1fr); }       <span class="comment">/* same as 1fr 1fr 1fr */</span>
+.grid { grid-template-columns: repeat(4, 1fr); }       <span class="comment">/* 4 equal columns */</span>
+.grid { grid-template-columns: repeat(12, 1fr); }      <span class="comment">/* 12-column grid! */</span>
+
+<span class="comment">/* Mix fixed and flexible */</span>
+.grid { grid-template-columns: 250px 1fr 250px; }  <span class="comment">/* sidebar - main - sidebar */</span>
+
+<span class="comment">/* Auto-fill: responsive grid without media queries! */</span>
+.grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    <span class="comment">/* As many 250px+ columns as will fit */</span>
+    <span class="comment">/* This is the MAGIC responsive grid pattern */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">1fr 2fr 1fr (middle column is twice as wide):</div>
+        <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px;">
+            <div class="grid-item">1fr</div>
+            <div class="grid-item">2fr</div>
+            <div class="grid-item">1fr</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">250px 1fr (fixed sidebar + fluid main):</div>
+        <div style="display: grid; grid-template-columns: 150px 1fr; gap: 10px;">
+            <div class="grid-item">Sidebar<br>150px</div>
+            <div class="grid-item">Main Content (1fr — fills remaining space)</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">repeat(auto-fill, minmax(120px, 1fr)) — responsive!</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;">
+            <div class="grid-item">1</div>
+            <div class="grid-item">2</div>
+            <div class="grid-item">3</div>
+            <div class="grid-item">4</div>
+            <div class="grid-item">5</div>
+            <div class="grid-item">6</div>
+        </div>
+        <p style="font-size: 0.85em; color: #666; margin-top: 5px;">↑ Resize the browser to see columns automatically reflow!</p>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>grid-template-rows</h3>
+
+    <div class="code-block"><span class="comment">/* Explicit row heights */</span>
+.grid { grid-template-rows: 80px auto 60px; }  <span class="comment">/* header-content-footer */</span>
+.grid { grid-template-rows: 200px 1fr; }        <span class="comment">/* fixed header, fluid content */</span>
+
+<span class="comment">/* Rows are usually auto (grow to fit content)
+   You often don't need to set row heights explicitly */</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Placing Items on the Grid</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Spanning Columns and Rows</h3>
+    <p>By default, each item occupies one cell. You can make items span multiple cells:</p>
+
+    <div class="code-block"><span class="comment">/* Span columns (using line numbers) */</span>
+.header {
+    grid-column: 1 / 4;    <span class="comment">/* start at line 1, end at line 4 (spans 3 columns) */</span>
+}
+
+<span class="comment">/* Shorthand with span keyword */</span>
+.header {
+    grid-column: span 3;    <span class="comment">/* span 3 columns from wherever it lands */</span>
+}
+
+<span class="comment">/* Span rows */</span>
+.sidebar {
+    grid-row: 1 / 3;       <span class="comment">/* spans from row 1 to row 3 */</span>
+    grid-row: span 2;      <span class="comment">/* shorthand: span 2 rows */</span>
+}
+
+<span class="comment">/* Full-width item */</span>
+.full-width {
+    grid-column: 1 / -1;   <span class="comment">/* -1 means "last line" — spans ALL columns */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Item spanning — header spans all columns, sidebar spans 2 rows:</div>
+        <div style="display: grid; grid-template-columns: 150px 1fr; gap: 10px;">
+            <div class="grid-item" style="grid-column: 1 / -1; background: #2c3e50;">Header (grid-column: 1 / -1)</div>
+            <div class="grid-item" style="grid-row: span 2; background: #8e44ad;">Sidebar<br>(grid-row: span 2)</div>
+            <div class="grid-item" style="background: #27ae60;">Main Content</div>
+            <div class="grid-item" style="background: #e67e22;">More Content</div>
+            <div class="grid-item" style="grid-column: 1 / -1; background: #2c3e50;">Footer (grid-column: 1 / -1)</div>
+        </div>
+    </div>
+</div>
+
+<!-- Grid Template Areas -->
+<div class="tag-card" style="border: 3px solid #264de4;">
+    <h3>⭐ grid-template-areas (The Most Readable Grid Syntax)</h3>
+    <p>Name your grid cells and arrange them visually in your CSS — incredibly intuitive:</p>
+
+    <div class="code-block"><span class="comment">/* Define named areas like a visual map */</span>
+.page {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header  header"
+        "sidebar main"
+        "footer  footer";
+    gap: 15px;
+    min-height: 100vh;
+}
+
+<span class="comment">/* Assign each element to its area */</span>
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }
+
+<span class="comment">/* Use a dot . for empty cells */</span>
+grid-template-areas:
+    "header header header"
+    ".      main   sidebar"
+    "footer footer footer";</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Grid template areas — named layout:</div>
+        <div style="display: grid; grid-template-columns: 120px 1fr; grid-template-rows: auto 1fr auto; grid-template-areas: 'header header' 'sidebar main' 'footer footer'; gap: 8px; min-height: 250px;">
+            <div class="grid-item" style="grid-area: header; background: #2c3e50;">header</div>
+            <div class="grid-item" style="grid-area: sidebar; background: #8e44ad;">sidebar</div>
+            <div class="grid-item" style="grid-area: main; background: #27ae60;">main</div>
+            <div class="grid-item" style="grid-area: footer; background: #2c3e50;">footer</div>
+        </div>
+    </div>
+
+    <div class="do-box">✅ <strong>grid-template-areas</strong> is the most readable way to define page layouts. You can literally SEE the layout in your CSS code!</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Grid Alignment</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Aligning All Items</h3>
+
+    <div class="code-block"><span class="comment">/* Container-level alignment (applies to ALL items) */</span>
+
+<span class="comment">/* Align items horizontally within their cell */</span>
+.grid { justify-items: start; }    <span class="comment">/* left */</span>
+.grid { justify-items: center; }   <span class="comment">/* centered */</span>
+.grid { justify-items: end; }      <span class="comment">/* right */</span>
+.grid { justify-items: stretch; }  <span class="comment">/* fill cell (default) */</span>
+
+<span class="comment">/* Align items vertically within their cell */</span>
+.grid { align-items: start; }     <span class="comment">/* top */</span>
+.grid { align-items: center; }    <span class="comment">/* middle */</span>
+.grid { align-items: end; }       <span class="comment">/* bottom */</span>
+.grid { align-items: stretch; }   <span class="comment">/* fill cell (default) */</span>
+
+<span class="comment">/* Shorthand: place-items */</span>
+.grid { place-items: center; }          <span class="comment">/* center both axes */</span>
+.grid { place-items: center start; }    <span class="comment">/* vertical horizontal */</span></div>
+</div>
+
+<div class="tag-card">
+    <h3>Aligning Individual Items</h3>
+
+    <div class="code-block"><span class="comment">/* Align a SINGLE item within its cell */</span>
+.special-item {
+    justify-self: center;  <span class="comment">/* horizontally centered in its cell */</span>
+    align-self: end;       <span class="comment">/* at the bottom of its cell */</span>
+}
+
+<span class="comment">/* Shorthand */</span>
+.special-item { place-self: center; }</div>
+</div>
+
+<div class="tag-card">
+    <h3>Aligning the Entire Grid</h3>
+
+    <div class="code-block"><span class="comment">/* When the grid is smaller than its container,
+   you can position the whole grid */</span>
+
+<span class="comment">/* Horizontal alignment of the entire grid */</span>
+.grid { justify-content: center; }         <span class="comment">/* center the grid */</span>
+.grid { justify-content: space-between; }  <span class="comment">/* spread columns apart */</span>
+
+<span class="comment">/* Vertical alignment of the entire grid */</span>
+.grid { align-content: center; }</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Real-World Grid Patterns</h2>
+<!-- ============================================================ -->
+
+<!-- Responsive Card Grid -->
+<div class="tag-card">
+    <h3>Pattern 1: Responsive Card Grid (No Media Queries!)</h3>
+    <div class="code-block"><span class="comment">/* The most useful CSS Grid pattern */</span>
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+<span class="comment">/* Each card automatically wraps to a new row
+   when there isn't enough space for 280px columns */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">Auto-fill responsive grid (resize browser to see):</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;">
+            <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px;">
+                <strong>Card 1</strong><p style="font-size: 0.85em; color: #666;">Auto-responsive</p>
+            </div>
+            <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px;">
+                <strong>Card 2</strong><p style="font-size: 0.85em; color: #666;">No media queries</p>
+            </div>
+            <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px;">
+                <strong>Card 3</strong><p style="font-size: 0.85em; color: #666;">Just works!</p>
+            </div>
+            <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px;">
+                <strong>Card 4</strong><p style="font-size: 0.85em; color: #666;">Beautiful layout</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full Page Layout -->
+<div class="tag-card">
+    <h3>Pattern 2: Full Page Layout</h3>
+    <div class="code-block">.page {
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "nav    main   aside"
+        "footer footer footer";
+    grid-template-columns: 200px 1fr 200px;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    gap: 0;
+}
+
+header  { grid-area: header;  background: #2c3e50; }
+nav     { grid-area: nav;     background: #34495e; }
+main    { grid-area: main;    background: #ecf0f1; }
+aside   { grid-area: aside;   background: #bdc3c7; }
+footer  { grid-area: footer;  background: #2c3e50; }</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Full page layout with grid-template-areas:</div>
+        <div style="display: grid; grid-template-areas: 'header header header' 'nav main aside' 'footer footer footer'; grid-template-columns: 80px 1fr 80px; grid-template-rows: 40px 120px 40px; gap: 4px;">
+            <div style="grid-area: header; background: #2c3e50; color: white; display: flex; align-items: center; justify-content: center; border-radius: 4px;">Header</div>
+            <div style="grid-area: nav; background: #34495e; color: white; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 0.85em;">Nav</div>
+            <div style="grid-area: main; background: #ecf0f1; display: flex; align-items: center; justify-content: center; border-radius: 4px;">Main</div>
+            <div style="grid-area: aside; background: #bdc3c7; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 0.85em;">Aside</div>
+            <div style="grid-area: footer; background: #2c3e50; color: white; display: flex; align-items: center; justify-content: center; border-radius: 4px;">Footer</div>
+        </div>
+    </div>
+</div>
+
+<!-- Photo Gallery -->
+<div class="tag-card">
+    <h3>Pattern 3: Gallery with Featured Item</h3>
+    <div class="code-block">.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 150px;
+    gap: 10px;
+}
+
+.featured {
+    grid-column: span 2;
+    grid-row: span 2;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Gallery with featured item:</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 60px; gap: 6px;">
+            <div class="grid-item" style="grid-column: span 2; grid-row: span 2;">Featured</div>
+            <div class="grid-item">2</div>
+            <div class="grid-item">3</div>
+            <div class="grid-item">4</div>
+            <div class="grid-item">5</div>
+            <div class="grid-item">6</div>
+            <div class="grid-item">7</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Grid Quick Reference</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Container Properties</h3>
+    <table>
+        <tr><th>Property</th><th>Example</th><th>What it does</th></tr>
+        <tr><td><code>display: grid</code></td><td></td><td>Enables CSS Grid</td></tr>
+        <tr><td><code>grid-template-columns</code></td><td><code>repeat(3, 1fr)</code></td><td>Define columns</td></tr>
+        <tr><td><code>grid-template-rows</code></td><td><code>auto 1fr auto</code></td><td>Define rows</td></tr>
+        <tr><td><code>grid-template-areas</code></td><td><code>"header header"</code></td><td>Name grid cells</td></tr>
+        <tr><td><code>gap</code></td><td><code>20px</code></td><td>Space between cells</td></tr>
+        <tr><td><code>justify-items</code></td><td><code>center</code></td><td>Horizontal alignment of items in cells</td></tr>
+        <tr><td><code>align-items</code></td><td><code>center</code></td><td>Vertical alignment of items in cells</td></tr>
+    </table>
+
+    <h3>Item Properties</h3>
+    <table>
+        <tr><th>Property</th><th>Example</th><th>What it does</th></tr>
+        <tr><td><code>grid-column</code></td><td><code>span 2</code>, <code>1 / 3</code></td><td>Span columns</td></tr>
+        <tr><td><code>grid-row</code></td><td><code>span 2</code>, <code>1 / -1</code></td><td>Span rows</td></tr>
+        <tr><td><code>grid-area</code></td><td><code>header</code></td><td>Assign to named area</td></tr>
+        <tr><td><code>justify-self</code></td><td><code>center</code></td><td>Align one item horizontally</td></tr>
+        <tr><td><code>align-self</code></td><td><code>end</code></td><td>Align one item vertically</td></tr>
+    </table>
+
+    <h3>Key Units</h3>
+    <table>
+        <tr><th>Unit</th><th>Description</th></tr>
+        <tr><td><code>fr</code></td><td>Fraction of available space</td></tr>
+        <tr><td><code>auto</code></td><td>Size to fit content</td></tr>
+        <tr><td><code>minmax(200px, 1fr)</code></td><td>Between 200px and 1fr</td></tr>
+        <tr><td><code>repeat(3, 1fr)</code></td><td>Repeat a pattern</td></tr>
+        <tr><td><code>auto-fill</code></td><td>As many columns as fit</td></tr>
+    </table>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="04-flexbox.html">← Flexbox</a>
+    <strong>Next up:</strong> <a href="06-responsive-design.html">Responsive Design →</a>
+</div>
+
+</body>
+</html>

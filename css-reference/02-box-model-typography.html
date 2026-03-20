@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference: Box Model & Typography</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #264de4; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<h1>📦 CSS Reference: Box Model & Typography</h1>
+
+<div class="nav-links">
+    <a href="01-css-basics-selectors.html">← CSS Basics</a>
+    <a href="03-colors-backgrounds-display.html">Colors & Display →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>The CSS Box Model — The Most Important CSS Concept</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>Every single HTML element is a rectangular box.</strong> The box model defines what makes up that box:</p>
+
+    <div class="rendered">
+        <div class="rendered-label">The Box Model (from outside to inside):</div>
+        <div style="background: #ffccbc; padding: 25px; border-radius: 4px; text-align: center; font-family: monospace;">
+            <strong>Margin</strong> (space outside the border — transparent)
+            <div style="background: #ffe082; padding: 20px; border-radius: 4px; margin-top: 10px;">
+                <strong>Border</strong> (visible line around the element)
+                <div style="background: #c8e6c9; padding: 20px; border-radius: 4px; margin-top: 10px;">
+                    <strong>Padding</strong> (space inside the border)
+                    <div style="background: #bbdefb; padding: 25px; border-radius: 4px; margin-top: 10px;">
+                        <strong>Content</strong><br>(your text, images, etc.)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="code-block"><span class="comment">/* The complete box model */</span>
+.card {
+    <span class="comment">/* Content area */</span>
+    width: 300px;
+    height: 200px;
+
+    <span class="comment">/* Padding: space INSIDE the border (around content) */</span>
+    padding: 20px;
+
+    <span class="comment">/* Border: the visible edge */</span>
+    border: 2px solid #333;
+
+    <span class="comment">/* Margin: space OUTSIDE the border (pushes other elements away) */</span>
+    margin: 15px;
+}</div>
+</div>
+
+<!-- PADDING -->
+<div class="tag-card">
+    <h3>Padding (Inside Space)</h3>
+    <p>Space between the content and the border. The background color fills the padding area.</p>
+
+    <div class="code-block"><span class="comment">/* All four sides */</span>
+.box { padding: 20px; }
+
+<span class="comment">/* Individual sides */</span>
+.box {
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+}
+
+<span class="comment">/* Shorthand: top right bottom left (clockwise) */</span>
+.box { padding: 10px 20px 10px 20px; }
+
+<span class="comment">/* Shorthand: top/bottom left/right */</span>
+.box { padding: 10px 20px; }
+
+<span class="comment">/* Shorthand: top left/right bottom */</span>
+.box { padding: 10px 20px 15px; }</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Padding comparison:</div>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <div style="background: #bbdefb; border: 2px solid #1976d2; padding: 5px; width: 150px;">padding: 5px<br>Content feels cramped</div>
+            <div style="background: #bbdefb; border: 2px solid #1976d2; padding: 20px; width: 150px;">padding: 20px<br>Nice breathing room</div>
+            <div style="background: #bbdefb; border: 2px solid #1976d2; padding: 10px 40px; width: 200px;">padding: 10px 40px<br>Wide horizontal padding</div>
+        </div>
+    </div>
+</div>
+
+<!-- MARGIN -->
+<div class="tag-card">
+    <h3>Margin (Outside Space)</h3>
+    <p>Space outside the border. Pushes other elements away. Margins are transparent.</p>
+
+    <div class="code-block"><span class="comment">/* Same shorthand syntax as padding */</span>
+.box { margin: 20px; }
+.box { margin: 10px 20px; }
+.box { margin: 10px 20px 30px 40px; }  <span class="comment">/* top right bottom left */</span>
+
+<span class="comment">/* Auto margin for centering block elements */</span>
+.container {
+    width: 800px;
+    margin: 0 auto;  <span class="comment">/* 0 top/bottom, auto left/right = CENTERED */</span>
+}
+
+<span class="comment">/* Negative margins (pull elements closer) */</span>
+.overlap { margin-top: -20px; }</div>
+
+    <div class="why-box">💡 <strong>Margin collapse:</strong> When two vertical margins touch, they <strong>collapse</strong> — the larger one wins instead of adding up.
+        <br>Example: A paragraph with <code>margin-bottom: 20px</code> above a paragraph with <code>margin-top: 30px</code> will have 30px between them (not 50px).
+        <br>This only happens vertically. Horizontal margins NEVER collapse.
+    </div>
+
+    <div class="do-box">✅ <strong>Center any block element:</strong> Give it a width and use <code>margin: 0 auto;</code></div>
+</div>
+
+<!-- BORDER -->
+<div class="tag-card">
+    <h3>Border</h3>
+
+    <div class="code-block"><span class="comment">/* Shorthand: width style color */</span>
+.box { border: 2px solid #333; }
+
+<span class="comment">/* Individual properties */</span>
+.box {
+    border-width: 2px;
+    border-style: solid;
+    border-color: #333;
+}
+
+<span class="comment">/* Individual sides */</span>
+.box {
+    border-top: 3px solid red;
+    border-bottom: 1px dashed #ccc;
+    border-left: none;
+    border-right: none;
+}
+
+<span class="comment">/* Border styles */</span>
+.solid { border: 3px solid #333; }
+.dashed { border: 3px dashed #333; }
+.dotted { border: 3px dotted #333; }
+.double { border: 3px double #333; }
+.none { border: none; }
+
+<span class="comment">/* Rounded corners */</span>
+.rounded { border-radius: 8px; }
+.pill { border-radius: 50px; }     <span class="comment">/* pill shape */</span>
+.circle { border-radius: 50%; }     <span class="comment">/* perfect circle (equal width/height) */</span>
+.custom { border-radius: 10px 0 10px 0; }  <span class="comment">/* individual corners */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">Border styles:</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <div style="border: 3px solid #333; padding: 10px; border-radius: 0;">solid</div>
+            <div style="border: 3px dashed #333; padding: 10px;">dashed</div>
+            <div style="border: 3px dotted #333; padding: 10px;">dotted</div>
+            <div style="border: 3px double #333; padding: 10px;">double</div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+            <div style="background: #264de4; color: white; padding: 10px 20px; border-radius: 4px;">4px radius</div>
+            <div style="background: #264de4; color: white; padding: 10px 20px; border-radius: 50px;">pill shape</div>
+            <div style="background: #264de4; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">circle</div>
+        </div>
+    </div>
+</div>
+
+<!-- BOX-SIZING -->
+<div class="tag-card">
+    <h3>box-sizing: border-box (ESSENTIAL)</h3>
+    <p>By default, <code>width</code> only sets the content width. Padding and border are ADDED on top:</p>
+
+    <div class="code-block"><span class="comment">/* WITHOUT border-box (default behavior) */</span>
+.box {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+}
+<span class="comment">/* Total width = 300 + 20 + 20 + 2 + 2 = 344px (CONFUSING!) */</span>
+
+<span class="comment">/* WITH border-box (what every developer uses) */</span>
+.box {
+    box-sizing: border-box;
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+}
+<span class="comment">/* Total width = 300px (padding and border fit INSIDE) */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">Visual comparison:</div>
+        <p style="margin-bottom: 10px;"><strong>Both boxes say width: 200px:</strong></p>
+        <div style="width: 200px; padding: 20px; border: 3px solid #e74c3c; box-sizing: content-box; background: #fadbd8; margin-bottom: 10px;">
+            content-box (default)<br>
+            <small>Actual: 246px wide!</small>
+        </div>
+        <div style="width: 200px; padding: 20px; border: 3px solid #27ae60; box-sizing: border-box; background: #d5f5e3;">
+            border-box<br>
+            <small>Actual: 200px wide ✓</small>
+        </div>
+    </div>
+
+    <div class="do-box">✅ <strong>ALWAYS add this to the top of your CSS:</strong>
+        <br><code>*, *::before, *::after { box-sizing: border-box; }</code></div>
+</div>
+
+<!-- WIDTH AND HEIGHT -->
+<div class="tag-card">
+    <h3>Width & Height</h3>
+
+    <div class="code-block"><span class="comment">/* Fixed dimensions */</span>
+.box { width: 300px; height: 200px; }
+
+<span class="comment">/* Percentage (relative to parent) */</span>
+.container { width: 80%; }
+
+<span class="comment">/* Max/min constraints (VERY useful!) */</span>
+.article {
+    width: 100%;           <span class="comment">/* fill available space */</span>
+    max-width: 800px;      <span class="comment">/* but never wider than 800px */</span>
+    margin: 0 auto;        <span class="comment">/* center it */</span>
+}
+
+img {
+    max-width: 100%;       <span class="comment">/* never wider than container */</span>
+    height: auto;          <span class="comment">/* maintain aspect ratio */</span>
+}
+
+.sidebar {
+    min-width: 200px;      <span class="comment">/* never narrower than 200px */</span>
+    min-height: 400px;     <span class="comment">/* never shorter than 400px */</span>
+}
+
+<span class="comment">/* Viewport units */</span>
+.hero { height: 100vh; }   <span class="comment">/* full viewport height */</span>
+.full-width { width: 100vw; }
+
+<span class="comment">/* Auto (the default for most elements) */</span>
+.box { width: auto; }      <span class="comment">/* browser decides based on content/context */</span>
+.box { height: auto; }     <span class="comment">/* grow to fit content */</span></div>
+
+    <div class="dont-box">❌ <strong>DON'T</strong> set fixed heights on elements with text content. If someone zooms in or the text wraps differently, it overflows.</div>
+    <div class="do-box">✅ <strong>DO</strong> use <code>min-height</code> instead of <code>height</code> when you want a minimum size but still want it to grow with content.</div>
+</div>
+
+<!-- OVERFLOW -->
+<div class="tag-card">
+    <h3>Overflow (When Content is Too Big)</h3>
+
+    <div class="code-block"><span class="comment">/* What happens when content exceeds its container? */</span>
+.box { overflow: visible; }   <span class="comment">/* default: content spills out */</span>
+.box { overflow: hidden; }    <span class="comment">/* content is clipped/cut off */</span>
+.box { overflow: scroll; }    <span class="comment">/* always show scrollbars */</span>
+.box { overflow: auto; }      <span class="comment">/* show scrollbars only when needed */</span>
+
+<span class="comment">/* Control each axis separately */</span>
+.box {
+    overflow-x: hidden;    <span class="comment">/* no horizontal scroll */</span>
+    overflow-y: auto;      <span class="comment">/* vertical scroll when needed */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">overflow: auto (scroll when needed):</div>
+        <div style="height: 100px; overflow: auto; border: 2px solid #264de4; padding: 10px; background: #f0f4ff;">
+            <p>This container has a fixed height of 100px and overflow: auto.</p>
+            <p>When the content exceeds the height, a scrollbar appears.</p>
+            <p>This is the third paragraph, adding more content to demonstrate scrolling.</p>
+            <p>And even more content here to make it scroll!</p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Typography — Styling Text</h2>
+<!-- ============================================================ -->
+
+<!-- Font Family -->
+<div class="tag-card">
+    <h3>font-family</h3>
+    <p>Sets the typeface. Always provide fallbacks in case a font isn't available:</p>
+
+    <div class="code-block"><span class="comment">/* Font stack: browser tries each in order */</span>
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+<span class="comment">/* Common font stacks */</span>
+<span class="comment">/* Sans-serif (clean, modern) */</span>
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+<span class="comment">/* Serif (traditional, elegant) */</span>
+font-family: Georgia, 'Times New Roman', Times, serif;
+
+<span class="comment">/* Monospace (for code) */</span>
+font-family: 'Fira Code', 'Courier New', Consolas, monospace;
+
+<span class="comment">/* Google Fonts (add the &lt;link&gt; in HTML first) */</span>
+font-family: 'Inter', sans-serif;
+font-family: 'Playfair Display', serif;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Font family examples:</div>
+        <p style="font-family: Arial, sans-serif; font-size: 1.1em;">This is Arial (sans-serif) — clean and modern</p>
+        <p style="font-family: Georgia, serif; font-size: 1.1em;">This is Georgia (serif) — traditional and elegant</p>
+        <p style="font-family: 'Courier New', monospace; font-size: 1.1em;">This is Courier New (monospace) — for code</p>
+    </div>
+
+    <div class="why-box">💡 <strong>Font families end with a generic fallback:</strong>
+        <br>• <code>sans-serif</code> — no decorative strokes (Arial, Helvetica)
+        <br>• <code>serif</code> — has decorative strokes (Times, Georgia)
+        <br>• <code>monospace</code> — every character is the same width (for code)
+    </div>
+</div>
+
+<!-- Font Size -->
+<div class="tag-card">
+    <h3>font-size</h3>
+
+    <div class="code-block"><span class="comment">/* Use rem for consistent, scalable sizing */</span>
+html { font-size: 16px; }   <span class="comment">/* browser default — 1rem = 16px */</span>
+
+h1 { font-size: 2.5rem; }   <span class="comment">/* 40px */</span>
+h2 { font-size: 2rem; }     <span class="comment">/* 32px */</span>
+h3 { font-size: 1.5rem; }   <span class="comment">/* 24px */</span>
+body { font-size: 1rem; }   <span class="comment">/* 16px */</span>
+small { font-size: 0.875rem; } <span class="comment">/* 14px */</span>
+
+<span class="comment">/* Responsive font size with clamp() */</span>
+h1 {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    <span class="comment">/* min: 1.5rem, preferred: 4vw, max: 3rem */</span>
+    <span class="comment">/* Smoothly scales between min and max! */</span>
+}</div>
+</div>
+
+<!-- Font Weight, Style, etc -->
+<div class="tag-card">
+    <h3>font-weight, font-style, and more</h3>
+
+    <div class="code-block"><span class="comment">/* Font weight (boldness) */</span>
+.light { font-weight: 300; }       <span class="comment">/* light */</span>
+.normal { font-weight: 400; }      <span class="comment">/* normal (default) */</span>
+.medium { font-weight: 500; }      <span class="comment">/* medium */</span>
+.semibold { font-weight: 600; }    <span class="comment">/* semibold */</span>
+.bold { font-weight: 700; }        <span class="comment">/* bold */</span>
+.extrabold { font-weight: 800; }   <span class="comment">/* extra bold */</span>
+
+<span class="comment">/* Font style */</span>
+.italic { font-style: italic; }
+.normal { font-style: normal; }
+
+<span class="comment">/* Shorthand: font */</span>
+p {
+    font: italic 400 1rem/1.6 'Segoe UI', sans-serif;
+    <span class="comment">/* style weight size/line-height family */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Font weight examples:</div>
+        <p style="font-weight: 300; font-size: 1.1em;">Weight 300 — Light text</p>
+        <p style="font-weight: 400; font-size: 1.1em;">Weight 400 — Normal text</p>
+        <p style="font-weight: 600; font-size: 1.1em;">Weight 600 — Semibold text</p>
+        <p style="font-weight: 700; font-size: 1.1em;">Weight 700 — Bold text</p>
+        <p style="font-weight: 900; font-size: 1.1em;">Weight 900 — Black text</p>
+    </div>
+</div>
+
+<!-- Text Properties -->
+<div class="tag-card">
+    <h3>Text Properties</h3>
+
+    <div class="code-block"><span class="comment">/* Line height (spacing between lines) */</span>
+body { line-height: 1.6; }         <span class="comment">/* unitless = multiplier of font-size */</span>
+.tight { line-height: 1.2; }       <span class="comment">/* compact text */</span>
+.spacious { line-height: 2; }      <span class="comment">/* very open text */</span>
+
+<span class="comment">/* Letter spacing */</span>
+.spaced { letter-spacing: 2px; }    <span class="comment">/* spread letters apart */</span>
+.tight { letter-spacing: -0.5px; }  <span class="comment">/* tighten letters */</span>
+.uppercase-heading {
+    text-transform: uppercase;
+    letter-spacing: 3px;  <span class="comment">/* uppercase text needs more spacing */</span>
+}
+
+<span class="comment">/* Word spacing */</span>
+.wide-words { word-spacing: 5px; }
+
+<span class="comment">/* Text alignment */</span>
+.center { text-align: center; }
+.right { text-align: right; }
+.left { text-align: left; }
+.justify { text-align: justify; }   <span class="comment">/* stretch to fill width */</span>
+
+<span class="comment">/* Text decoration */</span>
+a { text-decoration: none; }         <span class="comment">/* remove underline */</span>
+.underline { text-decoration: underline; }
+.strikethrough { text-decoration: line-through; }
+.fancy-underline {
+    text-decoration: underline wavy #e44d26;
+}
+
+<span class="comment">/* Text transform */</span>
+.upper { text-transform: uppercase; }  <span class="comment">/* ALL CAPS */</span>
+.lower { text-transform: lowercase; }  <span class="comment">/* all lowercase */</span>
+.title { text-transform: capitalize; } <span class="comment">/* First Letter Of Each Word */</span>
+
+<span class="comment">/* Text indent (first line of paragraph) */</span>
+.book-style p { text-indent: 2em; }
+
+<span class="comment">/* Text shadow */</span>
+h1 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    <span class="comment">/* offset-x offset-y blur-radius color */</span>
+}
+
+<span class="comment">/* White space handling */</span>
+.no-wrap { white-space: nowrap; }     <span class="comment">/* prevent line breaks */</span>
+.pre-wrap { white-space: pre-wrap; }  <span class="comment">/* preserve formatting */</span>
+
+<span class="comment">/* Text overflow (truncate with ellipsis) */</span>
+.truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Text property examples:</div>
+        <p style="text-transform: uppercase; letter-spacing: 3px; font-weight: 600; color: #264de4;">uppercase with letter spacing</p>
+        <p style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-size: 1.5em; font-weight: bold;">Text with shadow effect</p>
+        <p style="text-decoration: underline wavy #e44d26;">Fancy wavy underline</p>
+        <div style="width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid #ccc; padding: 8px;">
+            This text is truncated with an ellipsis when it overflows the container width
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Google Fonts — How to Use Custom Fonts</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Google Fonts is a free library of web fonts. Here's how to add them:</p>
+
+    <h3>Step 1: Link the font in HTML</h3>
+    <div class="code-block">&lt;head&gt;
+    <span class="comment">&lt;!-- Go to fonts.google.com, pick a font, copy the link --&gt;</span>
+    &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+    &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+    &lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;
+&lt;/head&gt;</div>
+
+    <h3>Step 2: Use it in CSS</h3>
+    <div class="code-block">body {
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3 {
+    font-weight: 700;  <span class="comment">/* use the 700 weight you imported */</span>
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Box Model Quick Reference</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <table>
+        <tr><th>Property</th><th>What it controls</th><th>Example</th></tr>
+        <tr><td><code>width</code> / <code>height</code></td><td>Content dimensions</td><td><code>width: 300px;</code></td></tr>
+        <tr><td><code>max-width</code> / <code>min-width</code></td><td>Constrain width</td><td><code>max-width: 800px;</code></td></tr>
+        <tr><td><code>padding</code></td><td>Inner space</td><td><code>padding: 20px;</code></td></tr>
+        <tr><td><code>border</code></td><td>Visible edge</td><td><code>border: 2px solid #333;</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Rounded corners</td><td><code>border-radius: 8px;</code></td></tr>
+        <tr><td><code>margin</code></td><td>Outer space</td><td><code>margin: 0 auto;</code></td></tr>
+        <tr><td><code>box-sizing</code></td><td>How width is calculated</td><td><code>box-sizing: border-box;</code></td></tr>
+        <tr><td><code>overflow</code></td><td>Content overflow behavior</td><td><code>overflow: auto;</code></td></tr>
+        <tr><td><code>box-shadow</code></td><td>Drop shadow</td><td><code>box-shadow: 0 2px 8px rgba(0,0,0,0.1);</code></td></tr>
+    </table>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="01-css-basics-selectors.html">← CSS Basics & Selectors</a>
+    <strong>Next up:</strong> <a href="03-colors-backgrounds-display.html">Colors, Backgrounds & Display →</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference: Responsive Design</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #264de4; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<h1>📱 CSS Reference: Responsive Design</h1>
+
+<div class="nav-links">
+    <a href="05-css-grid.html">← CSS Grid</a>
+    <a href="07-transitions-animations.html">Transitions & Animations →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>What is Responsive Design?</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>Responsive design</strong> means your website looks good and works well on <strong>any screen size</strong> — from a phone (320px) to a large desktop (1920px+).</p>
+
+    <div class="why-box">💡 <strong>The essential viewport meta tag</strong> — WITHOUT this, responsive design doesn't work on mobile:
+    </div>
+
+    <div class="code-block"><span class="comment">&lt;!-- This MUST be in your &lt;head&gt; --&gt;</span>
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+<span class="comment">/* Tells the browser: "use the device's actual width, don't zoom out" */</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Mobile-First Approach</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>Mobile-first</strong> means you write CSS for small screens first, then use <code>min-width</code> media queries to add styles for larger screens. This is the industry standard approach.</p>
+
+    <div class="code-block"><span class="comment">/* ===== BASE STYLES (mobile, no media query needed) ===== */</span>
+.container {
+    padding: 15px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;  <span class="comment">/* 1 column on mobile */</span>
+    gap: 15px;
+}
+
+.nav-links {
+    display: none;  <span class="comment">/* hidden on mobile, show hamburger menu */</span>
+}
+
+<span class="comment">/* ===== TABLET (768px and up) ===== */</span>
+@media (min-width: 768px) {
+    .container {
+        padding: 30px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr 1fr;  <span class="comment">/* 2 columns on tablet */</span>
+    }
+
+    .nav-links {
+        display: flex;  <span class="comment">/* show on tablet */</span>
+    }
+}
+
+<span class="comment">/* ===== DESKTOP (1024px and up) ===== */</span>
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);  <span class="comment">/* 3 columns on desktop */</span>
+    }
+}</div>
+
+    <div class="do-box">✅ <strong>Mobile-first is better because:</strong>
+        <br>• Mobile styles are simpler (less to override)
+        <br>• Most internet traffic is mobile
+        <br>• Builds up complexity rather than overriding desktop styles
+    </div>
+
+    <div class="dont-box">❌ <strong>Desktop-first (max-width) is harder to maintain:</strong>
+        <br><code>@media (max-width: 768px) { /* undo desktop styles */ }</code>
+        <br>You end up writing more CSS to "undo" things.
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Media Queries — The Complete Guide</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Common Breakpoints</h3>
+
+    <div class="code-block"><span class="comment">/* There are no "right" breakpoints — these are starting suggestions */</span>
+
+<span class="comment">/* Small phones */</span>
+@media (min-width: 480px) { }
+
+<span class="comment">/* Tablets (portrait) */</span>
+@media (min-width: 768px) { }
+
+<span class="comment">/* Tablets (landscape) / Small desktops */</span>
+@media (min-width: 1024px) { }
+
+<span class="comment">/* Desktops */</span>
+@media (min-width: 1200px) { }
+
+<span class="comment">/* Large desktops */</span>
+@media (min-width: 1440px) { }</div>
+
+    <table>
+        <tr><th>Breakpoint</th><th>Target</th><th>Typical Use</th></tr>
+        <tr><td>< 480px</td><td>Small phones</td><td>Base styles (no query needed)</td></tr>
+        <tr><td>480px</td><td>Large phones</td><td>Slightly wider layouts</td></tr>
+        <tr><td>768px</td><td>Tablets</td><td>2-column layouts, show nav</td></tr>
+        <tr><td>1024px</td><td>Small desktops</td><td>3-column layouts, sidebars</td></tr>
+        <tr><td>1200px</td><td>Desktops</td><td>Max-width containers</td></tr>
+    </table>
+
+    <div class="why-box">💡 <strong>Choose breakpoints based on your CONTENT, not devices.</strong> If your layout breaks at 850px, add a breakpoint at 850px. Don't force your design into rigid phone/tablet/desktop categories.</div>
+</div>
+
+<div class="tag-card">
+    <h3>Media Query Syntax</h3>
+
+    <div class="code-block"><span class="comment">/* Min-width (mobile-first — PREFERRED) */</span>
+@media (min-width: 768px) {
+    <span class="comment">/* Styles for 768px and wider */</span>
+}
+
+<span class="comment">/* Max-width (desktop-first) */</span>
+@media (max-width: 767px) {
+    <span class="comment">/* Styles for 767px and narrower */</span>
+}
+
+<span class="comment">/* Range (between two widths) */</span>
+@media (min-width: 768px) and (max-width: 1023px) {
+    <span class="comment">/* Tablets only */</span>
+}
+
+<span class="comment">/* Orientation */</span>
+@media (orientation: landscape) {
+    <span class="comment">/* Width > height */</span>
+}
+@media (orientation: portrait) {
+    <span class="comment">/* Height > width */</span>
+}
+
+<span class="comment">/* Print styles (for when someone prints your page) */</span>
+@media print {
+    .no-print { display: none; }
+    body { font-size: 12pt; color: black; }
+}
+
+<span class="comment">/* Dark mode preference */</span>
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #1a1a1a;
+        color: #e0e0e0;
+    }
+}
+
+<span class="comment">/* Reduced motion preference (accessibility!) */</span>
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+<span class="comment">/* Hover capability (touch vs mouse devices) */</span>
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-5px);  <span class="comment">/* only on devices with hover */</span>
+    }
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Responsive Units</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Use Relative Units for Responsive Design</h3>
+
+    <div class="code-block"><span class="comment">/* ===== PERCENTAGES ===== */</span>
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+img { max-width: 100%; height: auto; }  <span class="comment">/* responsive images */</span>
+
+<span class="comment">/* ===== REM (relative to root font size) ===== */</span>
+body { font-size: 16px; }     <span class="comment">/* 1rem = 16px */</span>
+h1 { font-size: 2.5rem; }     <span class="comment">/* 40px */</span>
+p { font-size: 1rem; }        <span class="comment">/* 16px */</span>
+.card { padding: 1.5rem; }    <span class="comment">/* 24px */</span>
+
+<span class="comment">/* ===== VIEWPORT UNITS ===== */</span>
+.hero { min-height: 100vh; }   <span class="comment">/* full viewport height */</span>
+.title { font-size: 5vw; }     <span class="comment">/* scales with viewport width */</span>
+
+<span class="comment">/* ===== CLAMP — the responsive font SIZE magic ===== */</span>
+h1 {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    <span class="comment">/* Minimum: 1.5rem (24px)
+       Preferred: 4vw (scales with viewport)
+       Maximum: 3rem (48px) */</span>
+}
+
+.container {
+    width: clamp(300px, 90%, 1200px);
+    <span class="comment">/* Never narrower than 300px, prefers 90%, never wider than 1200px */</span>
+}</div>
+
+    <div class="do-box">✅ <strong>Use <code>clamp()</code> for fluid typography and spacing.</strong> It eliminates the need for many media queries!</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Responsive Patterns</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Pattern 1: Responsive Container</h3>
+    <div class="code-block"><span class="comment">/* The standard responsive wrapper */</span>
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}</div>
+</div>
+
+<div class="tag-card">
+    <h3>Pattern 2: Responsive Images</h3>
+    <div class="code-block"><span class="comment">/* Every img should have this */</span>
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+<span class="comment">/* For background images */</span>
+.hero {
+    background: url('hero.jpg') center/cover no-repeat;
+    min-height: 50vh;
+}
+
+<span class="comment">/* Responsive video embed */</span>
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;  <span class="comment">/* 16:9 aspect ratio */</span>
+    height: 0;
+}
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}</div>
+</div>
+
+<div class="tag-card">
+    <h3>Pattern 3: Responsive Grid (No Media Queries!)</h3>
+    <div class="code-block"><span class="comment">/* Auto-responsive grid using CSS Grid */</span>
+.auto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+<span class="comment">/* Items automatically wrap to new rows when space is limited */</span></div>
+</div>
+
+<div class="tag-card">
+    <h3>Pattern 4: Responsive Navigation</h3>
+    <div class="code-block"><span class="comment">/* Mobile: vertical stack */</span>
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-toggle {
+    display: block;  <span class="comment">/* show hamburger button */</span>
+}
+
+<span class="comment">/* Desktop: horizontal row */</span>
+@media (min-width: 768px) {
+    .nav {
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .menu-toggle {
+        display: none;  <span class="comment">/* hide hamburger button */</span>
+    }
+}</div>
+</div>
+
+<div class="tag-card">
+    <h3>Pattern 5: Responsive Typography</h3>
+    <div class="code-block"><span class="comment">/* Fluid typography with clamp() — no media queries needed */</span>
+:root {
+    --font-sm: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);
+    --font-base: clamp(1rem, 0.9rem + 0.35vw, 1.125rem);
+    --font-lg: clamp(1.25rem, 1rem + 0.75vw, 1.75rem);
+    --font-xl: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    --font-xxl: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+body { font-size: var(--font-base); }
+h1 { font-size: var(--font-xxl); }
+h2 { font-size: var(--font-xl); }
+h3 { font-size: var(--font-lg); }
+small { font-size: var(--font-sm); }</div>
+</div>
+
+<div class="tag-card">
+    <h3>Pattern 6: Hide/Show Elements by Screen Size</h3>
+    <div class="code-block"><span class="comment">/* Show on mobile only */</span>
+.mobile-only {
+    display: block;
+}
+@media (min-width: 768px) {
+    .mobile-only { display: none; }
+}
+
+<span class="comment">/* Show on desktop only */</span>
+.desktop-only {
+    display: none;
+}
+@media (min-width: 768px) {
+    .desktop-only { display: block; }
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Complete Responsive Layout Example</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="code-block"><span class="comment">/* Complete mobile-first responsive layout */</span>
+
+<span class="comment">/* ===== Base (Mobile) ===== */</span>
+.page {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "sidebar"
+        "footer";
+    gap: 20px;
+    padding: 15px;
+}
+
+.header { grid-area: header; }
+.main { grid-area: main; }
+.sidebar { grid-area: sidebar; }
+.footer { grid-area: footer; }
+
+<span class="comment">/* ===== Tablet (768px+) ===== */</span>
+@media (min-width: 768px) {
+    .page {
+        grid-template-areas:
+            "header  header"
+            "main    sidebar"
+            "footer  footer";
+        grid-template-columns: 1fr 250px;
+        padding: 20px;
+    }
+}
+
+<span class="comment">/* ===== Desktop (1200px+) ===== */</span>
+@media (min-width: 1200px) {
+    .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Testing Responsive Design</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Tools to test your responsive layouts:</p>
+
+    <div class="do-box">✅ <strong>Browser DevTools (F12 → Toggle Device Toolbar):</strong>
+        <br>• Chrome: Press F12, then Ctrl+Shift+M (or click the device icon)
+        <br>• You can select preset devices (iPhone, iPad) or drag to custom widths
+        <br>• This is the most common way to test responsive design
+    </div>
+
+    <div class="why-box">💡 <strong>Always test at these widths:</strong>
+        <br>• 320px (smallest phone)
+        <br>• 375px (common phone size)
+        <br>• 768px (tablet)
+        <br>• 1024px (small desktop)
+        <br>• 1440px (large desktop)
+        <br>Also <strong>slowly drag</strong> the browser width to catch any layout breaks!
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="05-css-grid.html">← CSS Grid</a>
+    <strong>Next up:</strong> <a href="07-transitions-animations.html">Transitions & Animations →</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference: Flexbox — The Complete Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #264de4; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+
+        /* Demo flex items */
+        .flex-demo { display: flex; gap: 8px; padding: 10px; background: #e8eaf6; border-radius: 6px; min-height: 80px; }
+        .flex-item { background: #264de4; color: white; padding: 10px 16px; border-radius: 4px; text-align: center; font-weight: 600; }
+        .flex-item:nth-child(2) { background: #e44d26; }
+        .flex-item:nth-child(3) { background: #28a745; }
+        .flex-item:nth-child(4) { background: #ffc107; color: #333; }
+        .flex-item:nth-child(5) { background: #6f42c1; }
+    </style>
+</head>
+<body>
+
+<h1>📐 CSS Reference: Flexbox — The Complete Guide</h1>
+
+<div class="nav-links">
+    <a href="03-colors-backgrounds-display.html">← Colors & Display</a>
+    <a href="05-css-grid.html">CSS Grid →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>What is Flexbox?</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>Flexbox</strong> is a CSS layout method for arranging items in a <strong>single direction</strong> — either a row or a column. It makes alignment, spacing, and distribution of items incredibly easy.</p>
+
+    <div class="code-block"><span class="comment">/* Turn any element into a flex container */</span>
+.container {
+    display: flex;
+}
+<span class="comment">/* Now all DIRECT children become "flex items" and line up in a row */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">display: flex turns children into a row:</div>
+        <div style="display: block; background: #e8eaf6; padding: 10px; border-radius: 6px; margin-bottom: 10px;">
+            <div style="background: #264de4; color: white; padding: 10px; margin: 5px 0; border-radius: 4px;">Without flex: items stack vertically</div>
+            <div style="background: #e44d26; color: white; padding: 10px; margin: 5px 0; border-radius: 4px;">Each block takes full width</div>
+            <div style="background: #28a745; color: white; padding: 10px; margin: 5px 0; border-radius: 4px;">They're just block elements</div>
+        </div>
+        <div class="flex-demo">
+            <div class="flex-item">With flex</div>
+            <div class="flex-item">Items sit</div>
+            <div class="flex-item">side by side!</div>
+        </div>
+    </div>
+
+    <div class="why-box">💡 <strong>When to use Flexbox:</strong>
+        <br>• Navigation bars
+        <br>• Card layouts in a row
+        <br>• Centering anything
+        <br>• Space between items
+        <br>• Sidebar + main content
+        <br>• Any one-dimensional layout (row OR column)
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Container Properties (Parent)</h2>
+<!-- ============================================================ -->
+
+<p>These go on the <strong>parent</strong> element (the flex container):</p>
+
+<!-- flex-direction -->
+<div class="tag-card">
+    <h3>flex-direction</h3>
+    <p>Sets the main axis — which direction items flow:</p>
+
+    <div class="code-block"><span class="comment">/* Default: items go left to right */</span>
+.container { flex-direction: row; }
+
+<span class="comment">/* Items go right to left */</span>
+.container { flex-direction: row-reverse; }
+
+<span class="comment">/* Items go top to bottom (like a list) */</span>
+.container { flex-direction: column; }
+
+<span class="comment">/* Items go bottom to top */</span>
+.container { flex-direction: column-reverse; }</div>
+
+    <div class="rendered">
+        <div class="rendered-label">flex-direction: row (default)</div>
+        <div class="flex-demo">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">flex-direction: row-reverse</div>
+        <div class="flex-demo" style="flex-direction: row-reverse;">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">flex-direction: column</div>
+        <div class="flex-demo" style="flex-direction: column;">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+        </div>
+    </div>
+</div>
+
+<!-- justify-content -->
+<div class="tag-card">
+    <h3>justify-content (Main Axis Alignment)</h3>
+    <p>Controls how items are spaced along the <strong>main axis</strong> (horizontal by default):</p>
+
+    <div class="code-block">.container {
+    display: flex;
+    justify-content: flex-start;     <span class="comment">/* default: packed to the start */</span>
+    justify-content: flex-end;       <span class="comment">/* packed to the end */</span>
+    justify-content: center;         <span class="comment">/* centered */</span>
+    justify-content: space-between;  <span class="comment">/* first at start, last at end, equal gaps */</span>
+    justify-content: space-around;   <span class="comment">/* equal space around each item */</span>
+    justify-content: space-evenly;   <span class="comment">/* perfectly equal gaps everywhere */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">justify-content: flex-start (default)</div>
+        <div class="flex-demo" style="justify-content: flex-start;">
+            <div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">justify-content: center</div>
+        <div class="flex-demo" style="justify-content: center;">
+            <div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">justify-content: space-between</div>
+        <div class="flex-demo" style="justify-content: space-between;">
+            <div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">justify-content: space-evenly</div>
+        <div class="flex-demo" style="justify-content: space-evenly;">
+            <div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">justify-content: flex-end</div>
+        <div class="flex-demo" style="justify-content: flex-end;">
+            <div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div>
+        </div>
+    </div>
+</div>
+
+<!-- align-items -->
+<div class="tag-card">
+    <h3>align-items (Cross Axis Alignment)</h3>
+    <p>Controls how items are aligned along the <strong>cross axis</strong> (vertical by default):</p>
+
+    <div class="code-block">.container {
+    display: flex;
+    align-items: stretch;     <span class="comment">/* default: items stretch to fill container height */</span>
+    align-items: flex-start;  <span class="comment">/* items align to the top */</span>
+    align-items: flex-end;    <span class="comment">/* items align to the bottom */</span>
+    align-items: center;      <span class="comment">/* items centered vertically */</span>
+    align-items: baseline;    <span class="comment">/* items aligned by their text baseline */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">align-items: stretch (default) — items fill the container height</div>
+        <div class="flex-demo" style="align-items: stretch; min-height: 120px;">
+            <div class="flex-item">Short</div>
+            <div class="flex-item">A bit<br>taller</div>
+            <div class="flex-item">Short</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">align-items: center — items vertically centered</div>
+        <div class="flex-demo" style="align-items: center; min-height: 120px;">
+            <div class="flex-item">Short</div>
+            <div class="flex-item">A bit<br>taller</div>
+            <div class="flex-item">Short</div>
+        </div>
+    </div>
+    <div class="rendered">
+        <div class="rendered-label">align-items: flex-end — items at the bottom</div>
+        <div class="flex-demo" style="align-items: flex-end; min-height: 120px;">
+            <div class="flex-item">Short</div>
+            <div class="flex-item">A bit<br>taller</div>
+            <div class="flex-item">Short</div>
+        </div>
+    </div>
+</div>
+
+<!-- THE CENTERING TRICK -->
+<div class="tag-card" style="border: 3px solid #264de4;">
+    <h3>⭐ The Holy Grail: Centering ANYTHING</h3>
+    <div class="code-block"><span class="comment">/* Center ANYTHING horizontally AND vertically */</span>
+.center-me {
+    display: flex;
+    justify-content: center;  <span class="comment">/* horizontal center */</span>
+    align-items: center;      <span class="comment">/* vertical center */</span>
+    height: 100vh;            <span class="comment">/* optional: full viewport height */</span>
+}
+
+<span class="comment">/* That's it. Seriously. Just these 3 properties. */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">Perfectly centered content:</div>
+        <div style="display: flex; justify-content: center; align-items: center; height: 150px; background: #e8eaf6; border-radius: 6px;">
+            <div style="background: #264de4; color: white; padding: 20px 30px; border-radius: 8px; font-size: 1.2em;">I'm centered!</div>
+        </div>
+    </div>
+    <div class="do-box">✅ This pattern alone is worth learning Flexbox. Before Flexbox, vertical centering was incredibly difficult.</div>
+</div>
+
+<!-- gap -->
+<div class="tag-card">
+    <h3>gap (Spacing Between Items)</h3>
+    <div class="code-block"><span class="comment">/* Add consistent space between items (NOT on the outside edges) */</span>
+.container {
+    display: flex;
+    gap: 20px;              <span class="comment">/* equal gap in all directions */</span>
+}
+
+.container {
+    gap: 10px 20px;         <span class="comment">/* row-gap column-gap */</span>
+    row-gap: 10px;          <span class="comment">/* or set separately */</span>
+    column-gap: 20px;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">gap: 20px (much cleaner than margins!)</div>
+        <div class="flex-demo" style="gap: 20px;">
+            <div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div><div class="flex-item">4</div>
+        </div>
+    </div>
+    <div class="do-box">✅ Use <code>gap</code> instead of margins on flex items. It's cleaner and doesn't create extra space on the edges.</div>
+</div>
+
+<!-- flex-wrap -->
+<div class="tag-card">
+    <h3>flex-wrap</h3>
+    <p>By default, flex items squeeze onto one line. Enable wrapping:</p>
+
+    <div class="code-block"><span class="comment">/* Allow items to wrap to the next line */</span>
+.container {
+    display: flex;
+    flex-wrap: wrap;          <span class="comment">/* wrap to next line when needed */</span>
+    gap: 15px;
+}
+
+<span class="comment">/* Give items a minimum width so they know when to wrap */</span>
+.card {
+    flex: 1 1 300px;  <span class="comment">/* grow, shrink, min-width of 300px */</span>
+}
+
+<span class="comment">/* No wrap (default) — items will shrink to fit */</span>
+.container { flex-wrap: nowrap; }</div>
+
+    <div class="rendered">
+        <div class="rendered-label">flex-wrap: wrap — items move to a new row when needed:</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; background: #e8eaf6; padding: 10px; border-radius: 6px;">
+            <div class="flex-item" style="flex: 1 1 120px;">Item 1</div>
+            <div class="flex-item" style="flex: 1 1 120px;">Item 2</div>
+            <div class="flex-item" style="flex: 1 1 120px;">Item 3</div>
+            <div class="flex-item" style="flex: 1 1 120px;">Item 4</div>
+            <div class="flex-item" style="flex: 1 1 120px;">Item 5</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Item Properties (Children)</h2>
+<!-- ============================================================ -->
+
+<p>These go on the <strong>flex items</strong> (direct children of the flex container):</p>
+
+<!-- flex-grow, flex-shrink, flex-basis -->
+<div class="tag-card">
+    <h3>flex-grow, flex-shrink, flex-basis</h3>
+
+    <div class="code-block"><span class="comment">/* flex: grow shrink basis (shorthand) */</span>
+
+<span class="comment">/* flex-grow: how much extra space this item should take */</span>
+.item { flex-grow: 0; }      <span class="comment">/* default: don't grow */</span>
+.item { flex-grow: 1; }      <span class="comment">/* take up available space equally */</span>
+.item { flex-grow: 2; }      <span class="comment">/* take twice as much extra space */</span>
+
+<span class="comment">/* flex-shrink: how much this item should shrink when space is tight */</span>
+.item { flex-shrink: 1; }    <span class="comment">/* default: shrink equally */</span>
+.item { flex-shrink: 0; }    <span class="comment">/* don't shrink (keep my size!) */</span>
+
+<span class="comment">/* flex-basis: starting size before grow/shrink is applied */</span>
+.item { flex-basis: 200px; }  <span class="comment">/* start at 200px */</span>
+.item { flex-basis: auto; }   <span class="comment">/* use the content width (default) */</span>
+
+<span class="comment">/* ===== COMMON SHORTHAND PATTERNS ===== */</span>
+.item { flex: 1; }           <span class="comment">/* same as flex: 1 1 0% — grow AND shrink equally */</span>
+.item { flex: 0 0 300px; }   <span class="comment">/* don't grow, don't shrink, stay at 300px */</span>
+.item { flex: 1 1 200px; }   <span class="comment">/* grow and shrink, starting at 200px */</span>
+.item { flex: none; }         <span class="comment">/* same as 0 0 auto — fixed at content size */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">flex-grow comparison:</div>
+        <p style="font-size: 0.9em; margin-bottom: 5px;">All items flex-grow: 1 (equal width):</p>
+        <div class="flex-demo">
+            <div class="flex-item" style="flex: 1;">flex: 1</div>
+            <div class="flex-item" style="flex: 1;">flex: 1</div>
+            <div class="flex-item" style="flex: 1;">flex: 1</div>
+        </div>
+        <p style="font-size: 0.9em; margin-bottom: 5px; margin-top: 10px;">Middle item flex-grow: 2 (takes twice the extra space):</p>
+        <div class="flex-demo">
+            <div class="flex-item" style="flex: 1;">flex: 1</div>
+            <div class="flex-item" style="flex: 2;">flex: 2</div>
+            <div class="flex-item" style="flex: 1;">flex: 1</div>
+        </div>
+    </div>
+</div>
+
+<!-- align-self -->
+<div class="tag-card">
+    <h3>align-self (Override Alignment for One Item)</h3>
+    <div class="code-block"><span class="comment">/* Override the container's align-items for this one item */</span>
+.container { align-items: flex-start; }
+
+.special-item {
+    align-self: center;      <span class="comment">/* just this item is centered */</span>
+    align-self: flex-end;    <span class="comment">/* just this item at the bottom */</span>
+    align-self: stretch;     <span class="comment">/* just this item stretches */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">align-self — each item positioned differently:</div>
+        <div class="flex-demo" style="align-items: flex-start; min-height: 120px;">
+            <div class="flex-item" style="align-self: flex-start;">start</div>
+            <div class="flex-item" style="align-self: center;">center</div>
+            <div class="flex-item" style="align-self: flex-end;">end</div>
+            <div class="flex-item" style="align-self: stretch;">stretch</div>
+        </div>
+    </div>
+</div>
+
+<!-- order -->
+<div class="tag-card">
+    <h3>order (Reorder Items)</h3>
+    <div class="code-block"><span class="comment">/* Change visual order without changing HTML */</span>
+.item { order: 0; }          <span class="comment">/* default */</span>
+.item-first { order: -1; }   <span class="comment">/* moves before all order:0 items */</span>
+.item-last { order: 99; }    <span class="comment">/* moves after all order:0 items */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">order: changed visual order (HTML order: 1, 2, 3, 4)</div>
+        <div class="flex-demo">
+            <div class="flex-item" style="order: 3;">1 (order: 3)</div>
+            <div class="flex-item" style="order: 1;">2 (order: 1)</div>
+            <div class="flex-item" style="order: 4;">3 (order: 4)</div>
+            <div class="flex-item" style="order: 2;">4 (order: 2)</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Real-World Flexbox Patterns</h2>
+<!-- ============================================================ -->
+
+<!-- Navbar -->
+<div class="tag-card">
+    <h3>Pattern 1: Navigation Bar</h3>
+    <div class="code-block"><span class="comment">/* Logo on left, links on right */</span>
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #2c3e50;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Navbar:</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #2c3e50; border-radius: 6px; color: white;">
+            <div style="font-weight: bold; font-size: 1.2em;">🌐 MySite</div>
+            <div style="display: flex; gap: 20px;">
+                <span>Home</span><span>About</span><span>Services</span><span>Contact</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card Row -->
+<div class="tag-card">
+    <h3>Pattern 2: Card Row (Responsive)</h3>
+    <div class="code-block">.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    flex: 1 1 250px;     <span class="comment">/* grow, shrink, min 250px before wrapping */</span>
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Responsive card row (resize the browser to see wrapping):</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+            <div style="flex: 1 1 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <strong>Card 1</strong><br>Responsive flex card
+            </div>
+            <div style="flex: 1 1 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <strong>Card 2</strong><br>Wraps when needed
+            </div>
+            <div style="flex: 1 1 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <strong>Card 3</strong><br>Equal height cards
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sidebar Layout -->
+<div class="tag-card">
+    <h3>Pattern 3: Sidebar + Main Content</h3>
+    <div class="code-block">.layout {
+    display: flex;
+    gap: 20px;
+}
+
+.sidebar {
+    flex: 0 0 250px;    <span class="comment">/* fixed 250px width, don't grow, don't shrink */</span>
+}
+
+.main-content {
+    flex: 1;            <span class="comment">/* take all remaining space */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Sidebar layout:</div>
+        <div style="display: flex; gap: 15px;">
+            <div style="flex: 0 0 150px; background: #e8eaf6; padding: 15px; border-radius: 6px;">
+                <strong>Sidebar</strong><br>
+                <small>flex: 0 0 150px</small>
+            </div>
+            <div style="flex: 1; background: #f1f8e9; padding: 15px; border-radius: 6px;">
+                <strong>Main Content</strong><br>
+                <small>flex: 1 (takes remaining space)</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="tag-card">
+    <h3>Pattern 4: Push Footer to Bottom</h3>
+    <div class="code-block"><span class="comment">/* Footer sticks to bottom even if content is short */</span>
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;   <span class="comment">/* main content fills all available space */</span>
+}
+
+footer {
+    <span class="comment">/* footer naturally sits at the bottom */</span>
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Flexbox Quick Reference</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Container Properties</h3>
+    <table>
+        <tr><th>Property</th><th>Common Values</th><th>What it does</th></tr>
+        <tr><td><code>display: flex</code></td><td><code>flex</code>, <code>inline-flex</code></td><td>Enables flexbox</td></tr>
+        <tr><td><code>flex-direction</code></td><td><code>row</code>, <code>column</code></td><td>Main axis direction</td></tr>
+        <tr><td><code>justify-content</code></td><td><code>center</code>, <code>space-between</code>, <code>space-evenly</code></td><td>Main axis spacing</td></tr>
+        <tr><td><code>align-items</code></td><td><code>center</code>, <code>stretch</code>, <code>flex-start</code></td><td>Cross axis alignment</td></tr>
+        <tr><td><code>flex-wrap</code></td><td><code>wrap</code>, <code>nowrap</code></td><td>Allow line wrapping</td></tr>
+        <tr><td><code>gap</code></td><td><code>10px</code>, <code>10px 20px</code></td><td>Space between items</td></tr>
+    </table>
+
+    <h3>Item Properties</h3>
+    <table>
+        <tr><th>Property</th><th>Common Values</th><th>What it does</th></tr>
+        <tr><td><code>flex</code></td><td><code>1</code>, <code>0 0 300px</code>, <code>1 1 200px</code></td><td>Grow, shrink, and size</td></tr>
+        <tr><td><code>align-self</code></td><td><code>center</code>, <code>flex-end</code></td><td>Override alignment for one item</td></tr>
+        <tr><td><code>order</code></td><td><code>-1</code>, <code>0</code>, <code>99</code></td><td>Visual order</td></tr>
+    </table>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="03-colors-backgrounds-display.html">← Colors & Display</a>
+    <strong>Next up:</strong> <a href="05-css-grid.html">CSS Grid →</a>
+</div>
+
+</body>
+</html>

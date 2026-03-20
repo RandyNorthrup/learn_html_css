@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Reference: Text Content Elements</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .tag-name { font-family: 'Courier New', monospace; font-size: 1.3em; color: #e44d26; font-weight: bold; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+    </style>
+</head>
+<body>
+
+<h1>📝 HTML Reference: Text Content Elements</h1>
+
+<div class="nav-links">
+    <a href="01-document-structure.html">← Document Structure</a>
+    <a href="03-links-images-media.html">Links & Media →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>Headings: &lt;h1&gt; through &lt;h6&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;h1&gt; &lt;h2&gt; &lt;h3&gt; &lt;h4&gt; &lt;h5&gt; &lt;h6&gt;</div>
+    <p><strong>What they do:</strong> Define headings in order of importance. <code>&lt;h1&gt;</code> is the most important (main heading), <code>&lt;h6&gt;</code> is the least.</p>
+    <p><strong>Why they're needed:</strong> They create a document outline that helps screen readers navigate the page, and search engines understand your content hierarchy.</p>
+
+    <div class="code-block">&lt;h1&gt;The Complete Guide to Coffee&lt;/h1&gt;
+&lt;p&gt;Everything you need to know about brewing the perfect cup.&lt;/p&gt;
+
+&lt;h2&gt;Types of Coffee Beans&lt;/h2&gt;
+&lt;p&gt;There are four main types of coffee beans...&lt;/p&gt;
+
+&lt;h3&gt;Arabica&lt;/h3&gt;
+&lt;p&gt;Arabica beans make up about 60% of world production...&lt;/p&gt;
+
+&lt;h3&gt;Robusta&lt;/h3&gt;
+&lt;p&gt;Robusta beans are hardier and contain more caffeine...&lt;/p&gt;
+
+&lt;h2&gt;Brewing Methods&lt;/h2&gt;
+&lt;p&gt;How you brew affects the final taste...&lt;/p&gt;
+
+&lt;h3&gt;Pour Over&lt;/h3&gt;
+&lt;h3&gt;French Press&lt;/h3&gt;
+&lt;h3&gt;Espresso&lt;/h3&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <h1 style="font-size: 2em; margin: 5px 0;">The Complete Guide to Coffee</h1>
+        <p>Everything you need to know about brewing the perfect cup.</p>
+        <h2 style="font-size: 1.5em; margin: 10px 0 5px;">Types of Coffee Beans</h2>
+        <p>There are four main types of coffee beans...</p>
+        <h3 style="font-size: 1.17em; margin: 8px 0 5px;">Arabica</h3>
+        <p>Arabica beans make up about 60% of world production...</p>
+    </div>
+
+    <div class="do-box">✅ <strong>DO:</strong>
+        <br>• Use only ONE <code>&lt;h1&gt;</code> per page (the main title)
+        <br>• Follow heading hierarchy: h1 → h2 → h3 (don't skip from h1 to h4)
+        <br>• Use headings to create logical sections (think of it like a book outline)
+    </div>
+    <div class="dont-box">❌ <strong>DON'T:</strong>
+        <br>• Don't use headings just to make text bigger — use CSS for that
+        <br>• Don't skip levels (e.g., h1 then h4 with no h2 or h3)
+        <br>• Don't use multiple h1 tags on one page
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Paragraphs: &lt;p&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;p&gt;</div>
+    <p><strong>What it does:</strong> Defines a paragraph of text. The browser adds vertical spacing between paragraphs automatically.</p>
+    <p><strong>Why it's needed:</strong> It's the primary element for body text. Without it, all your text would run together in one big blob.</p>
+
+    <div class="code-block">&lt;p&gt;Coffee is one of the most popular beverages in the world. Over 2 billion
+cups are consumed every single day.&lt;/p&gt;
+
+&lt;p&gt;The history of coffee dates back to the 15th century. Legend has it that
+an Ethiopian goat herder named Kaldi discovered the energizing effects of
+coffee berries.&lt;/p&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use <code>&lt;p&gt;</code> for any block of related text. Each distinct thought or topic gets its own paragraph.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong>
+        <br>• Don't use <code>&lt;br&gt;&lt;br&gt;</code> to create spacing between text — use separate <code>&lt;p&gt;</code> tags instead
+        <br>• Don't put headings, lists, or other block elements inside a paragraph
+        <br>• Don't use empty paragraphs <code>&lt;p&gt;&lt;/p&gt;</code> for spacing — use CSS margin instead
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Line Break: &lt;br&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;br&gt;</div>
+    <p><strong>What it does:</strong> Creates a line break (moves to the next line) without starting a new paragraph.</p>
+    <p><strong>Why it's needed:</strong> For content where line breaks are meaningful, like addresses or poetry.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- GOOD use — a street address where line breaks matter --&gt;</span>
+&lt;address&gt;
+    Acme Web Design&lt;br&gt;
+    123 Main Street&lt;br&gt;
+    Portland, OR 97201
+&lt;/address&gt;
+
+<span class="comment">&lt;!-- GOOD use — a poem where line breaks are part of the content --&gt;</span>
+&lt;p&gt;
+    Roses are red,&lt;br&gt;
+    Violets are blue,&lt;br&gt;
+    HTML is awesome,&lt;br&gt;
+    And so are you.
+&lt;/p&gt;</div>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong> Never use multiple <code>&lt;br&gt;</code> tags for spacing. If you need space between elements, use CSS <code>margin</code> or <code>padding</code>.
+    <br><br>Bad: <code>&lt;p&gt;First paragraph&lt;/p&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;p&gt;Second paragraph&lt;/p&gt;</code></div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Horizontal Rule: &lt;hr&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;hr&gt;</div>
+    <p><strong>What it does:</strong> Creates a thematic break — a horizontal line that separates sections of content.</p>
+    <p><strong>Why it's needed:</strong> Indicates a shift in topic or a scene break in a story.</p>
+
+    <div class="code-block">&lt;h2&gt;Chapter 1: The Beginning&lt;/h2&gt;
+&lt;p&gt;It was a dark and stormy night...&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h2&gt;Chapter 2: The Journey&lt;/h2&gt;
+&lt;p&gt;The next morning, everything had changed...&lt;/p&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <strong>Chapter 1: The Beginning</strong>
+        <p>It was a dark and stormy night...</p>
+        <hr>
+        <strong>Chapter 2: The Journey</strong>
+        <p>The next morning, everything had changed...</p>
+    </div>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use <code>&lt;hr&gt;</code> just for decoration. If you want a decorative line, use CSS <code>border-bottom</code> instead.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Blockquote: &lt;blockquote&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;blockquote&gt;</div>
+    <p><strong>What it does:</strong> Represents a section that is a quotation from another source. The browser typically indents it.</p>
+    <p><strong>Why it's needed:</strong> Properly attributes and visually distinguishes quoted content.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Simple blockquote --&gt;</span>
+&lt;blockquote&gt;
+    &lt;p&gt;The only way to do great work is to love what you do.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+<span class="comment">&lt;!-- With citation (the proper way) --&gt;</span>
+&lt;blockquote cite="https://www.brainyquote.com/quotes/steve_jobs"&gt;
+    &lt;p&gt;The only way to do great work is to love what you do.&lt;/p&gt;
+    &lt;footer&gt;— &lt;cite&gt;Steve Jobs&lt;/cite&gt;, Stanford Commencement Speech, 2005&lt;/footer&gt;
+&lt;/blockquote&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <blockquote style="border-left: 4px solid #ccc; padding-left: 15px; margin: 10px 20px;">
+            <p>The only way to do great work is to love what you do.</p>
+            <footer>— <cite>Steve Jobs</cite>, Stanford Commencement Speech, 2005</footer>
+        </blockquote>
+    </div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use for actual quotations from external sources. Include a <code>cite</code> attribute with the source URL when possible.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use blockquote for indentation — use CSS <code>margin-left</code> instead.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Preformatted Text: &lt;pre&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;pre&gt;</div>
+    <p><strong>What it does:</strong> Preserves whitespace exactly as written — spaces, tabs, and line breaks are all rendered. Displayed in a monospace font.</p>
+    <p><strong>Why it's needed:</strong> For displaying code, ASCII art, or any text where exact spacing matters.</p>
+
+    <div class="code-block">&lt;pre&gt;
+function greet(name) {
+    if (name) {
+        return "Hello, " + name + "!";
+    }
+    return "Hello, stranger!";
+}
+&lt;/pre&gt;
+
+<span class="comment">&lt;!-- For code specifically, combine with &lt;code&gt; --&gt;</span>
+&lt;pre&gt;&lt;code&gt;
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+&lt;/code&gt;&lt;/pre&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+function greet(name) {
+    if (name) {
+        return "Hello, " + name + "!";
+    }
+    return "Hello, stranger!";
+}
+</pre>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Inline Text Elements</h2>
+<!-- ============================================================ -->
+
+<p>These elements format <em>parts</em> of text within a paragraph (they don't create new blocks):</p>
+
+<!-- <strong> and <em> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;strong&gt; and &lt;em&gt;</div>
+    <p><strong>What they do:</strong></p>
+    <ul>
+        <li><code>&lt;strong&gt;</code> = <strong>Strong importance</strong> (renders bold by default)</li>
+        <li><code>&lt;em&gt;</code> = <em>Emphasis</em> (renders italic by default)</li>
+    </ul>
+
+    <div class="code-block">&lt;p&gt;Please &lt;strong&gt;do not&lt;/strong&gt; feed the animals.&lt;/p&gt;
+
+&lt;p&gt;I &lt;em&gt;really&lt;/em&gt; enjoyed that movie.&lt;/p&gt;
+
+&lt;p&gt;This product contains &lt;strong&gt;allergens&lt;/strong&gt;. Please read the label
+&lt;em&gt;carefully&lt;/em&gt; before consuming.&lt;/p&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <p>Please <strong>do not</strong> feed the animals.</p>
+        <p>I <em>really</em> enjoyed that movie.</p>
+        <p>This product contains <strong>allergens</strong>. Please read the label <em>carefully</em> before consuming.</p>
+    </div>
+
+    <div class="why-box">💡 <strong>strong vs b, em vs i:</strong>
+        <br>• <code>&lt;strong&gt;</code> means "this is important" — screen readers may emphasize it. Use this.
+        <br>• <code>&lt;b&gt;</code> just means "make it bold visually" — no semantic meaning. Rarely needed.
+        <br>• <code>&lt;em&gt;</code> means "stress emphasis" — like emphasizing a word when speaking.
+        <br>• <code>&lt;i&gt;</code> is for "alternate voice" — technical terms, foreign words, thoughts.
+    </div>
+</div>
+
+<!-- <b> and <i> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;b&gt; and &lt;i&gt;</div>
+    <p><strong>What they do:</strong> Stylistically different text without extra importance.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- &lt;i&gt; for technical terms, foreign words, thoughts --&gt;</span>
+&lt;p&gt;The word &lt;i&gt;schadenfreude&lt;/i&gt; has no direct English translation.&lt;/p&gt;
+&lt;p&gt;She thought to herself, &lt;i&gt;this can't be happening.&lt;/i&gt;&lt;/p&gt;
+
+<span class="comment">&lt;!-- &lt;b&gt; for keywords in a summary, product names --&gt;</span>
+&lt;p&gt;The &lt;b&gt;MacBook Pro&lt;/b&gt; features a new M4 chip.&lt;/p&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <p>The word <i>schadenfreude</i> has no direct English translation.</p>
+        <p>She thought to herself, <i>this can't be happening.</i></p>
+        <p>The <b>MacBook Pro</b> features a new M4 chip.</p>
+    </div>
+</div>
+
+<!-- <code>, <kbd>, <samp>, <var> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;code&gt; &lt;kbd&gt; &lt;samp&gt; &lt;var&gt;</div>
+    <p><strong>Technical inline elements:</strong></p>
+
+    <div class="code-block"><span class="comment">&lt;!-- &lt;code&gt; — inline code snippets --&gt;</span>
+&lt;p&gt;Use the &lt;code&gt;console.log()&lt;/code&gt; function to debug.&lt;/p&gt;
+
+<span class="comment">&lt;!-- &lt;kbd&gt; — keyboard input --&gt;</span>
+&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; to save.&lt;/p&gt;
+
+<span class="comment">&lt;!-- &lt;samp&gt; — sample output from a program --&gt;</span>
+&lt;p&gt;The console displays: &lt;samp&gt;Error: file not found&lt;/samp&gt;&lt;/p&gt;
+
+<span class="comment">&lt;!-- &lt;var&gt; — a variable or placeholder --&gt;</span>
+&lt;p&gt;The area of a circle is &lt;var&gt;π&lt;/var&gt; × &lt;var&gt;r&lt;/var&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <p>Use the <code style="background:#f0f0f0; padding: 2px 6px;">console.log()</code> function to debug.</p>
+        <p>Press <kbd style="background: #eee; border: 1px solid #ccc; border-radius: 3px; padding: 1px 5px;">Ctrl</kbd> + <kbd style="background: #eee; border: 1px solid #ccc; border-radius: 3px; padding: 1px 5px;">S</kbd> to save.</p>
+        <p>The console displays: <samp style="font-family: monospace;">Error: file not found</samp></p>
+        <p>The area of a circle is <var>π</var> × <var>r</var><sup>2</sup></p>
+    </div>
+</div>
+
+<!-- <mark> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;mark&gt;</div>
+    <p><strong>What it does:</strong> Highlights text, like a yellow highlighter pen.</p>
+    <p><strong>When to use:</strong> Search results, drawing attention to relevant parts of a quote.</p>
+
+    <div class="code-block">&lt;p&gt;Search results for "coffee":&lt;/p&gt;
+&lt;p&gt;The best &lt;mark&gt;coffee&lt;/mark&gt; shops in Portland serve locally roasted
+&lt;mark&gt;coffee&lt;/mark&gt; beans from small farms.&lt;/p&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <p>The best <mark>coffee</mark> shops in Portland serve locally roasted <mark>coffee</mark> beans from small farms.</p>
+    </div>
+</div>
+
+<!-- <small> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;small&gt;</div>
+    <p><strong>What it does:</strong> Represents side comments, fine print, or legal disclaimers.</p>
+
+    <div class="code-block">&lt;p&gt;Special offer: Buy 2 get 1 free!&lt;/p&gt;
+&lt;p&gt;&lt;small&gt;Offer valid while supplies last. Cannot be combined with other discounts.&lt;/small&gt;&lt;/p&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;&lt;small&gt;&amp;copy; 2026 Coffee Corner Cafe. All rights reserved.&lt;/small&gt;&lt;/p&gt;
+&lt;/footer&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <p>Special offer: Buy 2 get 1 free!</p>
+        <p><small>Offer valid while supplies last. Cannot be combined with other discounts.</small></p>
+    </div>
+</div>
+
+<!-- <del>, <ins>, <s> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;del&gt; &lt;ins&gt; &lt;s&gt;</div>
+    <p><strong>What they do:</strong></p>
+    <ul>
+        <li><code>&lt;del&gt;</code> = Deleted/removed text (strikethrough)</li>
+        <li><code>&lt;ins&gt;</code> = Inserted/added text (underlined)</li>
+        <li><code>&lt;s&gt;</code> = Text that is no longer relevant (strikethrough, but different meaning than del)</li>
+    </ul>
+
+    <div class="code-block"><span class="comment">&lt;!-- Showing edits to a document --&gt;</span>
+&lt;p&gt;The meeting is at &lt;del&gt;3:00 PM&lt;/del&gt; &lt;ins&gt;4:00 PM&lt;/ins&gt; on Friday.&lt;/p&gt;
+
+<span class="comment">&lt;!-- Showing a price change --&gt;</span>
+&lt;p&gt;Price: &lt;s&gt;$49.99&lt;/s&gt; &lt;strong&gt;$29.99&lt;/strong&gt;&lt;/p&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <p>The meeting is at <del>3:00 PM</del> <ins>4:00 PM</ins> on Friday.</p>
+        <p>Price: <s>$49.99</s> <strong>$29.99</strong></p>
+    </div>
+</div>
+
+<!-- <sup> and <sub> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;sup&gt; and &lt;sub&gt;</div>
+    <p><strong>What they do:</strong> Superscript (raised) and subscript (lowered) text.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Superscript: footnotes, exponents, ordinals --&gt;</span>
+&lt;p&gt;E = mc&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;This claim needs a source.&lt;sup&gt;&lt;a href="#ref1"&gt;[1]&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+
+<span class="comment">&lt;!-- Subscript: chemical formulas --&gt;</span>
+&lt;p&gt;Water is H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;Carbon dioxide is CO&lt;sub&gt;2&lt;/sub&gt;&lt;/p&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <p>E = mc<sup>2</sup></p>
+        <p>Water is H<sub>2</sub>O</p>
+        <p>Carbon dioxide is CO<sub>2</sub></p>
+    </div>
+</div>
+
+<!-- <abbr> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;abbr&gt;</div>
+    <p><strong>What it does:</strong> Marks an abbreviation or acronym. Hovering shows the full text.</p>
+
+    <div class="code-block">&lt;p&gt;The &lt;abbr title="World Health Organization"&gt;WHO&lt;/abbr&gt; was founded in 1948.&lt;/p&gt;
+&lt;p&gt;You can write styles using &lt;abbr title="Cascading Style Sheets"&gt;CSS&lt;/abbr&gt;.&lt;/p&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders (hover over the abbreviation):</div>
+        <p>The <abbr title="World Health Organization">WHO</abbr> was founded in 1948.</p>
+        <p>You can write styles using <abbr title="Cascading Style Sheets">CSS</abbr>.</p>
+    </div>
+</div>
+
+<!-- <time> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;time&gt;</div>
+    <p><strong>What it does:</strong> Represents a date, time, or duration in a machine-readable format.</p>
+    <p><strong>Why it's needed:</strong> Search engines and assistants can understand the actual date/time.</p>
+
+    <div class="code-block">&lt;p&gt;The concert is on &lt;time datetime="2026-07-15"&gt;July 15, 2026&lt;/time&gt;.&lt;/p&gt;
+&lt;p&gt;Doors open at &lt;time datetime="19:30"&gt;7:30 PM&lt;/time&gt;.&lt;/p&gt;
+&lt;p&gt;Published &lt;time datetime="2026-03-19T10:30:00"&gt;March 19, 2026 at 10:30am&lt;/time&gt;.&lt;/p&gt;</div>
+</div>
+
+<!-- <address> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;address&gt;</div>
+    <p><strong>What it does:</strong> Contact information for the author or owner of a document/section.</p>
+
+    <div class="code-block">&lt;address&gt;
+    &lt;p&gt;Written by &lt;a href="mailto:jane@example.com"&gt;Jane Doe&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;Coffee Corner Cafe&lt;br&gt;
+    123 Main Street&lt;br&gt;
+    Portland, OR 97201&lt;/p&gt;
+&lt;/address&gt;</div>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use <code>&lt;address&gt;</code> for any random address. It's specifically for contact info related to the page or article author.</div>
+</div>
+
+<!-- <span> and <div> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;span&gt; and &lt;div&gt;</div>
+    <p><strong>What they do:</strong> Generic containers with NO semantic meaning.</p>
+    <ul>
+        <li><code>&lt;span&gt;</code> = Inline container (for styling a piece of text)</li>
+        <li><code>&lt;div&gt;</code> = Block container (for grouping elements)</li>
+    </ul>
+
+    <div class="code-block"><span class="comment">&lt;!-- &lt;span&gt; wraps inline content for styling --&gt;</span>
+&lt;p&gt;Your total is &lt;span style="color: green; font-weight: bold;"&gt;$42.50&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;Status: &lt;span class="badge-active"&gt;Active&lt;/span&gt;&lt;/p&gt;
+
+<span class="comment">&lt;!-- &lt;div&gt; groups block content --&gt;</span>
+&lt;div class="card"&gt;
+    &lt;h3&gt;Product Name&lt;/h3&gt;
+    &lt;p&gt;Product description&lt;/p&gt;
+    &lt;p&gt;$29.99&lt;/p&gt;
+&lt;/div&gt;</div>
+
+    <div class="why-box">💡 <strong>Important rule:</strong> <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> are your LAST RESORT. Always check if there's a semantic element first:
+        <br>• Need a navigation section? Use <code>&lt;nav&gt;</code> not <code>&lt;div&gt;</code>
+        <br>• Need to emphasize text? Use <code>&lt;strong&gt;</code> not <code>&lt;span style="font-weight:bold"&gt;</code>
+        <br>• Need a page header? Use <code>&lt;header&gt;</code> not <code>&lt;div class="header"&gt;</code>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Entity Characters</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Some characters have special meaning in HTML. To display them as text, use <strong>HTML entities</strong>:</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- You can't just type &lt; or &gt; because the browser thinks it's a tag --&gt;</span>
+&lt;p&gt;To create a paragraph, use &amp;lt;p&amp;gt; tags.&lt;/p&gt;
+<span class="comment">&lt;!-- Renders as: To create a paragraph, use &lt;p&gt; tags. --&gt;</span>
+
+<span class="comment">&lt;!-- Common HTML entities --&gt;</span>
+&amp;lt;     →  &lt;     (less than)
+&amp;gt;     →  &gt;     (greater than)
+&amp;amp;    →  &amp;     (ampersand)
+&amp;quot;   →  "      (double quote)
+&amp;apos;   →  '      (apostrophe)
+&amp;nbsp;   →         (non-breaking space)
+&amp;copy;   →  ©      (copyright)
+&amp;mdash;  →  —      (em dash)
+&amp;ndash;  →  –      (en dash)
+&amp;hellip; →  …      (ellipsis)</div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="01-document-structure.html">← Document Structure</a>
+    <strong>Next up:</strong> <a href="03-links-images-media.html">Links, Images & Media →</a>
+</div>
+
+</body>
+</html>

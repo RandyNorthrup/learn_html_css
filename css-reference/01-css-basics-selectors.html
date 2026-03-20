@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference: Basics, Selectors & Specificity</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .tag-name { font-family: 'Courier New', monospace; font-size: 1.3em; color: #264de4; font-weight: bold; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .css-prop { color: #9cdcfe; }
+        .css-val { color: #ce9178; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #264de4; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        /* Demo styles */
+        .demo-box { padding: 15px; margin: 5px 0; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<h1>🎨 CSS Reference: Basics, Selectors & Specificity</h1>
+
+<div class="nav-links">
+    <a href="../html-reference/06-semantic-and-misc.html">← HTML Reference</a>
+    <a href="02-box-model-typography.html">Box Model & Typography →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>What is CSS?</h2>
+<!-- ============================================================ -->
+
+<p><strong>CSS (Cascading Style Sheets)</strong> controls how HTML elements <strong>look</strong>. While HTML defines the structure and content, CSS defines the visual presentation — colors, sizes, spacing, layout, animations, and more.</p>
+
+<div class="why-box">💡 <strong>The separation:</strong>
+    <br>• <strong>HTML</strong> = "This is a heading, this is a paragraph, this is an image"
+    <br>• <strong>CSS</strong> = "The heading should be blue, the paragraph should use Arial font, the image should be 300px wide"
+</div>
+
+<!-- ============================================================ -->
+<h2>Three Ways to Add CSS</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>1. External Stylesheet (BEST)</h3>
+    <p>Create a separate <code>.css</code> file and link it in your HTML:</p>
+
+    <div class="code-block"><span class="comment">/* File: styles.css */</span>
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    color: navy;
+    font-size: 2.5rem;
+}</div>
+
+    <div class="code-block"><span class="comment">&lt;!-- In your HTML file: --&gt;</span>
+&lt;head&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;</div>
+
+    <div class="do-box">✅ <strong>This is the preferred method.</strong> One CSS file can style multiple HTML pages. Changes in one place update everywhere. The browser can cache the CSS file for faster loading.</div>
+</div>
+
+<div class="tag-card">
+    <h3>2. Internal Stylesheet</h3>
+    <p>CSS written inside a <code>&lt;style&gt;</code> tag in the HTML head:</p>
+
+    <div class="code-block">&lt;head&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: navy;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;</div>
+
+    <p>OK for small projects or single-page demos. Not ideal for multi-page sites.</p>
+</div>
+
+<div class="tag-card">
+    <h3>3. Inline Styles (AVOID)</h3>
+    <p>CSS written directly on an HTML element:</p>
+
+    <div class="code-block">&lt;h1 style="color: navy; font-size: 2.5rem;"&gt;Hello World&lt;/h1&gt;
+&lt;p style="font-family: Arial; color: #666;"&gt;Some text.&lt;/p&gt;</div>
+
+    <div class="dont-box">❌ <strong>Avoid inline styles.</strong> They're hard to maintain, can't be reused, override everything, and mix content with presentation. Only use them when absolutely necessary (like HTML emails).</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Syntax (How to Write CSS)</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="code-block"><span class="comment">/* CSS Rule Structure: */</span>
+
+selector {
+    property: value;
+    property: value;
+    property: value;
+}
+
+<span class="comment">/* Real example: */</span>
+h1 {
+    color: navy;           <span class="comment">/* text color */</span>
+    font-size: 2.5rem;     <span class="comment">/* text size */</span>
+    margin-bottom: 20px;   <span class="comment">/* space below */</span>
+    text-align: center;    <span class="comment">/* centered text */</span>
+}
+
+<span class="comment">/* Multiple selectors sharing styles: */</span>
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    color: #2c3e50;
+}
+
+<span class="comment">/* CSS comments look like this */</span>
+<span class="comment">/* They're ignored by the browser */</span></div>
+
+    <div class="why-box">💡 <strong>Key syntax rules:</strong>
+        <br>• Each property-value pair ends with a <strong>semicolon</strong> <code>;</code>
+        <br>• Properties and values are separated by a <strong>colon</strong> <code>:</code>
+        <br>• Rules are wrapped in <strong>curly braces</strong> <code>{ }</code>
+        <br>• Comments use <code>/* comment */</code>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Selectors — THE COMPLETE GUIDE</h2>
+<!-- ============================================================ -->
+
+<p>Selectors tell CSS <strong>which elements</strong> to style. This is one of the most important concepts to master.</p>
+
+<!-- Basic Selectors -->
+<div class="tag-card">
+    <h3>Basic Selectors</h3>
+
+    <div class="code-block"><span class="comment">/* ===== ELEMENT SELECTOR ===== */</span>
+<span class="comment">/* Targets ALL elements of that type */</span>
+p {
+    color: #333;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+<span class="comment">/* ===== CLASS SELECTOR ===== */</span>
+<span class="comment">/* Targets elements with a specific class attribute */</span>
+<span class="comment">/* HTML: &lt;p class="highlight"&gt;Important text&lt;/p&gt; */</span>
+.highlight {
+    background-color: yellow;
+    font-weight: bold;
+}
+
+<span class="comment">/* HTML: &lt;div class="card"&gt;...&lt;/div&gt; */</span>
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+<span class="comment">/* ===== ID SELECTOR ===== */</span>
+<span class="comment">/* Targets ONE specific element with that ID */</span>
+<span class="comment">/* HTML: &lt;header id="main-header"&gt;...&lt;/header&gt; */</span>
+#main-header {
+    background-color: navy;
+    color: white;
+    padding: 20px;
+}
+
+<span class="comment">/* ===== UNIVERSAL SELECTOR ===== */</span>
+<span class="comment">/* Targets EVERY element */</span>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}</div>
+
+    <table>
+        <tr><th>Selector</th><th>Syntax</th><th>What it targets</th><th>Example</th></tr>
+        <tr><td>Element</td><td><code>p</code></td><td>All <code>&lt;p&gt;</code> elements</td><td><code>p { color: blue; }</code></td></tr>
+        <tr><td>Class</td><td><code>.name</code></td><td>Elements with <code>class="name"</code></td><td><code>.card { padding: 20px; }</code></td></tr>
+        <tr><td>ID</td><td><code>#name</code></td><td>Element with <code>id="name"</code></td><td><code>#logo { width: 100px; }</code></td></tr>
+        <tr><td>Universal</td><td><code>*</code></td><td>All elements</td><td><code>* { box-sizing: border-box; }</code></td></tr>
+    </table>
+
+    <div class="why-box">💡 <strong>Classes vs IDs:</strong>
+        <br>• <strong>Classes</strong> can be reused on multiple elements. Use a <strong>dot</strong> in CSS: <code>.card</code>
+        <br>• <strong>IDs</strong> must be unique — only one per page. Use a <strong>hash</strong> in CSS: <code>#main-header</code>
+        <br>• <strong>Prefer classes for styling.</strong> IDs are best for JavaScript targeting and anchor links.
+    </div>
+</div>
+
+<!-- Combinator Selectors -->
+<div class="tag-card">
+    <h3>Combinator Selectors (Targeting Based on Relationships)</h3>
+
+    <div class="code-block"><span class="comment">/* ===== DESCENDANT SELECTOR (space) ===== */</span>
+<span class="comment">/* Targets &lt;a&gt; elements ANYWHERE inside &lt;nav&gt; */</span>
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+<span class="comment">/* Targets &lt;li&gt; inside &lt;ul&gt; inside .sidebar */</span>
+.sidebar ul li {
+    padding: 5px 0;
+}
+
+<span class="comment">/* ===== CHILD SELECTOR (&gt;) ===== */</span>
+<span class="comment">/* Targets ONLY direct children, not deeper nested */</span>
+.menu &gt; li {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+<span class="comment">/* ===== ADJACENT SIBLING (+) ===== */</span>
+<span class="comment">/* Targets the element IMMEDIATELY after another */</span>
+h2 + p {
+    font-size: 1.1em;  <span class="comment">/* first paragraph after any h2 */</span>
+    font-weight: bold;
+}
+
+<span class="comment">/* ===== GENERAL SIBLING (~) ===== */</span>
+<span class="comment">/* Targets ALL siblings after another */</span>
+h2 ~ p {
+    margin-left: 20px;  <span class="comment">/* all paragraphs that follow an h2 */</span>
+}</div>
+
+    <table>
+        <tr><th>Combinator</th><th>Syntax</th><th>What it means</th></tr>
+        <tr><td>Descendant</td><td><code>A B</code></td><td>B anywhere inside A</td></tr>
+        <tr><td>Child</td><td><code>A &gt; B</code></td><td>B directly inside A (not deeper)</td></tr>
+        <tr><td>Adjacent sibling</td><td><code>A + B</code></td><td>B immediately after A (same parent)</td></tr>
+        <tr><td>General sibling</td><td><code>A ~ B</code></td><td>Any B after A (same parent)</td></tr>
+    </table>
+</div>
+
+<!-- Attribute Selectors -->
+<div class="tag-card">
+    <h3>Attribute Selectors</h3>
+    <p>Target elements based on their attributes:</p>
+
+    <div class="code-block"><span class="comment">/* Has the attribute at all */</span>
+[required] {
+    border-color: red;
+}
+
+<span class="comment">/* Attribute equals a value */</span>
+[type="email"] {
+    background-image: url('email-icon.svg');
+}
+
+input[type="text"] {
+    border: 2px solid #ccc;
+}
+
+<span class="comment">/* Attribute starts with a value (^=) */</span>
+a[href^="https"] {
+    color: green;  <span class="comment">/* external links */</span>
+}
+
+<span class="comment">/* Attribute ends with a value ($=) */</span>
+a[href$=".pdf"] {
+    color: red;  <span class="comment">/* PDF links */</span>
+}
+a[href$=".pdf"]::after {
+    content: " (PDF)";
+}
+
+<span class="comment">/* Attribute contains a value (*=) */</span>
+a[href*="youtube"] {
+    color: red;  <span class="comment">/* YouTube links */</span>
+}</div>
+
+    <table>
+        <tr><th>Selector</th><th>Meaning</th><th>Example Use</th></tr>
+        <tr><td><code>[attr]</code></td><td>Has the attribute</td><td>Style all required inputs</td></tr>
+        <tr><td><code>[attr="value"]</code></td><td>Exact match</td><td>Style specific input types</td></tr>
+        <tr><td><code>[attr^="value"]</code></td><td>Starts with</td><td>Style external links</td></tr>
+        <tr><td><code>[attr$="value"]</code></td><td>Ends with</td><td>Style by file extension</td></tr>
+        <tr><td><code>[attr*="value"]</code></td><td>Contains</td><td>Style links to specific sites</td></tr>
+    </table>
+</div>
+
+<!-- Pseudo-class Selectors -->
+<div class="tag-card">
+    <h3>Pseudo-class Selectors (State-based)</h3>
+    <p>Target elements in a specific <strong>state</strong>:</p>
+
+    <div class="code-block"><span class="comment">/* ===== HOVER, FOCUS, ACTIVE ===== */</span>
+a:hover {
+    color: #e44d26;           <span class="comment">/* mouse hovers over link */</span>
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 2px solid blue;   <span class="comment">/* link has keyboard focus */</span>
+}
+
+button:active {
+    transform: scale(0.98);    <span class="comment">/* button is being clicked */</span>
+}
+
+<span class="comment">/* ===== VISITED LINKS ===== */</span>
+a:link { color: blue; }        <span class="comment">/* unvisited */</span>
+a:visited { color: purple; }   <span class="comment">/* visited */</span>
+
+<span class="comment">/* ===== FORM STATES ===== */</span>
+input:focus {
+    border-color: #264de4;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(38,77,228,0.2);
+}
+
+input:disabled {
+    background: #eee;
+    cursor: not-allowed;
+}
+
+input:checked + label {
+    font-weight: bold;
+}
+
+input:valid {
+    border-color: green;
+}
+
+input:invalid {
+    border-color: red;
+}
+
+input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+<span class="comment">/* ===== STRUCTURAL PSEUDO-CLASSES ===== */</span>
+<span class="comment">/* First and last child */</span>
+li:first-child { font-weight: bold; }
+li:last-child { border-bottom: none; }
+
+<span class="comment">/* Nth child — incredibly powerful! */</span>
+tr:nth-child(even) {
+    background: #f5f5f5;  <span class="comment">/* zebra-stripe table rows */</span>
+}
+
+tr:nth-child(odd) {
+    background: white;
+}
+
+<span class="comment">/* Every 3rd item */</span>
+.gallery-item:nth-child(3n) {
+    margin-right: 0;
+}
+
+<span class="comment">/* First 3 items */</span>
+li:nth-child(-n+3) {
+    color: gold;  <span class="comment">/* top 3 */</span>
+}
+
+<span class="comment">/* Only child (no siblings) */</span>
+p:only-child {
+    font-size: 1.2em;
+}
+
+<span class="comment">/* Empty elements */</span>
+div:empty {
+    display: none;
+}
+
+<span class="comment">/* NOT selector */</span>
+p:not(.special) {
+    color: #666;  <span class="comment">/* all paragraphs EXCEPT those with class "special" */</span>
+}
+
+a:not([href^="http"]) {
+    color: navy;  <span class="comment">/* internal links only */</span>
+}</div>
+</div>
+
+<!-- Pseudo-elements -->
+<div class="tag-card">
+    <h3>Pseudo-element Selectors (Parts of Elements)</h3>
+    <p>Target specific <strong>parts</strong> of an element (use <code>::</code> double colons):</p>
+
+    <div class="code-block"><span class="comment">/* First line of a paragraph */</span>
+p::first-line {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+<span class="comment">/* First letter (for drop caps) */</span>
+.article-body p:first-of-type::first-letter {
+    font-size: 3em;
+    float: left;
+    margin-right: 8px;
+    color: #264de4;
+}
+
+<span class="comment">/* Add content before/after an element */</span>
+.required-label::after {
+    content: " *";
+    color: red;
+}
+
+blockquote::before {
+    content: "\201C";  <span class="comment">/* left double quote " */</span>
+    font-size: 3em;
+    color: #ccc;
+}
+
+<span class="comment">/* Style text selection (highlight color) */</span>
+::selection {
+    background: #264de4;
+    color: white;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Try selecting this text (it's styled with ::selection):</div>
+        <p style="font-size: 1.1em;">Try highlighting this text by clicking and dragging! The selection color on this page is customized using the <code>::selection</code> pseudo-element.</p>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>The Cascade — How CSS Decides What Wins</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>When multiple CSS rules target the same element with the same property, which one wins? CSS uses three factors in this order:</p>
+
+    <h3>1. Importance (<code>!important</code>)</h3>
+    <div class="code-block"><span class="comment">/* !important overrides EVERYTHING else */</span>
+p {
+    color: red !important;  <span class="comment">/* This wins over any other color rule */</span>
+}</div>
+    <div class="dont-box">❌ <strong>Avoid <code>!important</code></strong> — it makes debugging CSS extremely difficult. It's a sledgehammer. If you need it, your selectors probably need restructuring.</div>
+
+    <h3>2. Specificity (Most Important to Understand)</h3>
+    <p>Each selector has a specificity "score." Higher specificity wins:</p>
+
+    <div class="code-block"><span class="comment">/* Specificity is calculated as: (IDs, Classes, Elements) */</span>
+
+p                    <span class="comment">/* (0, 0, 1) — just an element */</span>
+.highlight           <span class="comment">/* (0, 1, 0) — one class */</span>
+p.highlight          <span class="comment">/* (0, 1, 1) — element + class */</span>
+#main .highlight     <span class="comment">/* (1, 1, 0) — one ID + one class */</span>
+#main p.highlight    <span class="comment">/* (1, 1, 1) — ID + class + element */</span>
+
+<span class="comment">/* Example conflict: */</span>
+p { color: blue; }                 <span class="comment">/* (0,0,1) — LOSES */</span>
+.intro { color: green; }           <span class="comment">/* (0,1,0) — WINS (higher specificity) */</span>
+
+<span class="comment">/* So &lt;p class="intro"&gt; will be GREEN */</span></div>
+
+    <table>
+        <tr><th>Selector Type</th><th>Specificity Score</th><th>Example</th></tr>
+        <tr><td>Inline style</td><td>(1, 0, 0, 0) — highest</td><td><code>style="color: red"</code></td></tr>
+        <tr><td>ID</td><td>(0, 1, 0, 0)</td><td><code>#header</code></td></tr>
+        <tr><td>Class, pseudo-class, attribute</td><td>(0, 0, 1, 0)</td><td><code>.card</code>, <code>:hover</code>, <code>[type="text"]</code></td></tr>
+        <tr><td>Element, pseudo-element</td><td>(0, 0, 0, 1)</td><td><code>p</code>, <code>::before</code></td></tr>
+        <tr><td>Universal <code>*</code></td><td>(0, 0, 0, 0)</td><td><code>*</code></td></tr>
+    </table>
+
+    <div class="why-box">💡 <strong>Think of it like comparing version numbers:</strong>
+        <br>• <code>(0,1,0,0)</code> ALWAYS beats <code>(0,0,99,99)</code> because IDs outrank classes
+        <br>• <code>(0,0,2,0)</code> beats <code>(0,0,1,5)</code> because 2 classes beats 1 class
+        <br>• Compare left to right; first difference wins
+    </div>
+
+    <h3>3. Source Order (Last One Wins)</h3>
+    <div class="code-block"><span class="comment">/* When specificity is EQUAL, the LAST rule wins */</span>
+p { color: blue; }
+p { color: red; }   <span class="comment">/* RED wins because it comes last */</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Inheritance</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Some CSS properties are passed down from parent to child elements automatically:</p>
+
+    <div class="code-block"><span class="comment">/* Set font on body — ALL text on the page inherits it */</span>
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+<span class="comment">/* Now every &lt;p&gt;, &lt;li&gt;, &lt;span&gt;, etc. uses Arial
+   without you having to style each one! */</span>
+
+<span class="comment">/* Override inheritance for specific elements */</span>
+h1 {
+    font-family: Georgia, serif;  <span class="comment">/* override inherited font */</span>
+    color: navy;                  <span class="comment">/* override inherited color */</span>
+}
+
+<span class="comment">/* Force inheritance */</span>
+a {
+    color: inherit;  <span class="comment">/* use parent's color instead of default blue */</span>
+}</div>
+
+    <h3>What Inherits and What Doesn't</h3>
+    <table>
+        <tr><th>Inherits (text-related)</th><th>Does NOT inherit (box-related)</th></tr>
+        <tr><td><code>color</code></td><td><code>margin</code></td></tr>
+        <tr><td><code>font-family</code></td><td><code>padding</code></td></tr>
+        <tr><td><code>font-size</code></td><td><code>border</code></td></tr>
+        <tr><td><code>font-weight</code></td><td><code>background</code></td></tr>
+        <tr><td><code>line-height</code></td><td><code>width</code> / <code>height</code></td></tr>
+        <tr><td><code>text-align</code></td><td><code>display</code></td></tr>
+        <tr><td><code>visibility</code></td><td><code>position</code></td></tr>
+        <tr><td><code>cursor</code></td><td><code>box-shadow</code></td></tr>
+    </table>
+
+    <div class="why-box">💡 <strong>Rule of thumb:</strong> Text-related properties inherit. Layout/box properties don't. This makes sense — you want all text inside a <code>&lt;div&gt;</code> to share the same font, but you don't want every child to have the same padding.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Units</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Absolute Units</h3>
+    <div class="code-block"><span class="comment">/* px — pixels (most common absolute unit) */</span>
+h1 { font-size: 32px; }
+.box { width: 300px; height: 200px; }
+
+<span class="comment">/* Other absolute units (rarely used in web): */</span>
+<span class="comment">/* cm, mm, in, pt, pc — avoid for screen design */</span></div>
+
+    <h3>Relative Units (PREFERRED for responsive design)</h3>
+    <div class="code-block"><span class="comment">/* rem — relative to root (html) font size */</span>
+<span class="comment">/* If root is 16px (default), 1rem = 16px */</span>
+h1 { font-size: 2rem; }      <span class="comment">/* = 32px */</span>
+p { font-size: 1rem; }        <span class="comment">/* = 16px */</span>
+small { font-size: 0.875rem; } <span class="comment">/* = 14px */</span>
+
+<span class="comment">/* em — relative to PARENT'S font size */</span>
+.parent { font-size: 20px; }
+.child { font-size: 1.5em; }  <span class="comment">/* = 30px (20 × 1.5) */</span>
+
+<span class="comment">/* % — percentage of parent */</span>
+.container { width: 80%; }     <span class="comment">/* 80% of parent's width */</span>
+
+<span class="comment">/* vw/vh — percentage of viewport (browser window) */</span>
+.hero { height: 100vh; }       <span class="comment">/* full screen height */</span>
+.title { font-size: 5vw; }     <span class="comment">/* scales with window width */</span>
+
+<span class="comment">/* ch — width of the "0" character (great for max line width) */</span>
+.article-text { max-width: 70ch; }  <span class="comment">/* ~70 characters wide */</span></div>
+
+    <table>
+        <tr><th>Unit</th><th>Relative To</th><th>Best For</th></tr>
+        <tr><td><code>px</code></td><td>Fixed</td><td>Borders, shadows, small fixed sizes</td></tr>
+        <tr><td><code>rem</code></td><td>Root font size</td><td>Font sizes, spacing, most things</td></tr>
+        <tr><td><code>em</code></td><td>Parent font size</td><td>Padding/margin relative to text size</td></tr>
+        <tr><td><code>%</code></td><td>Parent element</td><td>Widths, responsive layouts</td></tr>
+        <tr><td><code>vw</code></td><td>Viewport width</td><td>Full-width sections, responsive text</td></tr>
+        <tr><td><code>vh</code></td><td>Viewport height</td><td>Full-screen sections, hero banners</td></tr>
+        <tr><td><code>ch</code></td><td>Character width</td><td>Text column max-width</td></tr>
+    </table>
+
+    <div class="do-box">✅ <strong>Best practice:</strong> Use <code>rem</code> for font sizes and most spacing. Use <code>%</code> and viewport units for layout widths. Use <code>px</code> only for tiny fixed values like borders.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>The CSS Reset / Box-Sizing Fix</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Browsers have default styles that vary. Most developers start with a reset:</p>
+
+    <div class="code-block"><span class="comment">/* Minimal modern reset — put this at the top of your CSS */</span>
+
+<span class="comment">/* 1. Fix box-sizing (ESSENTIAL — explained in Box Model lesson) */</span>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+<span class="comment">/* 2. Remove default margins */</span>
+* {
+    margin: 0;
+}
+
+<span class="comment">/* 3. Sensible defaults */</span>
+body {
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+<span class="comment">/* 4. Improve media defaults */</span>
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+}
+
+<span class="comment">/* 5. Inherit fonts for form elements */</span>
+input, button, textarea, select {
+    font: inherit;
+}
+
+<span class="comment">/* 6. Avoid text overflow */</span>
+p, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+}</div>
+
+    <div class="why-box">💡 Put this at the very top of your CSS file. It prevents 90% of the "why does my layout look weird?" problems.</div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="../html-reference/06-semantic-and-misc.html">← HTML Semantic Elements</a>
+    <strong>Next up:</strong> <a href="02-box-model-typography.html">Box Model & Typography →</a>
+</div>
+
+</body>
+</html>

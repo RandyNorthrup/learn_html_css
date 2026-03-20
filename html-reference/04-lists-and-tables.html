@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Reference: Lists & Tables</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .tag-name { font-family: 'Courier New', monospace; font-size: 1.3em; color: #e44d26; font-weight: bold; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #e44d26; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<h1>📋 HTML Reference: Lists & Tables</h1>
+
+<div class="nav-links">
+    <a href="03-links-images-media.html">← Links & Media</a>
+    <a href="05-forms-and-inputs.html">Forms & Inputs →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>Unordered Lists: &lt;ul&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;ul&gt; and &lt;li&gt;</div>
+    <p><strong>What it does:</strong> Creates a bulleted list where the <strong>order doesn't matter</strong>.</p>
+    <p><strong>Why it's needed:</strong> For any collection of items where sequence is irrelevant — ingredients, features, navigation menus.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Simple grocery list --&gt;</span>
+&lt;h3&gt;Shopping List&lt;/h3&gt;
+&lt;ul&gt;
+    &lt;li&gt;Milk&lt;/li&gt;
+    &lt;li&gt;Eggs&lt;/li&gt;
+    &lt;li&gt;Bread&lt;/li&gt;
+    &lt;li&gt;Coffee beans&lt;/li&gt;
+&lt;/ul&gt;
+
+<span class="comment">&lt;!-- Feature list for a product --&gt;</span>
+&lt;h3&gt;Premium Plan Features&lt;/h3&gt;
+&lt;ul&gt;
+    &lt;li&gt;Unlimited storage&lt;/li&gt;
+    &lt;li&gt;Priority customer support&lt;/li&gt;
+    &lt;li&gt;Custom domain name&lt;/li&gt;
+    &lt;li&gt;Advanced analytics&lt;/li&gt;
+&lt;/ul&gt;
+
+<span class="comment">&lt;!-- Navigation menu (this is how navs are built!) --&gt;</span>
+&lt;nav&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/menu"&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <h3 style="margin-bottom: 5px;">Shopping List</h3>
+        <ul style="margin-left: 30px;">
+            <li>Milk</li>
+            <li>Eggs</li>
+            <li>Bread</li>
+            <li>Coffee beans</li>
+        </ul>
+    </div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use <code>&lt;ul&gt;</code> for navigation menus, feature lists, and any group of related items.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't put content directly inside <code>&lt;ul&gt;</code> — it should only contain <code>&lt;li&gt;</code> elements.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Ordered Lists: &lt;ol&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;ol&gt; and &lt;li&gt;</div>
+    <p><strong>What it does:</strong> Creates a numbered list where the <strong>order DOES matter</strong>.</p>
+    <p><strong>Why it's needed:</strong> For steps, instructions, rankings — anything sequential.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Recipe steps --&gt;</span>
+&lt;h3&gt;How to Make Pour-Over Coffee&lt;/h3&gt;
+&lt;ol&gt;
+    &lt;li&gt;Boil water to 200°F (93°C)&lt;/li&gt;
+    &lt;li&gt;Place a filter in the dripper and rinse it with hot water&lt;/li&gt;
+    &lt;li&gt;Add 30g of medium-ground coffee&lt;/li&gt;
+    &lt;li&gt;Pour 60ml of water and wait 30 seconds (this is called the "bloom")&lt;/li&gt;
+    &lt;li&gt;Slowly pour the remaining water in circles&lt;/li&gt;
+    &lt;li&gt;Let it drip through completely — about 3-4 minutes total&lt;/li&gt;
+&lt;/ol&gt;
+
+<span class="comment">&lt;!-- Start numbering from a different number --&gt;</span>
+&lt;ol start="5"&gt;
+    &lt;li&gt;This is item 5&lt;/li&gt;
+    &lt;li&gt;This is item 6&lt;/li&gt;
+&lt;/ol&gt;
+
+<span class="comment">&lt;!-- Reverse order --&gt;</span>
+&lt;h3&gt;Top 3 Coffee Drinks&lt;/h3&gt;
+&lt;ol reversed&gt;
+    &lt;li&gt;Espresso&lt;/li&gt;
+    &lt;li&gt;Cappuccino&lt;/li&gt;
+    &lt;li&gt;Latte&lt;/li&gt;
+&lt;/ol&gt;
+
+<span class="comment">&lt;!-- Different numbering types --&gt;</span>
+&lt;ol type="A"&gt;&lt;li&gt;Option A&lt;/li&gt;&lt;li&gt;Option B&lt;/li&gt;&lt;/ol&gt;
+&lt;ol type="a"&gt;&lt;li&gt;Subsection a&lt;/li&gt;&lt;li&gt;Subsection b&lt;/li&gt;&lt;/ol&gt;
+&lt;ol type="I"&gt;&lt;li&gt;Chapter I&lt;/li&gt;&lt;li&gt;Chapter II&lt;/li&gt;&lt;/ol&gt;
+&lt;ol type="i"&gt;&lt;li&gt;Point i&lt;/li&gt;&lt;li&gt;Point ii&lt;/li&gt;&lt;/ol&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <h3 style="margin-bottom: 5px;">How to Make Pour-Over Coffee</h3>
+        <ol style="margin-left: 30px;">
+            <li>Boil water to 200°F (93°C)</li>
+            <li>Place a filter in the dripper and rinse it with hot water</li>
+            <li>Add 30g of medium-ground coffee</li>
+            <li>Pour 60ml of water and wait 30 seconds (the "bloom")</li>
+            <li>Slowly pour the remaining water in circles</li>
+            <li>Let it drip through completely — about 3-4 minutes total</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Nested Lists</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Lists can contain other lists — this is how you create sub-items:</p>
+
+    <div class="code-block">&lt;h3&gt;Weekly Meal Plan&lt;/h3&gt;
+&lt;ul&gt;
+    &lt;li&gt;Monday
+        &lt;ul&gt;
+            &lt;li&gt;Breakfast: Oatmeal&lt;/li&gt;
+            &lt;li&gt;Lunch: Caesar salad&lt;/li&gt;
+            &lt;li&gt;Dinner: Pasta&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Tuesday
+        &lt;ul&gt;
+            &lt;li&gt;Breakfast: Eggs and toast&lt;/li&gt;
+            &lt;li&gt;Lunch: Sandwich&lt;/li&gt;
+            &lt;li&gt;Dinner: Stir fry&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <ul style="margin-left: 20px;">
+            <li>Monday
+                <ul style="margin-left: 20px;">
+                    <li>Breakfast: Oatmeal</li>
+                    <li>Lunch: Caesar salad</li>
+                    <li>Dinner: Pasta</li>
+                </ul>
+            </li>
+            <li>Tuesday
+                <ul style="margin-left: 20px;">
+                    <li>Breakfast: Eggs and toast</li>
+                    <li>Lunch: Sandwich</li>
+                    <li>Dinner: Stir fry</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="why-box">💡 <strong>Important:</strong> The nested <code>&lt;ul&gt;</code> goes INSIDE the <code>&lt;li&gt;</code>, not after it.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Description Lists: &lt;dl&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;dl&gt; &lt;dt&gt; &lt;dd&gt;</div>
+    <p><strong>What it does:</strong> Creates a list of term/description pairs. Perfect for glossaries, FAQs, and metadata.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Glossary --&gt;</span>
+&lt;h3&gt;Coffee Glossary&lt;/h3&gt;
+&lt;dl&gt;
+    &lt;dt&gt;Espresso&lt;/dt&gt;
+    &lt;dd&gt;A concentrated coffee made by forcing hot water through finely-ground beans.&lt;/dd&gt;
+
+    &lt;dt&gt;Cappuccino&lt;/dt&gt;
+    &lt;dd&gt;Equal parts espresso, steamed milk, and milk foam.&lt;/dd&gt;
+
+    &lt;dt&gt;Americano&lt;/dt&gt;
+    &lt;dd&gt;Espresso diluted with hot water, similar in strength to drip coffee.&lt;/dd&gt;
+&lt;/dl&gt;
+
+<span class="comment">&lt;!-- Product details / metadata --&gt;</span>
+&lt;dl&gt;
+    &lt;dt&gt;Author&lt;/dt&gt;
+    &lt;dd&gt;Jane Doe&lt;/dd&gt;
+
+    &lt;dt&gt;Published&lt;/dt&gt;
+    &lt;dd&gt;&lt;time datetime="2026-03-19"&gt;March 19, 2026&lt;/time&gt;&lt;/dd&gt;
+
+    &lt;dt&gt;Categories&lt;/dt&gt;
+    &lt;dd&gt;Coffee&lt;/dd&gt;
+    &lt;dd&gt;Brewing&lt;/dd&gt;
+    &lt;dd&gt;Recipes&lt;/dd&gt;
+&lt;/dl&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <dl>
+            <dt style="font-weight: bold;">Espresso</dt>
+            <dd style="margin-left: 20px; margin-bottom: 10px;">A concentrated coffee made by forcing hot water through finely-ground beans.</dd>
+            <dt style="font-weight: bold;">Cappuccino</dt>
+            <dd style="margin-left: 20px; margin-bottom: 10px;">Equal parts espresso, steamed milk, and milk foam.</dd>
+            <dt style="font-weight: bold;">Americano</dt>
+            <dd style="margin-left: 20px;">Espresso diluted with hot water, similar in strength to drip coffee.</dd>
+        </dl>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Tables: &lt;table&gt;</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;table&gt;</div>
+    <p><strong>What it does:</strong> Displays data in rows and columns.</p>
+    <p><strong>Why it's needed:</strong> For tabular data — schedules, comparisons, statistics, pricing.</p>
+
+    <h3>Basic Table Structure</h3>
+    <div class="code-block">&lt;table&gt;
+    <span class="comment">&lt;!-- Table Head: column headers --&gt;</span>
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Drink&lt;/th&gt;
+            &lt;th&gt;Size&lt;/th&gt;
+            &lt;th&gt;Price&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+
+    <span class="comment">&lt;!-- Table Body: the actual data --&gt;</span>
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Espresso&lt;/td&gt;
+            &lt;td&gt;Small&lt;/td&gt;
+            &lt;td&gt;$3.50&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Latte&lt;/td&gt;
+            &lt;td&gt;Medium&lt;/td&gt;
+            &lt;td&gt;$4.75&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Cappuccino&lt;/td&gt;
+            &lt;td&gt;Medium&lt;/td&gt;
+            &lt;td&gt;$4.50&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+
+    <span class="comment">&lt;!-- Table Foot: summary row (optional) --&gt;</span>
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;td colspan="2"&gt;Total (3 drinks)&lt;/td&gt;
+            &lt;td&gt;$12.75&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <table>
+            <thead>
+                <tr><th>Drink</th><th>Size</th><th>Price</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Espresso</td><td>Small</td><td>$3.50</td></tr>
+                <tr><td>Latte</td><td>Medium</td><td>$4.75</td></tr>
+                <tr><td>Cappuccino</td><td>Medium</td><td>$4.50</td></tr>
+            </tbody>
+            <tfoot>
+                <tr><td colspan="2"><strong>Total (3 drinks)</strong></td><td><strong>$12.75</strong></td></tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>Table Elements Explained</h3>
+    <table>
+        <tr><th>Element</th><th>Purpose</th></tr>
+        <tr><td><code>&lt;table&gt;</code></td><td>The container for the entire table</td></tr>
+        <tr><td><code>&lt;thead&gt;</code></td><td>Groups header rows (column labels)</td></tr>
+        <tr><td><code>&lt;tbody&gt;</code></td><td>Groups the main data rows</td></tr>
+        <tr><td><code>&lt;tfoot&gt;</code></td><td>Groups footer rows (totals, summaries)</td></tr>
+        <tr><td><code>&lt;tr&gt;</code></td><td>A table row</td></tr>
+        <tr><td><code>&lt;th&gt;</code></td><td>A header cell (bold, centered by default)</td></tr>
+        <tr><td><code>&lt;td&gt;</code></td><td>A data cell</td></tr>
+        <tr><td><code>&lt;caption&gt;</code></td><td>A visible title/description for the table</td></tr>
+    </table>
+</div>
+
+<div class="tag-card">
+    <h3>Column and Row Spanning</h3>
+    <p>Cells can span multiple columns or rows:</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Schedule with spanning cells --&gt;</span>
+&lt;table&gt;
+    &lt;caption&gt;Weekly Class Schedule&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Time&lt;/th&gt;
+            &lt;th&gt;Monday&lt;/th&gt;
+            &lt;th&gt;Tuesday&lt;/th&gt;
+            &lt;th&gt;Wednesday&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;9:00 AM&lt;/td&gt;
+            &lt;td rowspan="2"&gt;Math (double period)&lt;/td&gt;
+            &lt;td&gt;English&lt;/td&gt;
+            &lt;td&gt;Science&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;10:00 AM&lt;/td&gt;
+            <span class="comment">&lt;!-- No cell needed — Math spans from above --&gt;</span>
+            &lt;td&gt;History&lt;/td&gt;
+            &lt;td&gt;Art&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;11:00 AM&lt;/td&gt;
+            &lt;td colspan="3"&gt;Lunch Break&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How it renders:</div>
+        <table>
+            <caption style="font-weight: bold; margin-bottom: 8px;">Weekly Class Schedule</caption>
+            <thead>
+                <tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>9:00 AM</td>
+                    <td rowspan="2" style="vertical-align: middle; background: #e8f4e8;">Math (double period)</td>
+                    <td>English</td>
+                    <td>Science</td>
+                </tr>
+                <tr>
+                    <td>10:00 AM</td>
+                    <td>History</td>
+                    <td>Art</td>
+                </tr>
+                <tr>
+                    <td>11:00 AM</td>
+                    <td colspan="3" style="text-align: center; background: #fff3cd;">Lunch Break</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="why-box">💡 <strong>Spanning explained:</strong>
+        <br>• <code>colspan="3"</code> = this cell takes up 3 columns
+        <br>• <code>rowspan="2"</code> = this cell takes up 2 rows
+        <br>• When a cell spans, you must remove the cells it "covers" from the following rows/columns
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>Accessible Tables</h3>
+    <p>Make your tables accessible to screen readers:</p>
+
+    <div class="code-block">&lt;table&gt;
+    <span class="comment">&lt;!-- Caption: a visible title for the table --&gt;</span>
+    &lt;caption&gt;Q1 2026 Sales by Region&lt;/caption&gt;
+
+    &lt;thead&gt;
+        &lt;tr&gt;
+            <span class="comment">&lt;!-- scope tells screen readers what this header labels --&gt;</span>
+            &lt;th scope="col"&gt;Region&lt;/th&gt;
+            &lt;th scope="col"&gt;January&lt;/th&gt;
+            &lt;th scope="col"&gt;February&lt;/th&gt;
+            &lt;th scope="col"&gt;March&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th scope="row"&gt;North&lt;/th&gt;
+            &lt;td&gt;$45,000&lt;/td&gt;
+            &lt;td&gt;$52,000&lt;/td&gt;
+            &lt;td&gt;$48,000&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;th scope="row"&gt;South&lt;/th&gt;
+            &lt;td&gt;$38,000&lt;/td&gt;
+            &lt;td&gt;$41,000&lt;/td&gt;
+            &lt;td&gt;$39,500&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong>
+        <br>• Always use <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> for proper structure
+        <br>• Use <code>&lt;th&gt;</code> with <code>scope</code> attribute for headers
+        <br>• Add a <code>&lt;caption&gt;</code> to describe the table
+        <br>• Use tables for actual tabular data
+    </div>
+    <div class="dont-box">❌ <strong>DON'T:</strong>
+        <br>• <strong>NEVER use tables for page layout!</strong> This was common in the 1990s but is very wrong today. Use CSS Flexbox or Grid instead.
+        <br>• Don't skip <code>&lt;thead&gt;</code>/<code>&lt;tbody&gt;</code> — they help screen readers understand the table
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="03-links-images-media.html">← Links & Media</a>
+    <strong>Next up:</strong> <a href="05-forms-and-inputs.html">Forms & Inputs →</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Practice: Style a Card Component</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .exercise { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .goal { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .solution-toggle { background: #264de4; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin: 10px 0; font-size: 0.95em; }
+        .solution { display: none; background: #e8f4f8; border: 1px solid #bee5eb; border-radius: 8px; padding: 20px; margin: 10px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 5px 0; padding-left: 30px; position: relative; }
+        .checklist li::before { content: "☐"; position: absolute; left: 0; font-size: 1.2em; }
+        .difficulty { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 20px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+
+<h1>🎨 CSS Practice: Style a Card Component</h1>
+
+<div class="nav-links">
+    <a href="../html-exercises/03-tables-and-lists.html">← HTML Exercises</a>
+    <a href="02-flexbox-challenges.html">Next: Flexbox Challenges →</a>
+</div>
+
+<p>Cards are the most common UI component on the web. You'll style one from scratch, learning box model, typography, colors, and hover effects. Create a file called <code>my-card.html</code> — write both the HTML and a <code>&lt;style&gt;</code> block.</p>
+
+<!-- ============================================================ -->
+<h2>The Starting HTML</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <p>Use this HTML for all exercises below. Copy it into your file:</p>
+    <div class="code-block">&lt;div class="card"&gt;
+    &lt;img src="https://picsum.photos/400/200" alt="Scenic landscape" class="card-image"&gt;
+    &lt;div class="card-body"&gt;
+        &lt;span class="card-tag"&gt;Tutorial&lt;/span&gt;
+        &lt;h2 class="card-title"&gt;Getting Started with CSS&lt;/h2&gt;
+        &lt;p class="card-text"&gt;
+            Learn how to style your first web page using CSS. We'll cover
+            selectors, the box model, typography, and colors.
+        &lt;/p&gt;
+        &lt;div class="card-footer"&gt;
+            &lt;span class="card-author"&gt;By Jane Developer&lt;/span&gt;
+            &lt;a href="#" class="card-link"&gt;Read More &amp;rarr;&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 1: Card Base Styles</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Style the card container with basic box model properties.</div>
+
+    <h3>Make the card look like this:</h3>
+    <div class="rendered">
+        <div class="rendered-label">Target result:</div>
+        <div style="max-width: 380px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden;">
+            <div style="background: #ddd; height: 200px; display: flex; align-items: center; justify-content: center; color: #888;">Image Placeholder</div>
+            <div style="padding: 20px;">
+                <h2 style="font-size: 1.3em; margin-bottom: 8px;">Getting Started with CSS</h2>
+                <p style="color: #666; font-size: 0.95em;">Learn how to style your first web page using CSS. We'll cover selectors, the box model, typography, and colors.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3>CSS properties to use:</h3>
+    <ul class="checklist">
+        <li><code>.card</code>: <code>max-width: 380px</code>, <code>border-radius: 12px</code>, <code>overflow: hidden</code>, <code>box-shadow</code></li>
+        <li><code>.card-image</code>: <code>width: 100%</code>, <code>display: block</code> (removes gap below image)</li>
+        <li><code>.card-body</code>: <code>padding: 20px</code></li>
+        <li><code>.card-title</code>: Set font-size and margin-bottom</li>
+        <li><code>.card-text</code>: Set color to gray, smaller font-size</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol1')">Show Solution</button>
+    <div class="solution" id="sol1">
+        <div class="code-block">.card {
+    max-width: 380px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-image {
+    width: 100%;
+    display: block;  <span class="comment">/* removes the small gap below images */</span>
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-title {
+    font-size: 1.3em;
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+.card-text {
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1.6;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 2: Tag Badge & Footer</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Style the tag badge and card footer.</div>
+
+    <h3>Target:</h3>
+    <div class="rendered">
+        <div class="rendered-label">Target result:</div>
+        <div style="max-width: 380px;">
+            <span style="display: inline-block; background: #264de4; color: white; padding: 3px 12px; border-radius: 20px; font-size: 0.8em; font-weight: 600; margin-bottom: 10px;">Tutorial</span>
+            <h2 style="font-size: 1.3em; margin-bottom: 8px;">Getting Started with CSS</h2>
+            <p style="color: #666; font-size: 0.95em; margin-bottom: 15px;">Learn how to style your first web page...</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid #eee;">
+                <span style="color: #999; font-size: 0.85em;">By Jane Developer</span>
+                <a href="#" style="color: #264de4; font-weight: 600; text-decoration: none; font-size: 0.9em;">Read More →</a>
+            </div>
+        </div>
+    </div>
+
+    <h3>CSS properties to use:</h3>
+    <ul class="checklist">
+        <li><code>.card-tag</code>: pill-shaped badge (<code>border-radius: 20px</code>), background color, white text, small text, padding</li>
+        <li><code>.card-footer</code>: <code>display: flex</code>, <code>justify-content: space-between</code>, border-top, padding-top</li>
+        <li><code>.card-author</code>: gray color, small font</li>
+        <li><code>.card-link</code>: primary color, no underline, bold</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol2')">Show Solution</button>
+    <div class="solution" id="sol2">
+        <div class="code-block">.card-tag {
+    display: inline-block;
+    background: #264de4;
+    color: white;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.card-author {
+    color: #999;
+    font-size: 0.85em;
+}
+
+.card-link {
+    color: #264de4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9em;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 3: Hover Effects</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Add smooth hover animations to the card.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Card lifts up slightly on hover (<code>transform: translateY(-5px)</code>)</li>
+        <li>Card shadow gets larger on hover</li>
+        <li>Image zooms in slightly on hover (<code>transform: scale(1.05)</code>)</li>
+        <li>"Read More" link changes color on hover</li>
+        <li>All transitions are smooth (0.3s ease)</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> Add <code>transition</code> to the <strong>base state</strong> (not the :hover state). For the image zoom: set <code>overflow: hidden</code> on the card image wrapper so the image doesn't overflow.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol3')">Show Solution</button>
+    <div class="solution" id="sol3">
+        <div class="code-block"><span class="comment">/* Add transitions to the BASE styles */</span>
+.card {
+    <span class="comment">/* ... previous styles ... */</span>
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+    <span class="comment">/* ... previous styles ... */</span>
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-image {
+    transform: scale(1.05);
+}
+
+.card-link {
+    <span class="comment">/* ... previous styles ... */</span>
+    transition: color 0.2s ease;
+}
+
+.card-link:hover {
+    color: #1a3ab5;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 4: Card Variations</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Create color variations of the card using additional classes.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Create a <code>.card--featured</code> variant: larger shadow, primary color left border (4px)</li>
+        <li>Create tag color variants: <code>.card-tag--green</code> (green bg), <code>.card-tag--orange</code> (orange bg)</li>
+        <li>Create a <code>.card--horizontal</code> variant: image on the left (30% width), content on the right using Flexbox</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> For the horizontal variant, the HTML stays the same — just add the class. Use <code>display: flex</code> on <code>.card--horizontal</code>. Set the image to <code>width: 30%</code> with <code>object-fit: cover</code>.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol4')">Show Solution</button>
+    <div class="solution" id="sol4">
+        <div class="code-block"><span class="comment">/* Featured card variant */</span>
+.card--featured {
+    border-left: 4px solid #264de4;
+    box-shadow: 0 4px 15px rgba(38, 77, 228, 0.2);
+}
+
+<span class="comment">/* Tag colors */</span>
+.card-tag--green { background: #28a745; }
+.card-tag--orange { background: #e44d26; }
+
+<span class="comment">/* Horizontal layout */</span>
+.card--horizontal {
+    display: flex;
+    max-width: 600px;
+}
+
+.card--horizontal .card-image {
+    width: 30%;
+    object-fit: cover;
+}
+
+.card--horizontal .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+<span class="comment">/* HTML usage:
+   &lt;div class="card card--featured"&gt;...&lt;/div&gt;
+   &lt;div class="card card--horizontal"&gt;...&lt;/div&gt;
+   &lt;span class="card-tag card-tag--green"&gt;CSS&lt;/span&gt; */</span></div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 5: Full Card Grid</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Display 6 cards in a responsive grid layout.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Wrap 6 cards in a container <code>&lt;div class="card-grid"&gt;</code></li>
+        <li>Use CSS Grid: 3 columns on desktop, 2 on tablet, 1 on mobile</li>
+        <li>Cards should be equal height (Grid does this automatically)</li>
+        <li>Consistent gap between cards</li>
+        <li>Remove the <code>max-width</code> from individual cards (the grid controls width)</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol5')">Show Solution</button>
+    <div class="solution" id="sol5">
+        <div class="code-block">.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 20px;
+}
+
+<span class="comment">/* Remove max-width from card when in grid */</span>
+.card-grid .card {
+    max-width: none;
+}
+
+<span class="comment">/* Make card body fill remaining space (for equal-height cards) */</span>
+.card {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-footer {
+    margin-top: auto;  <span class="comment">/* push footer to bottom */</span>
+}</div>
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="../html-exercises/03-tables-and-lists.html">← HTML Exercises</a>
+    <a href="02-flexbox-challenges.html">Next: Flexbox Challenges →</a>
+</div>
+
+</body>
+</html>

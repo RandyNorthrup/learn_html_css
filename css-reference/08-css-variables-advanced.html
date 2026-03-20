@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference: Variables & Advanced Techniques</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #264de4; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<h1>⚡ CSS Reference: Variables & Advanced Techniques</h1>
+
+<div class="nav-links">
+    <a href="07-transitions-animations.html">← Transitions & Animations</a>
+    <a href="../practice/html-exercises/01-build-a-blog.html">Practice Exercises →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Custom Properties (Variables)</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>CSS Variables</strong> (custom properties) let you define reusable values. Change a variable in one place and it updates everywhere.</p>
+
+    <div class="code-block"><span class="comment">/* Define variables on :root (applies globally) */</span>
+:root {
+    <span class="comment">/* Colors */</span>
+    --color-primary: #264de4;
+    --color-secondary: #e44d26;
+    --color-text: #333;
+    --color-text-light: #666;
+    --color-bg: #ffffff;
+    --color-bg-light: #f8f9fa;
+    --color-border: #dee2e6;
+
+    <span class="comment">/* Typography */</span>
+    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-heading: Georgia, 'Times New Roman', serif;
+    --font-mono: 'Courier New', Consolas, monospace;
+
+    <span class="comment">/* Spacing */</span>
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 48px;
+
+    <span class="comment">/* Border radius */</span>
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    <span class="comment">/* Shadows */</span>
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+<span class="comment">/* Use variables with var() */</span>
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+.button {
+    background: var(--color-primary);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-md);
+}
+
+<span class="comment">/* Fallback value (used if variable isn't defined) */</span>
+color: var(--color-primary, blue);</div>
+
+    <div class="why-box">💡 <strong>Why use variables?</strong>
+        <br>• Change your entire color scheme by editing ONE line
+        <br>• Consistent spacing and sizing across the site
+        <br>• Easy dark mode (just redefine the variables!)
+        <br>• Self-documenting code: <code>var(--color-primary)</code> is more meaningful than <code>#264de4</code>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>Dark Mode with CSS Variables</h3>
+
+    <div class="code-block"><span class="comment">/* Light mode (default) */</span>
+:root {
+    --color-bg: #ffffff;
+    --color-text: #333333;
+    --color-card-bg: #f8f9fa;
+    --color-border: #dee2e6;
+}
+
+<span class="comment">/* Dark mode — just redefine the same variables! */</span>
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #1a1a2e;
+        --color-text: #e0e0e0;
+        --color-card-bg: #16213e;
+        --color-border: #2a2a4a;
+    }
+}
+
+<span class="comment">/* OR toggle with a class (for a dark mode button) */</span>
+.dark-theme {
+    --color-bg: #1a1a2e;
+    --color-text: #e0e0e0;
+    --color-card-bg: #16213e;
+    --color-border: #2a2a4a;
+}
+
+<span class="comment">/* All your CSS stays the same — it just reads the variables */</span>
+body { background: var(--color-bg); color: var(--color-text); }
+.card { background: var(--color-card-bg); border: 1px solid var(--color-border); }</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Same component, different variable values:</div>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <div style="background: #ffffff; color: #333; padding: 20px; border-radius: 8px; border: 1px solid #dee2e6; flex: 1; min-width: 200px;">
+                <strong>Light Mode</strong>
+                <p style="font-size: 0.9em; color: #666;">Same CSS, light variables</p>
+            </div>
+            <div style="background: #1a1a2e; color: #e0e0e0; padding: 20px; border-radius: 8px; border: 1px solid #2a2a4a; flex: 1; min-width: 200px;">
+                <strong>Dark Mode</strong>
+                <p style="font-size: 0.9em; color: #aaa;">Same CSS, dark variables</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>Scoped Variables</h3>
+    <p>Variables can be scoped to specific elements (not just :root):</p>
+
+    <div class="code-block"><span class="comment">/* Component-level variables */</span>
+.button {
+    --btn-color: #264de4;
+    --btn-padding: 10px 20px;
+    background: var(--btn-color);
+    padding: var(--btn-padding);
+}
+
+<span class="comment">/* Variant — just change the variable */</span>
+.button--danger {
+    --btn-color: #dc3545;
+}
+.button--success {
+    --btn-color: #28a745;
+}
+.button--large {
+    --btn-padding: 15px 35px;
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Functions</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>calc() — Do Math in CSS</h3>
+
+    <div class="code-block"><span class="comment">/* Mix units in calculations */</span>
+.sidebar {
+    width: calc(100% - 300px);  <span class="comment">/* full width minus sidebar */</span>
+}
+
+.content {
+    height: calc(100vh - 60px);  <span class="comment">/* full height minus header */</span>
+}
+
+.grid-item {
+    width: calc(33.333% - 20px);  <span class="comment">/* third width minus gap */</span>
+}
+
+<span class="comment">/* Use with variables */</span>
+padding: calc(var(--space-md) * 2);
+font-size: calc(1rem + 0.5vw);</div>
+</div>
+
+<div class="tag-card">
+    <h3>min(), max(), clamp()</h3>
+
+    <div class="code-block"><span class="comment">/* min() — uses the SMALLER of the values */</span>
+width: min(90%, 1200px);      <span class="comment">/* 90% of parent, but max 1200px */</span>
+font-size: min(5vw, 3rem);     <span class="comment">/* scales with viewport, but caps at 3rem */</span>
+
+<span class="comment">/* max() — uses the LARGER of the values */</span>
+width: max(300px, 50%);        <span class="comment">/* at least 300px, or 50% if larger */</span>
+padding: max(20px, 2vw);       <span class="comment">/* at least 20px, or 2vw if larger */</span>
+
+<span class="comment">/* clamp(min, preferred, max) — THE MOST USEFUL */</span>
+font-size: clamp(1rem, 2.5vw, 2rem);
+<span class="comment">/* Never smaller than 1rem, prefers 2.5vw, never larger than 2rem */</span>
+
+width: clamp(300px, 50%, 800px);
+<span class="comment">/* Never narrower than 300px, prefers 50%, never wider than 800px */</span>
+
+<span class="comment">/* Fluid spacing */</span>
+padding: clamp(1rem, 3vw, 3rem);
+gap: clamp(10px, 2vw, 30px);</div>
+
+    <div class="do-box">✅ <strong><code>clamp()</code> is incredibly powerful.</strong> It replaces many media queries for font sizes and spacing.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Filters</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="code-block"><span class="comment">/* Apply visual effects to elements (especially images) */</span>
+img { filter: blur(5px); }
+img { filter: brightness(1.2); }    <span class="comment">/* brighter (1 = normal) */</span>
+img { filter: contrast(1.3); }      <span class="comment">/* more contrast */</span>
+img { filter: grayscale(100%); }     <span class="comment">/* black & white */</span>
+img { filter: saturate(1.5); }       <span class="comment">/* more vivid colors */</span>
+img { filter: sepia(100%); }         <span class="comment">/* old photo look */</span>
+img { filter: hue-rotate(90deg); }   <span class="comment">/* shift colors */</span>
+img { filter: opacity(50%); }        <span class="comment">/* transparent */</span>
+img { filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3)); }
+
+<span class="comment">/* Combine filters */</span>
+img { filter: brightness(1.1) contrast(1.1) saturate(1.2); }
+
+<span class="comment">/* Practical: grayscale on hover */</span>
+.team-photo {
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+.team-photo:hover {
+    filter: grayscale(0%);
+}
+
+<span class="comment">/* Practical: frosted glass effect */</span>
+.glass {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Filter examples (applied to colored squares):</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #264de4, #e44d26); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7em; text-align: center;">Normal</div>
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #264de4, #e44d26); border-radius: 8px; filter: blur(2px); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7em; text-align: center;">blur(2px)</div>
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #264de4, #e44d26); border-radius: 8px; filter: grayscale(100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7em; text-align: center;">grayscale</div>
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #264de4, #e44d26); border-radius: 8px; filter: sepia(100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7em; text-align: center;">sepia</div>
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #264de4, #e44d26); border-radius: 8px; filter: hue-rotate(90deg); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7em; text-align: center;">hue-rotate</div>
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #264de4, #e44d26); border-radius: 8px; filter: brightness(1.5); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7em; text-align: center;">bright</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Useful Advanced Selectors</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="code-block"><span class="comment">/* :is() — matches any of the selectors */</span>
+:is(h1, h2, h3, h4) {
+    font-family: Georgia, serif;
+    color: var(--color-primary);
+}
+<span class="comment">/* Same as writing: h1, h2, h3, h4 { ... }
+   But :is() is more readable in complex selectors */</span>
+
+<span class="comment">/* :where() — same as :is() but with ZERO specificity */</span>
+:where(h1, h2, h3) { color: navy; }
+<span class="comment">/* Easily overridable — great for default styles */</span>
+
+<span class="comment">/* :has() — parent selector! (finally!) */</span>
+<span class="comment">/* Style a card differently if it contains an image */</span>
+.card:has(img) {
+    padding: 0;
+}
+.card:has(img) .card-body {
+    padding: 20px;
+}
+
+<span class="comment">/* Style label when its input is focused */</span>
+label:has(+ input:focus) {
+    color: var(--color-primary);
+}
+
+<span class="comment">/* :not() — exclude elements */</span>
+p:not(:last-child) {
+    margin-bottom: 1rem;
+}
+
+li:not(.active) {
+    opacity: 0.7;
+}
+
+<span class="comment">/* :first-of-type, :last-of-type */</span>
+p:first-of-type {
+    font-size: 1.2em;  <span class="comment">/* larger intro paragraph */</span>
+}
+
+<span class="comment">/* :nth-of-type */</span>
+article:nth-of-type(odd) {
+    background: var(--color-bg-light);
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Scroll Behavior</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="code-block"><span class="comment">/* Smooth scrolling for anchor links */</span>
+html {
+    scroll-behavior: smooth;
+}
+<span class="comment">/* Now clicking &lt;a href="#section"&gt; scrolls smoothly instead of jumping */</span>
+
+<span class="comment">/* Scroll snapping (for carousels/sliders) */</span>
+.slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+.slide {
+    scroll-snap-align: start;
+    min-width: 100%;
+}
+
+<span class="comment">/* Scroll margin (offset for fixed headers) */</span>
+section {
+    scroll-margin-top: 80px;
+    <span class="comment">/* When scrolling to #section, stop 80px from top (for fixed navbar) */</span>
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Aspect Ratio</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="code-block"><span class="comment">/* Modern way to maintain proportions */</span>
+.video-container {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+}
+
+.square {
+    aspect-ratio: 1 / 1;  <span class="comment">/* or just: aspect-ratio: 1; */</span>
+}
+
+.photo {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;     <span class="comment">/* crop to fill (like background: cover) */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Aspect ratios:</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: start;">
+            <div style="aspect-ratio: 1; width: 80px; background: #264de4; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em;">1:1</div>
+            <div style="aspect-ratio: 4/3; width: 100px; background: #e44d26; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em;">4:3</div>
+            <div style="aspect-ratio: 16/9; width: 160px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em;">16:9</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Container Queries (NEW!)</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Like media queries, but respond to the <strong>container size</strong> instead of the viewport. Very new but well-supported:</p>
+
+    <div class="code-block"><span class="comment">/* Define a container */</span>
+.card-wrapper {
+    container-type: inline-size;
+}
+
+<span class="comment">/* Style based on container width (not viewport!) */</span>
+@container (min-width: 400px) {
+    .card {
+        display: flex;
+        gap: 20px;
+    }
+}
+
+@container (min-width: 600px) {
+    .card {
+        font-size: 1.2em;
+    }
+}</div>
+
+    <div class="why-box">💡 <strong>Container queries let components adapt to their available space</strong>, not the whole page width. A card in a narrow sidebar can look different from the same card in the main content area — without media queries!</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Nesting (NEW in CSS!)</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Native CSS nesting is now supported in modern browsers (no preprocessor needed):</p>
+
+    <div class="code-block"><span class="comment">/* Native CSS nesting */</span>
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+
+    h2 {
+        color: var(--color-primary);
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: var(--color-text-light);
+    }
+
+    &amp;:hover {
+        box-shadow: var(--shadow-lg);
+    }
+
+    &amp;.featured {
+        border: 2px solid var(--color-primary);
+    }
+
+    .card-footer {
+        margin-top: 15px;
+        border-top: 1px solid var(--color-border);
+    }
+}</div>
+
+    <div class="why-box">💡 The <code>&amp;</code> refers to the parent selector (like in Sass/SCSS). Native nesting is a huge quality-of-life improvement — keep your CSS organized without pre-processors!</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Best Practices Summary</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="do-box">✅ <strong>DO:</strong>
+        <br>• Use CSS custom properties (variables) for colors, spacing, and fonts
+        <br>• Use <code>box-sizing: border-box</code> on everything
+        <br>• Use Flexbox and Grid for layout (not floats!)
+        <br>• Use <code>rem</code> for font sizes and spacing
+        <br>• Use <code>clamp()</code> for fluid typography
+        <br>• Use external stylesheets
+        <br>• Write mobile-first with <code>min-width</code> media queries
+        <br>• Use semantic class names (<code>.card-title</code> not <code>.big-blue-text</code>)
+        <br>• Respect <code>prefers-reduced-motion</code> and <code>prefers-color-scheme</code>
+        <br>• Only animate <code>transform</code> and <code>opacity</code> for performance
+    </div>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong>
+        <br>• Use <code>!important</code> (restructure your selectors instead)
+        <br>• Use inline styles in HTML
+        <br>• Use IDs for styling (use classes)
+        <br>• Set fixed heights on text containers
+        <br>• Use <code>float</code> for layouts (it's for wrapping text around images)
+        <br>• Over-nest selectors (<code>.page .section .card .title h2 { }</code> — too specific!)
+        <br>• Animate <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code> (use transforms)
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="07-transitions-animations.html">← Transitions & Animations</a>
+    <strong>Start practicing:</strong> <a href="../practice/html-exercises/01-build-a-blog.html">HTML Practice Exercises →</a>
+</div>
+
+</body>
+</html>

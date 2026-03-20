@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Reference: Document Structure & Head Elements</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .tag-name { font-family: 'Courier New', monospace; font-size: 1.3em; color: #e44d26; font-weight: bold; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .keyword { color: #569cd6; }
+        .tag { color: #4ec9b0; }
+        .attr { color: #9cdcfe; }
+        .string { color: #ce9178; }
+        .comment { color: #6a9955; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        strong { color: #2c3e50; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #e44d26; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<h1>📄 HTML Reference: Document Structure & Head Elements</h1>
+
+<div class="nav-links">
+    <strong>Navigate:</strong>
+    <a href="02-text-content.html">Text Content →</a>
+    <a href="03-links-images-media.html">Links & Media →</a>
+    <a href="04-lists-and-tables.html">Lists & Tables →</a>
+    <a href="05-forms-and-inputs.html">Forms →</a>
+    <a href="06-semantic-and-misc.html">Semantic →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>What is HTML?</h2>
+<!-- ============================================================ -->
+
+<p>HTML (HyperText Markup Language) is the <strong>structure</strong> of every web page. Think of it like the skeleton of a building — it defines what content exists and how it's organized. CSS is the paint and decoration, and JavaScript is the electricity and plumbing.</p>
+
+<p>Every HTML document is made of <strong>elements</strong>, written with <strong>tags</strong>:</p>
+
+<div class="code-block">&lt;tagname attribute="value"&gt;Content goes here&lt;/tagname&gt;
+
+<span class="comment">&lt;!-- Some tags are self-closing (no content inside): --&gt;</span>
+&lt;img src="photo.jpg" alt="A photo"&gt;</div>
+
+<!-- ============================================================ -->
+<h2>The Complete Document Skeleton</h2>
+<!-- ============================================================ -->
+
+<p>Every single HTML page you ever create should start with this structure:</p>
+
+<div class="code-block"><span class="comment">&lt;!-- This is the MINIMUM valid HTML page --&gt;</span>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Page Title - Shows in Browser Tab&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    <span class="comment">&lt;!-- All visible content goes here --&gt;</span>
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;This is my first web page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+<div class="why-box">
+    <strong>💡 Why this structure?</strong> Browsers are very forgiving — they'll try to display broken HTML. But starting with this correct structure ensures your page works consistently across all browsers and devices.
+</div>
+
+<!-- ============================================================ -->
+<h2>Each Element Explained</h2>
+<!-- ============================================================ -->
+
+<!-- DOCTYPE -->
+<div class="tag-card">
+    <div class="tag-name">&lt;!DOCTYPE html&gt;</div>
+    <p><strong>What it does:</strong> Tells the browser "this is a modern HTML5 document." It's a declaration, not a tag.</p>
+    <p><strong>Why it's needed:</strong> Without it, browsers enter "quirks mode" and render things inconsistently — old browser behavior from the 1990s.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Always the VERY FIRST line of your HTML file --&gt;</span>
+&lt;!DOCTYPE html&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Always include it as the very first line. No spaces or content before it.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use old doctypes like <code>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01..."&gt;</code>. The simple <code>&lt;!DOCTYPE html&gt;</code> is all you need.</div>
+</div>
+
+<!-- <html> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;html&gt;</div>
+    <p><strong>What it does:</strong> The root element that wraps your entire page. Everything else goes inside it.</p>
+    <p><strong>Why it's needed:</strong> It defines the beginning and end of your HTML document.</p>
+
+    <div class="code-block">&lt;html lang="en"&gt;
+    <span class="comment">&lt;!-- head and body go here --&gt;</span>
+&lt;/html&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Always include the <code>lang</code> attribute. It helps screen readers pronounce content correctly and helps search engines understand your page's language.
+    <br>Common values: <code>lang="en"</code> (English), <code>lang="es"</code> (Spanish), <code>lang="fr"</code> (French), <code>lang="de"</code> (German)</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't put any content outside the <code>&lt;html&gt;</code> tag (except the DOCTYPE).</div>
+</div>
+
+<!-- <head> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;head&gt;</div>
+    <p><strong>What it does:</strong> Contains <em>metadata</em> — information <strong>about</strong> the page that isn't displayed as content. Think of it as the "control panel" of your page.</p>
+    <p><strong>Why it's needed:</strong> This is where you set the page title, character encoding, link stylesheets, add scripts, and provide info for search engines.</p>
+
+    <div class="code-block">&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My Awesome Page&lt;/title&gt;
+    &lt;meta name="description" content="A brief description of this page"&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+    &lt;link rel="icon" href="favicon.ico"&gt;
+&lt;/head&gt;</div>
+
+    <div class="why-box">💡 <strong>Nothing inside <code>&lt;head&gt;</code> is visible on the page.</strong> If something is showing up that shouldn't, you probably put it in the head by accident.</div>
+</div>
+
+<!-- <body> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;body&gt;</div>
+    <p><strong>What it does:</strong> Contains ALL the visible content of your page — text, images, links, buttons, everything the user sees.</p>
+    <p><strong>Why it's needed:</strong> This is where your actual website lives.</p>
+
+    <div class="code-block">&lt;body&gt;
+    &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+    &lt;p&gt;Everything the user sees goes in here.&lt;/p&gt;
+    &lt;img src="photo.jpg" alt="A beautiful landscape"&gt;
+&lt;/body&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Put all visible content inside <code>&lt;body&gt;</code>. There should only be ONE body element per page.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Head Elements (Metadata)</h2>
+<!-- ============================================================ -->
+
+<p>These elements go inside the <code>&lt;head&gt;</code> and configure your page:</p>
+
+<!-- <meta charset> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;meta charset="UTF-8"&gt;</div>
+    <p><strong>What it does:</strong> Tells the browser which character set to use. UTF-8 supports virtually every character from every language — English, Chinese, Arabic, emojis, etc.</p>
+    <p><strong>Why it's needed:</strong> Without it, special characters may display as garbled text (â€™ instead of ').</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Always make this the FIRST element inside &lt;head&gt; --&gt;</span>
+&lt;meta charset="UTF-8"&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Always use UTF-8. Always put it first in the head (before even the title).</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use old encodings like <code>ISO-8859-1</code> unless you have a very specific reason.</div>
+</div>
+
+<!-- <meta viewport> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;meta name="viewport"&gt;</div>
+    <p><strong>What it does:</strong> Controls how your page scales on mobile devices. Without it, phones will render your page as if it's a desktop screen (tiny and zoomed out).</p>
+    <p><strong>Why it's needed:</strong> This is ESSENTIAL for mobile-friendly websites. Without it, responsive CSS won't work properly.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- The standard viewport tag — use this on EVERY page --&gt;</span>
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</div>
+
+    <div class="why-box">💡 <strong>What does it mean?</strong>
+    <br>• <code>width=device-width</code> → Make the page width match the device's screen width
+    <br>• <code>initial-scale=1.0</code> → Don't zoom in or out by default</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't add <code>maximum-scale=1.0</code> or <code>user-scalable=no</code> — these prevent users from zooming in, which is an accessibility problem for people with poor vision.</div>
+</div>
+
+<!-- <title> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;title&gt;</div>
+    <p><strong>What it does:</strong> Sets the text that appears in the browser tab and in search engine results.</p>
+    <p><strong>Why it's needed:</strong> Without it, the browser shows the file name or URL (ugly). Search engines heavily use the title for ranking.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- The title shows in the browser tab --&gt;</span>
+&lt;title&gt;About Us - Acme Web Design&lt;/title&gt;
+
+<span class="comment">&lt;!-- Search engines show it like this:
+     About Us - Acme Web Design
+     https://www.acmewebdesign.com/about
+     We are a web design agency based in... --&gt;</span></div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Make titles descriptive and unique for each page. A good pattern: <code>Page Name - Site Name</code>. Keep under 60 characters so it doesn't get cut off in search results.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't use generic titles like "Home" or "Untitled Document". Don't make every page have the same title.</div>
+</div>
+
+<!-- <meta description> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;meta name="description"&gt;</div>
+    <p><strong>What it does:</strong> Provides a brief summary of the page content. Search engines often display this as the snippet under your page title in results.</p>
+    <p><strong>Why it's needed:</strong> A good description increases click-through rates from search results.</p>
+
+    <div class="code-block">&lt;meta name="description" content="Learn web development from scratch with our free
+HTML and CSS tutorials. Includes hands-on exercises and real-world projects."&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Write unique descriptions for each page (150-160 characters). Make them compelling — they're basically an ad for your page in Google.</div>
+</div>
+
+<!-- <link> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;link&gt;</div>
+    <p><strong>What it does:</strong> Links external resources to your page — most commonly CSS stylesheets, but also favicons and fonts.</p>
+    <p><strong>Why it's needed:</strong> This is how you connect your CSS file to your HTML page.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Link a CSS stylesheet (most common use) --&gt;</span>
+&lt;link rel="stylesheet" href="styles.css"&gt;
+
+<span class="comment">&lt;!-- Link a favicon (the small icon in the browser tab) --&gt;</span>
+&lt;link rel="icon" href="favicon.ico"&gt;
+&lt;link rel="icon" type="image/png" href="favicon.png"&gt;
+
+<span class="comment">&lt;!-- Link Google Fonts --&gt;</span>
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Roboto&amp;display=swap" rel="stylesheet"&gt;</div>
+
+    <table>
+        <tr><th>Attribute</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td><code>rel</code></td><td>Relationship type</td><td><code>"stylesheet"</code>, <code>"icon"</code>, <code>"preconnect"</code></td></tr>
+        <tr><td><code>href</code></td><td>URL of the resource</td><td><code>"styles.css"</code>, <code>"https://..."</code></td></tr>
+        <tr><td><code>type</code></td><td>MIME type (optional for CSS)</td><td><code>"text/css"</code>, <code>"image/png"</code></td></tr>
+    </table>
+</div>
+
+<!-- <style> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;style&gt;</div>
+    <p><strong>What it does:</strong> Embeds CSS directly in your HTML file (inside the head).</p>
+    <p><strong>Why it's needed:</strong> Useful for quick prototyping or page-specific styles that don't need a separate file.</p>
+
+    <div class="code-block">&lt;head&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: navy;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use <code>&lt;style&gt;</code> for small projects, single-page demos, email templates, or critical above-the-fold CSS.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> For larger projects, prefer a separate <code>.css</code> file linked with <code>&lt;link&gt;</code>. Inline styles in the head can't be cached by the browser separately.</div>
+</div>
+
+<!-- <script> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;script&gt;</div>
+    <p><strong>What it does:</strong> Adds JavaScript to your page — either inline or linked from an external file.</p>
+    <p><strong>Why it's needed:</strong> JavaScript makes your page interactive (forms, animations, fetching data, etc.).</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- External JavaScript file (PREFERRED) --&gt;</span>
+&lt;script src="app.js"&gt;&lt;/script&gt;
+
+<span class="comment">&lt;!-- With defer: loads in parallel, runs after HTML is parsed --&gt;</span>
+&lt;script src="app.js" defer&gt;&lt;/script&gt;
+
+<span class="comment">&lt;!-- Inline JavaScript --&gt;</span>
+&lt;script&gt;
+    console.log("Hello from JavaScript!");
+&lt;/script&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use the <code>defer</code> attribute when placing scripts in the <code>&lt;head&gt;</code> — it prevents the script from blocking the page from loading. Or place scripts at the end of <code>&lt;body&gt;</code>.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't put a script in the <code>&lt;head&gt;</code> without <code>defer</code> or <code>async</code> — it blocks the page from rendering until the script downloads and runs.</div>
+</div>
+
+<!-- <noscript> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;noscript&gt;</div>
+    <p><strong>What it does:</strong> Shows content only when JavaScript is disabled or unavailable.</p>
+
+    <div class="code-block">&lt;noscript&gt;
+    &lt;p&gt;This website requires JavaScript to function. Please enable it in your browser settings.&lt;/p&gt;
+&lt;/noscript&gt;</div>
+</div>
+
+<!-- <base> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;base&gt;</div>
+    <p><strong>What it does:</strong> Sets the base URL for all relative URLs in the document.</p>
+    <p><strong>When to use:</strong> Rarely needed. Useful when all your links should share a common base path.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- All relative links will now be relative to this URL --&gt;</span>
+&lt;base href="https://www.example.com/blog/"&gt;
+
+<span class="comment">&lt;!-- So &lt;a href="post-1"&gt; becomes https://www.example.com/blog/post-1 --&gt;</span></div>
+
+    <div class="dont-box">❌ <strong>DON'T:</strong> Avoid using <code>&lt;base&gt;</code> unless truly needed — it affects ALL relative URLs including CSS, images, and scripts, which can cause confusing bugs.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Social Media / SEO Meta Tags</h2>
+<!-- ============================================================ -->
+
+<p>These tags control how your page appears when shared on social media:</p>
+
+<div class="tag-card">
+    <div class="tag-name">Open Graph Tags (Facebook, LinkedIn, etc.)</div>
+
+    <div class="code-block"><span class="comment">&lt;!-- Open Graph meta tags for social sharing --&gt;</span>
+&lt;meta property="og:title" content="Learn HTML &amp; CSS"&gt;
+&lt;meta property="og:description" content="A complete beginner's guide to web development"&gt;
+&lt;meta property="og:image" content="https://example.com/preview.jpg"&gt;
+&lt;meta property="og:url" content="https://example.com/learn-html-css"&gt;
+&lt;meta property="og:type" content="website"&gt;</div>
+</div>
+
+<div class="tag-card">
+    <div class="tag-name">Twitter Card Tags</div>
+
+    <div class="code-block"><span class="comment">&lt;!-- Twitter-specific card tags --&gt;</span>
+&lt;meta name="twitter:card" content="summary_large_image"&gt;
+&lt;meta name="twitter:title" content="Learn HTML &amp; CSS"&gt;
+&lt;meta name="twitter:description" content="A complete beginner's guide"&gt;
+&lt;meta name="twitter:image" content="https://example.com/preview.jpg"&gt;</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Complete Real-World &lt;head&gt; Example</h2>
+<!-- ============================================================ -->
+
+<p>Here's what a production-ready head section looks like:</p>
+
+<div class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    <span class="comment">&lt;!-- Character encoding (always first) --&gt;</span>
+    &lt;meta charset="UTF-8"&gt;
+
+    <span class="comment">&lt;!-- Mobile responsive --&gt;</span>
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+    <span class="comment">&lt;!-- Page title --&gt;</span>
+    &lt;title&gt;About Us - Coffee Corner Cafe&lt;/title&gt;
+
+    <span class="comment">&lt;!-- SEO --&gt;</span>
+    &lt;meta name="description" content="Coffee Corner Cafe has been serving
+    artisan coffee in Portland since 2015. Visit us for the best espresso in town."&gt;
+
+    <span class="comment">&lt;!-- Social sharing --&gt;</span>
+    &lt;meta property="og:title" content="About Us - Coffee Corner Cafe"&gt;
+    &lt;meta property="og:description" content="Portland's favorite coffee shop since 2015"&gt;
+    &lt;meta property="og:image" content="https://coffeecorner.com/images/storefront.jpg"&gt;
+
+    <span class="comment">&lt;!-- Favicon --&gt;</span>
+    &lt;link rel="icon" type="image/png" href="images/favicon.png"&gt;
+
+    <span class="comment">&lt;!-- CSS --&gt;</span>
+    &lt;link rel="stylesheet" href="css/reset.css"&gt;
+    &lt;link rel="stylesheet" href="css/styles.css"&gt;
+
+    <span class="comment">&lt;!-- JavaScript (deferred so it doesn't block rendering) --&gt;</span>
+    &lt;script src="js/app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    <span class="comment">&lt;!-- ... page content ... --&gt;</span>
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+<!-- ============================================================ -->
+<h2>HTML Comments</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="tag-name">&lt;!-- comment --&gt;</div>
+    <p><strong>What it does:</strong> Adds notes in your code that are invisible to users (but visible in source code).</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- This is a comment. It won't show on the page. --&gt;</span>
+
+<span class="comment">&lt;!--
+    You can also write
+    multi-line comments
+    like this.
+--&gt;</span>
+
+<span class="comment">&lt;!-- TODO: Add navigation menu here --&gt;</span>
+&lt;nav&gt;
+    <span class="comment">&lt;!-- Navigation links will go here --&gt;</span>
+&lt;/nav&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use comments to explain <em>why</em> something is done a certain way, mark sections of long pages, or leave TODO notes.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't put sensitive information in comments — users can see them by viewing the page source.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Quick Reference Table</h2>
+<!-- ============================================================ -->
+
+<table>
+    <tr>
+        <th>Element</th>
+        <th>Goes Inside</th>
+        <th>Purpose</th>
+        <th>Required?</th>
+    </tr>
+    <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Before everything</td><td>Declares HTML5</td><td>Yes</td></tr>
+    <tr><td><code>&lt;html&gt;</code></td><td>Root</td><td>Wraps entire page</td><td>Yes</td></tr>
+    <tr><td><code>&lt;head&gt;</code></td><td>&lt;html&gt;</td><td>Page metadata</td><td>Yes</td></tr>
+    <tr><td><code>&lt;body&gt;</code></td><td>&lt;html&gt;</td><td>Visible content</td><td>Yes</td></tr>
+    <tr><td><code>&lt;meta charset&gt;</code></td><td>&lt;head&gt;</td><td>Character encoding</td><td>Yes</td></tr>
+    <tr><td><code>&lt;meta viewport&gt;</code></td><td>&lt;head&gt;</td><td>Mobile scaling</td><td>Yes (for responsive)</td></tr>
+    <tr><td><code>&lt;title&gt;</code></td><td>&lt;head&gt;</td><td>Browser tab text</td><td>Yes</td></tr>
+    <tr><td><code>&lt;meta description&gt;</code></td><td>&lt;head&gt;</td><td>SEO snippet</td><td>Recommended</td></tr>
+    <tr><td><code>&lt;link&gt;</code></td><td>&lt;head&gt;</td><td>External resources</td><td>For CSS files</td></tr>
+    <tr><td><code>&lt;style&gt;</code></td><td>&lt;head&gt;</td><td>Embedded CSS</td><td>Optional</td></tr>
+    <tr><td><code>&lt;script&gt;</code></td><td>&lt;head&gt; or &lt;body&gt;</td><td>JavaScript</td><td>Optional</td></tr>
+    <tr><td><code>&lt;noscript&gt;</code></td><td>&lt;head&gt; or &lt;body&gt;</td><td>No-JS fallback</td><td>Optional</td></tr>
+    <tr><td><code>&lt;base&gt;</code></td><td>&lt;head&gt;</td><td>Base URL for links</td><td>Rarely needed</td></tr>
+</table>
+
+<br>
+<div class="nav-links">
+    <strong>Next up:</strong> <a href="02-text-content.html">Text Content Elements →</a>
+</div>
+
+</body>
+</html>

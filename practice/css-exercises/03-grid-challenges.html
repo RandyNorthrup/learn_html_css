@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Practice: Grid Challenges</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .exercise { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .goal { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .solution-toggle { background: #264de4; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin: 10px 0; font-size: 0.95em; }
+        .solution { display: none; background: #e8f4f8; border: 1px solid #bee5eb; border-radius: 8px; padding: 20px; margin: 10px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 5px 0; padding-left: 30px; position: relative; }
+        .checklist li::before { content: "☐"; position: absolute; left: 0; font-size: 1.2em; }
+        .difficulty { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 20px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+
+<h1>🔲 CSS Practice: Grid Challenges</h1>
+
+<div class="nav-links">
+    <a href="02-flexbox-challenges.html">← Flexbox Challenges</a>
+    <a href="04-responsive-page.html">Next: Responsive Page →</a>
+</div>
+
+<p>CSS Grid is for 2-dimensional layouts (rows AND columns). Work through these challenges to master it. Reference: <a href="../../css-reference/05-css-grid.html">CSS Grid Reference</a></p>
+
+<!-- ============================================================ -->
+<h2>Challenge 1: Photo Gallery</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Create a responsive photo gallery that auto-fills columns.</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Target (resize your browser to see it adapt):</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;">
+            <div style="aspect-ratio: 1; background: #264de4; border-radius: 8px;"></div>
+            <div style="aspect-ratio: 1; background: #e44d26; border-radius: 8px;"></div>
+            <div style="aspect-ratio: 1; background: #28a745; border-radius: 8px;"></div>
+            <div style="aspect-ratio: 1; background: #ffc107; border-radius: 8px;"></div>
+            <div style="aspect-ratio: 1; background: #6f42c1; border-radius: 8px;"></div>
+            <div style="aspect-ratio: 1; background: #17a2b8; border-radius: 8px;"></div>
+        </div>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Use <code>display: grid</code></li>
+        <li>Columns auto-fill: <code>grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))</code></li>
+        <li>Gap between items</li>
+        <li>Each item is a square (<code>aspect-ratio: 1</code>)</li>
+        <li>Items have rounded corners and different background colors</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol1')">Show Solution</button>
+    <div class="solution" id="sol1">
+        <div class="code-block">.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Challenge 2: Dashboard Layout</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a dashboard with a sidebar and grid of stat cards.</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Target layout:</div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; grid-template-rows: 60px 1fr; min-height: 300px; gap: 0; border: 2px solid #dee2e6; border-radius: 8px; overflow: hidden;">
+            <header style="grid-column: 1 / -1; background: #264de4; color: white; display: flex; align-items: center; padding: 0 20px; font-weight: bold;">Dashboard</header>
+            <aside style="background: #2c3e50; color: white; padding: 20px;">
+                <div style="padding: 8px 0; border-bottom: 1px solid #3d566e;">Overview</div>
+                <div style="padding: 8px 0; border-bottom: 1px solid #3d566e;">Analytics</div>
+                <div style="padding: 8px 0; border-bottom: 1px solid #3d566e;">Settings</div>
+            </aside>
+            <main style="padding: 20px; background: #f8f9fa;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px;">
+                    <div style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center;"><div style="font-size: 1.5em; font-weight: bold; color: #264de4;">1,234</div><small style="color: #999;">Users</small></div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center;"><div style="font-size: 1.5em; font-weight: bold; color: #28a745;">$5.6K</div><small style="color: #999;">Revenue</small></div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center;"><div style="font-size: 1.5em; font-weight: bold; color: #e44d26;">89</div><small style="color: #999;">Orders</small></div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center;"><div style="font-size: 1.5em; font-weight: bold; color: #6f42c1;">4.8</div><small style="color: #999;">Rating</small></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Header spans full width (<code>grid-column: 1 / -1</code>)</li>
+        <li>Left sidebar: fixed 200px wide</li>
+        <li>Main area: fills remaining space</li>
+        <li>Inside main: a nested grid of stat cards</li>
+        <li>Use <code>grid-template-columns</code> and <code>grid-template-rows</code></li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol2')">Show Solution</button>
+    <div class="solution" id="sol2">
+        <div class="code-block">.dashboard {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 60px 1fr;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    grid-column: 1 / -1;  <span class="comment">/* span all columns */</span>
+    background: #264de4;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.dashboard-sidebar {
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+}
+
+.dashboard-main {
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+<span class="comment">/* Nested grid for stat cards */</span>
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: center;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Challenge 3: Magazine Layout with Named Areas</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Use <code>grid-template-areas</code> to create a magazine-style layout.</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Target layout:</div>
+        <div style="display: grid; grid-template-areas: 'featured featured sidebar' 'article1 article2 sidebar' 'article1 article2 sidebar'; gap: 15px; min-height: 300px;">
+            <div style="grid-area: featured; background: #264de4; color: white; padding: 20px; border-radius: 8px; display: flex; align-items: center; font-size: 1.3em; font-weight: bold;">Featured Article</div>
+            <div style="grid-area: sidebar; background: #f0f0f0; padding: 20px; border-radius: 8px;"><strong>Sidebar</strong><br>Trending<br>Archives<br>Tags</div>
+            <div style="grid-area: article1; background: #e8f4f8; padding: 20px; border-radius: 8px;"><strong>Article 1</strong><br>Content here...</div>
+            <div style="grid-area: article2; background: #e8f4f8; padding: 20px; border-radius: 8px;"><strong>Article 2</strong><br>Content here...</div>
+        </div>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Use <code>grid-template-areas</code> with named areas</li>
+        <li>"featured" spans 2 columns across the top</li>
+        <li>"sidebar" spans all rows on the right</li>
+        <li>Two articles side by side below the featured</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> The areas map looks like a visual layout:<br>
+        <code>"featured featured sidebar"</code><br>
+        <code>"article1 article2 sidebar"</code>
+    </div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol3')">Show Solution</button>
+    <div class="solution" id="sol3">
+        <div class="code-block"><span class="comment">/* HTML: */</span>
+&lt;div class="magazine"&gt;
+    &lt;article class="featured"&gt;Featured Article&lt;/article&gt;
+    &lt;aside class="sidebar"&gt;Sidebar&lt;/aside&gt;
+    &lt;article class="article1"&gt;Article 1&lt;/article&gt;
+    &lt;article class="article2"&gt;Article 2&lt;/article&gt;
+&lt;/div&gt;
+
+<span class="comment">/* CSS: */</span>
+.magazine {
+    display: grid;
+    grid-template-areas:
+        "featured featured sidebar"
+        "article1 article2 sidebar";
+    grid-template-columns: 1fr 1fr 250px;
+    grid-template-rows: 200px 1fr;
+    gap: 15px;
+}
+
+.featured  { grid-area: featured; }
+.sidebar   { grid-area: sidebar; }
+.article1  { grid-area: article1; }
+.article2  { grid-area: article2; }</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Challenge 4: Image Gallery with Featured Image</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Create a gallery where the first image is large and spans multiple grid cells.</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Target layout:</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 120px); gap: 8px;">
+            <div style="grid-column: 1 / 3; grid-row: 1 / 3; background: #264de4; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">Featured</div>
+            <div style="background: #e44d26; border-radius: 8px;"></div>
+            <div style="background: #28a745; border-radius: 8px;"></div>
+            <div style="background: #ffc107; border-radius: 8px;"></div>
+            <div style="background: #6f42c1; border-radius: 8px;"></div>
+        </div>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>4-column grid with 2 rows</li>
+        <li>First item spans 2 columns AND 2 rows</li>
+        <li>Remaining 4 items fill the remaining cells</li>
+        <li>Use <code>grid-column</code> and <code>grid-row</code> on the featured item</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol4')">Show Solution</button>
+    <div class="solution" id="sol4">
+        <div class="code-block">.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 150px);
+    gap: 8px;
+}
+
+.gallery-item:first-child {
+    grid-column: 1 / 3;  <span class="comment">/* span columns 1-2 */</span>
+    grid-row: 1 / 3;     <span class="comment">/* span rows 1-2 */</span>
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Challenge 5: Full Page Layout</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a complete page layout using Grid for the overall structure and Flexbox for components within.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li><strong>Grid</strong> for the page layout: header, nav, main, sidebar, footer</li>
+        <li><strong>Flexbox</strong> inside the nav for horizontal links</li>
+        <li><strong>Grid</strong> inside main for a 3-column card grid</li>
+        <li>Header and footer span full width</li>
+        <li>Sidebar is fixed width, main content fills the rest</li>
+        <li>The whole thing fills the viewport height</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Key Insight:</strong> Grid is for page-level layout (rows + columns). Flexbox is for component-level layout (one direction). Use both together!</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol5')">Show Solution</button>
+    <div class="solution" id="sol5">
+        <div class="code-block"><span class="comment">/* Overall page = Grid */</span>
+.page {
+    display: grid;
+    grid-template-areas:
+        "header  header"
+        "nav     nav"
+        "sidebar main"
+        "footer  footer";
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100vh;
+}
+
+.page-header  { grid-area: header; }
+.page-nav     { grid-area: nav; }
+.page-sidebar { grid-area: sidebar; }
+.page-main    { grid-area: main; }
+.page-footer  { grid-area: footer; }
+
+<span class="comment">/* Nav links = Flexbox (one row) */</span>
+.page-nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 15px 20px;
+    background: #2c3e50;
+}
+
+<span class="comment">/* Cards inside main = Grid */</span>
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}</div>
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="02-flexbox-challenges.html">← Flexbox Challenges</a>
+    <a href="04-responsive-page.html">Next: Responsive Page →</a>
+</div>
+
+</body>
+</html>

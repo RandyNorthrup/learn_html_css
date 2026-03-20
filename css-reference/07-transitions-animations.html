@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference: Transitions & Animations</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #264de4; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+
+        /* Demo animations */
+        .demo-btn {
+            padding: 12px 30px; border: none; border-radius: 6px; cursor: pointer;
+            font-size: 1em; font-weight: 600; color: white; background: #264de4;
+        }
+        .demo-box { width: 80px; height: 80px; border-radius: 8px; }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>✨ CSS Reference: Transitions & Animations</h1>
+
+<div class="nav-links">
+    <a href="06-responsive-design.html">← Responsive Design</a>
+    <a href="08-css-variables-advanced.html">Variables & Advanced →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Transitions</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>Transitions</strong> smoothly animate a property change from one value to another. They require a <strong>trigger</strong> (like :hover, :focus, or a class change via JavaScript).</p>
+
+    <div class="code-block"><span class="comment">/* Basic transition syntax */</span>
+.button {
+    background: #264de4;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+
+    <span class="comment">/* transition: property duration timing-function delay */</span>
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background: #e44d26;  <span class="comment">/* smoothly transitions to this color */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Hover over these buttons:</div>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <button class="demo-btn" style="transition: background-color 0.3s ease;" onmouseover="this.style.background='#e44d26'" onmouseout="this.style.background='#264de4'">Color Change</button>
+            <button class="demo-btn" style="transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">Scale Up</button>
+            <button class="demo-btn" style="transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.1)'">Lift Effect</button>
+        </div>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>Transition Properties</h3>
+
+    <div class="code-block"><span class="comment">/* ===== transition-property ===== */</span>
+<span class="comment">/* Which CSS property to animate */</span>
+transition-property: background-color;
+transition-property: transform;
+transition-property: all;          <span class="comment">/* animate everything that changes */</span>
+transition-property: background-color, transform, box-shadow;
+
+<span class="comment">/* ===== transition-duration ===== */</span>
+<span class="comment">/* How long the animation takes */</span>
+transition-duration: 0.3s;         <span class="comment">/* 300 milliseconds (most common) */</span>
+transition-duration: 150ms;        <span class="comment">/* fast — subtle interactions */</span>
+transition-duration: 0.5s;         <span class="comment">/* medium — modal appearances */</span>
+transition-duration: 1s;           <span class="comment">/* slow — page-level animations */</span>
+
+<span class="comment">/* ===== transition-timing-function ===== */</span>
+<span class="comment">/* The "feel" of the animation */</span>
+transition-timing-function: ease;         <span class="comment">/* default: slow-fast-slow */</span>
+transition-timing-function: ease-in;      <span class="comment">/* starts slow */</span>
+transition-timing-function: ease-out;     <span class="comment">/* ends slow */</span>
+transition-timing-function: ease-in-out;  <span class="comment">/* slow at both ends */</span>
+transition-timing-function: linear;       <span class="comment">/* constant speed */</span>
+
+<span class="comment">/* ===== transition-delay ===== */</span>
+<span class="comment">/* Wait before starting */</span>
+transition-delay: 0.1s;
+
+<span class="comment">/* ===== SHORTHAND (recommended) ===== */</span>
+transition: all 0.3s ease;
+transition: transform 0.3s ease-out;
+transition: background-color 0.3s ease, transform 0.2s ease-out;</div>
+
+    <table>
+        <tr><th>Timing Function</th><th>Feel</th><th>Best For</th></tr>
+        <tr><td><code>ease</code></td><td>Natural, smooth</td><td>General purpose</td></tr>
+        <tr><td><code>ease-in</code></td><td>Starts slow, ends fast</td><td>Elements leaving the screen</td></tr>
+        <tr><td><code>ease-out</code></td><td>Starts fast, ends slow</td><td>Elements entering the screen</td></tr>
+        <tr><td><code>ease-in-out</code></td><td>Slow at both ends</td><td>Toggle animations</td></tr>
+        <tr><td><code>linear</code></td><td>Constant speed</td><td>Loading bars, spinning</td></tr>
+    </table>
+</div>
+
+<div class="tag-card">
+    <h3>Common Transition Patterns</h3>
+
+    <div class="code-block"><span class="comment">/* Button hover effect */</span>
+.button {
+    background: #264de4;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.button:hover {
+    background: #1a3ab5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(38, 77, 228, 0.4);
+}
+
+<span class="comment">/* Card hover lift */</span>
+.card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+<span class="comment">/* Form input focus */</span>
+input {
+    border: 2px solid #ddd;
+    padding: 10px;
+    border-radius: 6px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+input:focus {
+    outline: none;
+    border-color: #264de4;
+    box-shadow: 0 0 0 3px rgba(38, 77, 228, 0.2);
+}
+
+<span class="comment">/* Fade in/out an element (with JavaScript or checkbox hack) */</span>
+.overlay {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Transforms</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>Transforms</strong> change an element's shape, size, position, or rotation. They're often combined with transitions for smooth effects.</p>
+
+    <div class="code-block"><span class="comment">/* ===== TRANSLATE (move) ===== */</span>
+transform: translateX(50px);       <span class="comment">/* move right 50px */</span>
+transform: translateY(-20px);      <span class="comment">/* move up 20px */</span>
+transform: translate(50px, -20px); <span class="comment">/* move right 50px, up 20px */</span>
+
+<span class="comment">/* ===== SCALE (resize) ===== */</span>
+transform: scale(1.5);            <span class="comment">/* 150% of original size */</span>
+transform: scale(0.5);            <span class="comment">/* 50% of original size */</span>
+transform: scaleX(2);             <span class="comment">/* stretch horizontally */</span>
+
+<span class="comment">/* ===== ROTATE ===== */</span>
+transform: rotate(45deg);         <span class="comment">/* rotate 45 degrees clockwise */</span>
+transform: rotate(-90deg);        <span class="comment">/* rotate 90 degrees counter-clockwise */</span>
+transform: rotate(1turn);         <span class="comment">/* full rotation */</span>
+
+<span class="comment">/* ===== SKEW ===== */</span>
+transform: skewX(10deg);          <span class="comment">/* slant horizontally */</span>
+transform: skewY(5deg);           <span class="comment">/* slant vertically */</span>
+
+<span class="comment">/* ===== COMBINE MULTIPLE TRANSFORMS ===== */</span>
+transform: translateY(-5px) scale(1.05);
+transform: rotate(45deg) translateX(20px);
+
+<span class="comment">/* ===== TRANSFORM ORIGIN ===== */</span>
+<span class="comment">/* Where the transformation happens from */</span>
+transform-origin: center;         <span class="comment">/* default */</span>
+transform-origin: top left;       <span class="comment">/* rotate from corner */</span>
+transform-origin: 50% 100%;       <span class="comment">/* bottom center */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">Hover to see transforms:</div>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; padding: 20px;">
+            <div class="demo-box" style="background: #264de4; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform=''">Translate</div>
+            <div class="demo-box" style="background: #e44d26; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform=''">Scale</div>
+            <div class="demo-box" style="background: #28a745; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em; transition: transform 0.5s ease;" onmouseover="this.style.transform='rotate(180deg)'" onmouseout="this.style.transform=''">Rotate</div>
+            <div class="demo-box" style="background: #6f42c1; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em; transition: transform 0.3s ease;" onmouseover="this.style.transform='skewX(15deg)'" onmouseout="this.style.transform=''">Skew</div>
+        </div>
+    </div>
+
+    <div class="why-box">💡 <strong>Why use transform instead of changing top/left/margin?</strong>
+        <br>Transforms are handled by the GPU, making them much smoother and more performant. They don't trigger layout recalculations. <strong>Always prefer <code>transform: translate()</code> over changing <code>top</code>/<code>left</code> for animations.</strong>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>CSS Keyframe Animations</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p><strong>Keyframe animations</strong> run automatically without a trigger, can loop, and can have multiple steps. They're more powerful than transitions.</p>
+
+    <div class="code-block"><span class="comment">/* Step 1: Define the animation with @keyframes */</span>
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+<span class="comment">/* Step 2: Apply it to an element */</span>
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+<span class="comment">/* ===== Multi-step animation ===== */</span>
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    40% { transform: translateY(-30px); }
+    60% { transform: translateY(-15px); }
+    80% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+<span class="comment">/* ===== Loading spinner ===== */</span>
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #ddd;
+    border-top-color: #264de4;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Live animations:</div>
+        <div style="display: flex; gap: 30px; align-items: center; flex-wrap: wrap; padding: 20px;">
+            <div style="text-align: center;">
+                <div style="width: 40px; height: 40px; border: 4px solid #ddd; border-top-color: #264de4; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto;"></div>
+                <small style="display: block; margin-top: 8px;">Spinner</small>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 50px; height: 50px; background: #e44d26; border-radius: 8px; animation: pulse 2s ease-in-out infinite;"></div>
+                <small style="display: block; margin-top: 8px;">Pulse</small>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 50px; height: 50px; background: #28a745; border-radius: 50%; animation: bounce 1s ease infinite;"></div>
+                <small style="display: block; margin-top: 8px;">Bounce</small>
+            </div>
+            <div style="text-align: center;">
+                <div style="padding: 10px 20px; background: linear-gradient(270deg, #264de4, #e44d26, #28a745, #264de4); background-size: 800% 800%; animation: gradient-shift 4s ease infinite; color: white; border-radius: 6px; font-weight: bold;">Gradient</div>
+                <small style="display: block; margin-top: 8px;">Color Shift</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>Animation Properties</h3>
+
+    <div class="code-block"><span class="comment">/* Individual properties */</span>
+.element {
+    animation-name: fadeIn;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-delay: 0.2s;
+    animation-iteration-count: 1;       <span class="comment">/* or: infinite */</span>
+    animation-direction: normal;         <span class="comment">/* or: reverse, alternate */</span>
+    animation-fill-mode: forwards;       <span class="comment">/* keep end state */</span>
+}
+
+<span class="comment">/* SHORTHAND (recommended) */</span>
+<span class="comment">/* animation: name duration timing delay count direction fill */</span>
+animation: fadeIn 0.5s ease-out;
+animation: bounce 1s ease infinite;
+animation: slideIn 0.3s ease-out 0.5s forwards;
+
+<span class="comment">/* Multiple animations */</span>
+animation: fadeIn 0.5s ease, slideIn 0.5s ease;</div>
+
+    <table>
+        <tr><th>Property</th><th>Values</th><th>What it does</th></tr>
+        <tr><td><code>animation-name</code></td><td>Name from <code>@keyframes</code></td><td>Which animation to use</td></tr>
+        <tr><td><code>animation-duration</code></td><td><code>0.3s</code>, <code>1s</code></td><td>How long</td></tr>
+        <tr><td><code>animation-timing-function</code></td><td><code>ease</code>, <code>linear</code></td><td>Speed curve</td></tr>
+        <tr><td><code>animation-delay</code></td><td><code>0.2s</code></td><td>Wait before starting</td></tr>
+        <tr><td><code>animation-iteration-count</code></td><td><code>1</code>, <code>3</code>, <code>infinite</code></td><td>How many times</td></tr>
+        <tr><td><code>animation-direction</code></td><td><code>normal</code>, <code>reverse</code>, <code>alternate</code></td><td>Play direction</td></tr>
+        <tr><td><code>animation-fill-mode</code></td><td><code>none</code>, <code>forwards</code>, <code>backwards</code>, <code>both</code></td><td>State before/after animation</td></tr>
+    </table>
+
+    <div class="why-box">💡 <strong>fill-mode: forwards</strong> means the element keeps the styles from the last keyframe after the animation ends. Without it, properties snap back to their original state.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Practical Animation Recipes</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>Loading Spinner</h3>
+    <div class="code-block">@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e0e0e0;
+    border-top-color: #264de4;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}</div>
+</div>
+
+<div class="tag-card">
+    <h3>Skeleton Loading Shimmer</h3>
+    <div class="code-block">@keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: 200px 0; }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+    height: 20px;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Skeleton loading:</div>
+        <div style="max-width: 300px;">
+            <div style="background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200px 100%; animation: shimmer 1.5s infinite; border-radius: 50%; width: 50px; height: 50px; margin-bottom: 10px;"></div>
+            <div style="background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200px 100%; animation: shimmer 1.5s infinite; border-radius: 4px; height: 16px; margin-bottom: 8px; width: 80%;"></div>
+            <div style="background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200px 100%; animation: shimmer 1.5s infinite; border-radius: 4px; height: 16px; width: 60%;"></div>
+        </div>
+        <style>
+            @keyframes shimmer {
+                0% { background-position: -200px 0; }
+                100% { background-position: 200px 0; }
+            }
+        </style>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>Staggered Fade In</h3>
+    <div class="code-block">@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card:nth-child(1) { animation: fadeInUp 0.5s ease-out 0.1s both; }
+.card:nth-child(2) { animation: fadeInUp 0.5s ease-out 0.2s both; }
+.card:nth-child(3) { animation: fadeInUp 0.5s ease-out 0.3s both; }
+<span class="comment">/* Each card fades in slightly after the previous one */</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Transitions vs Animations</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <table>
+        <tr><th></th><th>Transitions</th><th>Animations</th></tr>
+        <tr><td><strong>Trigger</strong></td><td>Needs a trigger (:hover, :focus, class change)</td><td>Can run automatically</td></tr>
+        <tr><td><strong>Steps</strong></td><td>Only from → to (two states)</td><td>Multiple keyframes (0%, 25%, 50%...)</td></tr>
+        <tr><td><strong>Looping</strong></td><td>Cannot loop</td><td>Can loop infinitely</td></tr>
+        <tr><td><strong>Complexity</strong></td><td>Simple state changes</td><td>Complex multi-step animations</td></tr>
+        <tr><td><strong>Use for</strong></td><td>Hover effects, focus styles, toggling</td><td>Loading spinners, attention effects, page entrance</td></tr>
+    </table>
+
+    <div class="do-box">✅ <strong>Start with transitions.</strong> They cover 90% of real-world animation needs. Only use keyframe animations when you need looping, multi-step, or auto-playing animations.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Performance Tips</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <div class="do-box">✅ <strong>ONLY animate these properties</strong> for smooth 60fps animations:
+        <br>• <code>transform</code> (translate, scale, rotate)
+        <br>• <code>opacity</code>
+        <br>These are handled by the GPU and don't trigger expensive layout recalculations.
+    </div>
+
+    <div class="dont-box">❌ <strong>AVOID animating these</strong> (causes janky, slow animations):
+        <br>• <code>width</code>, <code>height</code> (use <code>transform: scale()</code> instead)
+        <br>• <code>top</code>, <code>left</code> (use <code>transform: translate()</code> instead)
+        <br>• <code>margin</code>, <code>padding</code>
+        <br>• <code>border-width</code>
+        <br>These force the browser to recalculate the entire page layout every frame.
+    </div>
+
+    <div class="why-box">💡 <strong>Respect user preferences:</strong>
+        <br>Some users have motion sensitivity. Always include:
+        <br><code>@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; } }</code>
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="06-responsive-design.html">← Responsive Design</a>
+    <strong>Next up:</strong> <a href="08-css-variables-advanced.html">CSS Variables & Advanced →</a>
+</div>
+
+</body>
+</html>

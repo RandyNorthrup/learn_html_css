@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Reference: Semantic & Miscellaneous Elements</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .tag-name { font-family: 'Courier New', monospace; font-size: 1.3em; color: #e44d26; font-weight: bold; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+        .layout-diagram { display: grid; grid-template-columns: 1fr; gap: 4px; max-width: 500px; margin: 15px 0; font-family: monospace; font-size: 0.85em; }
+        .layout-diagram div { padding: 10px; text-align: center; border-radius: 4px; }
+        .layout-diagram .d-header { background: #3498db; color: white; }
+        .layout-diagram .d-nav { background: #2ecc71; color: white; }
+        .layout-diagram .d-main { background: #e74c3c; color: white; display: grid; grid-template-columns: 2fr 1fr; gap: 4px; padding: 4px; }
+        .layout-diagram .d-article { background: #c0392b; color: white; padding: 15px; border-radius: 4px; }
+        .layout-diagram .d-aside { background: #e67e22; color: white; padding: 15px; border-radius: 4px; }
+        .layout-diagram .d-section { background: #9b59b6; color: white; }
+        .layout-diagram .d-footer { background: #34495e; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>🏗️ HTML Reference: Semantic & Miscellaneous Elements</h1>
+
+<div class="nav-links">
+    <a href="05-forms-and-inputs.html">← Forms & Inputs</a>
+    <a href="../css-reference/01-css-basics-selectors.html">Start CSS Guide →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>What Are Semantic Elements?</h2>
+<!-- ============================================================ -->
+
+<p>Semantic elements clearly describe their <strong>meaning</strong> to both the browser and the developer. Instead of using <code>&lt;div&gt;</code> for everything, semantic elements tell us WHAT the content IS:</p>
+
+<div class="code-block"><span class="comment">&lt;!-- Non-semantic (BAD — tells you nothing about what's inside) --&gt;</span>
+&lt;div class="header"&gt;...&lt;/div&gt;
+&lt;div class="navigation"&gt;...&lt;/div&gt;
+&lt;div class="main-content"&gt;...&lt;/div&gt;
+&lt;div class="sidebar"&gt;...&lt;/div&gt;
+&lt;div class="footer"&gt;...&lt;/div&gt;
+
+<span class="comment">&lt;!-- Semantic (GOOD — the element name tells you exactly what it is) --&gt;</span>
+&lt;header&gt;...&lt;/header&gt;
+&lt;nav&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;
+&lt;aside&gt;...&lt;/aside&gt;
+&lt;footer&gt;...&lt;/footer&gt;</div>
+
+<div class="why-box">💡 <strong>Why does this matter?</strong>
+    <br>• <strong>Accessibility:</strong> Screen readers use semantic elements to navigate. Blind users can jump straight to <code>&lt;nav&gt;</code> or <code>&lt;main&gt;</code>.
+    <br>• <strong>SEO:</strong> Search engines understand your content better.
+    <br>• <strong>Maintainability:</strong> Other developers (and future you) understand the code faster.
+    <br>• <strong>Default behavior:</strong> Some semantic elements have built-in browser features.
+</div>
+
+<!-- ============================================================ -->
+<h2>Page Layout Elements</h2>
+<!-- ============================================================ -->
+
+<p>Here's how semantic elements map to a typical web page layout:</p>
+
+<div class="layout-diagram">
+    <div class="d-header">&lt;header&gt; — Logo, site title, hero</div>
+    <div class="d-nav">&lt;nav&gt; — Navigation links</div>
+    <div class="d-main">
+        <div class="d-article">&lt;article&gt; or &lt;section&gt;<br>Main content</div>
+        <div class="d-aside">&lt;aside&gt;<br>Sidebar</div>
+    </div>
+    <div class="d-footer">&lt;footer&gt; — Copyright, links</div>
+</div>
+
+<!-- <header> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;header&gt;</div>
+    <p><strong>What it does:</strong> Introductory content — typically a logo, site name, navigation, or hero section.</p>
+    <p><strong>Why it's needed:</strong> Screen readers can identify the top section of the page or an article.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Page header --&gt;</span>
+&lt;header&gt;
+    &lt;img src="logo.svg" alt="Coffee Corner Logo"&gt;
+    &lt;h1&gt;Coffee Corner Cafe&lt;/h1&gt;
+    &lt;p&gt;Portland's favorite neighborhood coffee shop since 2015&lt;/p&gt;
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/menu"&gt;Menu&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+<span class="comment">&lt;!-- Article header (each article can have its own header) --&gt;</span>
+&lt;article&gt;
+    &lt;header&gt;
+        &lt;h2&gt;How to Brew the Perfect Espresso&lt;/h2&gt;
+        &lt;p&gt;Published on &lt;time datetime="2026-03-19"&gt;March 19, 2026&lt;/time&gt; by Jane Doe&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;p&gt;Article content...&lt;/p&gt;
+&lt;/article&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use <code>&lt;header&gt;</code> for the top part of the page AND for the top part of articles/sections.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't nest a <code>&lt;header&gt;</code> inside another <code>&lt;header&gt;</code>.</div>
+</div>
+
+<!-- <nav> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;nav&gt;</div>
+    <p><strong>What it does:</strong> Contains the main navigation links.</p>
+    <p><strong>Why it's needed:</strong> Screen reader users can press a shortcut to jump directly to navigation.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Main site navigation --&gt;</span>
+&lt;nav aria-label="Main navigation"&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/menu"&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/about"&gt;About Us&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+<span class="comment">&lt;!-- Breadcrumb navigation --&gt;</span>
+&lt;nav aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/menu"&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;Espresso Drinks&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</div>
+
+    <div class="why-box">💡 Use <code>aria-label</code> when you have multiple nav elements to tell screen readers which is which.</div>
+    <div class="dont-box">❌ <strong>DON'T:</strong> Don't wrap every group of links in <code>&lt;nav&gt;</code>. It's only for major navigation blocks — not footer links or sidebar link lists.</div>
+</div>
+
+<!-- <main> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;main&gt;</div>
+    <p><strong>What it does:</strong> Contains the primary content unique to this page. Should NOT include headers, navs, or footers that repeat across pages.</p>
+    <p><strong>Why it's needed:</strong> Screen reader users can skip directly to the main content.</p>
+
+    <div class="code-block">&lt;body&gt;
+    &lt;header&gt;...site header/nav...&lt;/header&gt;
+
+    &lt;main&gt;
+        <span class="comment">&lt;!-- Only the content unique to THIS page --&gt;</span>
+        &lt;h1&gt;Our Menu&lt;/h1&gt;
+        &lt;section&gt;...espresso drinks...&lt;/section&gt;
+        &lt;section&gt;...pastries...&lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;...site footer...&lt;/footer&gt;
+&lt;/body&gt;</div>
+
+    <div class="do-box">✅ <strong>DO:</strong> Use exactly ONE <code>&lt;main&gt;</code> per page. It should be a direct child of <code>&lt;body&gt;</code>.</div>
+</div>
+
+<!-- <section> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;section&gt;</div>
+    <p><strong>What it does:</strong> A thematic group of content, usually with a heading. Think of it as a "chapter" of your page.</p>
+
+    <div class="code-block">&lt;main&gt;
+    &lt;section&gt;
+        &lt;h2&gt;Hot Drinks&lt;/h2&gt;
+        &lt;p&gt;Our selection of hot beverages...&lt;/p&gt;
+        &lt;!-- drink cards here --&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+        &lt;h2&gt;Cold Drinks&lt;/h2&gt;
+        &lt;p&gt;Refreshing cold beverages...&lt;/p&gt;
+        &lt;!-- drink cards here --&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+        &lt;h2&gt;Pastries&lt;/h2&gt;
+        &lt;p&gt;Freshly baked every morning...&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/main&gt;</div>
+
+    <div class="why-box">💡 <strong>section vs div:</strong> If the content has a natural heading and represents a distinct topic, use <code>&lt;section&gt;</code>. If you just need a container for styling, use <code>&lt;div&gt;</code>.</div>
+</div>
+
+<!-- <article> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;article&gt;</div>
+    <p><strong>What it does:</strong> A self-contained piece of content that could stand on its own — like a blog post, news story, product card, or comment.</p>
+    <p><strong>Test:</strong> "Would this make sense if I copy-pasted it to another website?" If yes → <code>&lt;article&gt;</code>.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Blog post --&gt;</span>
+&lt;article&gt;
+    &lt;header&gt;
+        &lt;h2&gt;How to Brew the Perfect Espresso&lt;/h2&gt;
+        &lt;p&gt;By &lt;a href="/authors/jane"&gt;Jane Doe&lt;/a&gt; |
+        &lt;time datetime="2026-03-19"&gt;March 19, 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;p&gt;Espresso is the foundation of most coffee drinks...&lt;/p&gt;
+    &lt;p&gt;Start with freshly ground beans...&lt;/p&gt;
+    &lt;footer&gt;
+        &lt;p&gt;Tags: &lt;a href="/tags/coffee"&gt;Coffee&lt;/a&gt;, &lt;a href="/tags/brewing"&gt;Brewing&lt;/a&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/article&gt;
+
+<span class="comment">&lt;!-- Product card --&gt;</span>
+&lt;article class="product-card"&gt;
+    &lt;img src="beans-colombian.jpg" alt="Colombian coffee beans in a burlap sack"&gt;
+    &lt;h3&gt;Colombian Single Origin&lt;/h3&gt;
+    &lt;p&gt;Bright, fruity notes with a clean finish.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;$16.99&lt;/strong&gt; / 12oz bag&lt;/p&gt;
+    &lt;button type="button"&gt;Add to Cart&lt;/button&gt;
+&lt;/article&gt;
+
+<span class="comment">&lt;!-- A list of blog posts = multiple articles --&gt;</span>
+&lt;section&gt;
+    &lt;h2&gt;Latest Blog Posts&lt;/h2&gt;
+    &lt;article&gt;...post 1...&lt;/article&gt;
+    &lt;article&gt;...post 2...&lt;/article&gt;
+    &lt;article&gt;...post 3...&lt;/article&gt;
+&lt;/section&gt;</div>
+</div>
+
+<!-- <aside> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;aside&gt;</div>
+    <p><strong>What it does:</strong> Content that is tangentially related to the main content — sidebars, pull quotes, related links, ads.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Sidebar --&gt;</span>
+&lt;aside&gt;
+    &lt;h3&gt;Popular Posts&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/post/1"&gt;10 Best Coffee Beans of 2026&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/post/2"&gt;Beginner's Guide to Latte Art&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/post/3"&gt;Cold Brew vs Iced Coffee&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/aside&gt;
+
+<span class="comment">&lt;!-- Pull quote inside an article --&gt;</span>
+&lt;article&gt;
+    &lt;p&gt;Coffee has a long and rich history...&lt;/p&gt;
+    &lt;aside&gt;
+        &lt;blockquote&gt;"Coffee is a language in itself." — Jackie Chan&lt;/blockquote&gt;
+    &lt;/aside&gt;
+    &lt;p&gt;The first coffeehouses appeared in...&lt;/p&gt;
+&lt;/article&gt;</div>
+</div>
+
+<!-- <footer> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;footer&gt;</div>
+    <p><strong>What it does:</strong> Closing section of a page or article — copyright, contact info, sitemap links, social media links.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- Page footer --&gt;</span>
+&lt;footer&gt;
+    &lt;div&gt;
+        &lt;h3&gt;Coffee Corner Cafe&lt;/h3&gt;
+        &lt;address&gt;
+            123 Main Street&lt;br&gt;
+            Portland, OR 97201&lt;br&gt;
+            &lt;a href="tel:+15551234567"&gt;(555) 123-4567&lt;/a&gt;
+        &lt;/address&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;h3&gt;Quick Links&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="/privacy"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/terms"&gt;Terms of Service&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/careers"&gt;Careers&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;p&gt;&lt;small&gt;&amp;copy; 2026 Coffee Corner Cafe. All rights reserved.&lt;/small&gt;&lt;/p&gt;
+&lt;/footer&gt;</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Interactive Elements</h2>
+<!-- ============================================================ -->
+
+<!-- <details> and <summary> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;details&gt; and &lt;summary&gt;</div>
+    <p><strong>What it does:</strong> Creates a collapsible/expandable disclosure widget — no JavaScript needed!</p>
+    <p><strong>When to use:</strong> FAQs, expandable sections, additional info that doesn't need to be visible by default.</p>
+
+    <div class="code-block"><span class="comment">&lt;!-- FAQ section --&gt;</span>
+&lt;h2&gt;Frequently Asked Questions&lt;/h2&gt;
+
+&lt;details&gt;
+    &lt;summary&gt;What are your hours?&lt;/summary&gt;
+    &lt;p&gt;We're open Monday through Friday from 6am to 8pm,
+    and weekends from 7am to 9pm.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;details&gt;
+    &lt;summary&gt;Do you offer dairy-free milk alternatives?&lt;/summary&gt;
+    &lt;p&gt;Yes! We offer oat milk, almond milk, soy milk,
+    and coconut milk at no extra charge.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;details open&gt;
+    &lt;summary&gt;Where are you located?&lt;/summary&gt;
+    &lt;p&gt;We're at 123 Main Street, Portland, OR 97201.
+    Right next to the bookstore!&lt;/p&gt;
+&lt;/details&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Try clicking these (they really work!):</div>
+        <details style="margin: 8px 0; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+            <summary style="cursor: pointer; font-weight: bold;">What are your hours?</summary>
+            <p style="margin-top: 8px;">We're open Monday through Friday from 6am to 8pm, and weekends from 7am to 9pm.</p>
+        </details>
+        <details style="margin: 8px 0; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+            <summary style="cursor: pointer; font-weight: bold;">Do you offer dairy-free milk alternatives?</summary>
+            <p style="margin-top: 8px;">Yes! We offer oat milk, almond milk, soy milk, and coconut milk at no extra charge.</p>
+        </details>
+        <details open style="margin: 8px 0; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+            <summary style="cursor: pointer; font-weight: bold;">Where are you located?</summary>
+            <p style="margin-top: 8px;">We're at 123 Main Street, Portland, OR 97201. Right next to the bookstore!</p>
+        </details>
+    </div>
+
+    <div class="why-box">💡 Add the <code>open</code> attribute to expand a <code>&lt;details&gt;</code> by default.</div>
+</div>
+
+<!-- <dialog> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;dialog&gt;</div>
+    <p><strong>What it does:</strong> A built-in modal/popup dialog — no JavaScript library needed for the element itself.</p>
+
+    <div class="code-block">&lt;dialog id="confirm-dialog"&gt;
+    &lt;h2&gt;Confirm Your Order&lt;/h2&gt;
+    &lt;p&gt;You're about to order a large cappuccino. Is that correct?&lt;/p&gt;
+    &lt;form method="dialog"&gt;
+        &lt;button value="cancel"&gt;Cancel&lt;/button&gt;
+        &lt;button value="confirm"&gt;Confirm Order&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;button onclick="document.getElementById('confirm-dialog').showModal()"&gt;
+    Place Order
+&lt;/button&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Try clicking the button:</div>
+        <dialog id="demo-dialog" style="border-radius: 8px; border: 1px solid #ccc; padding: 20px; max-width: 400px;">
+            <h2 style="margin-bottom: 10px;">Confirm Your Order</h2>
+            <p>You're about to order a large cappuccino. Is that correct?</p>
+            <form method="dialog" style="margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end;">
+                <button value="cancel" style="padding: 8px 16px; cursor: pointer;">Cancel</button>
+                <button value="confirm" style="padding: 8px 16px; background: #e44d26; color: white; border: none; border-radius: 4px; cursor: pointer;">Confirm</button>
+            </form>
+        </dialog>
+        <button onclick="document.getElementById('demo-dialog').showModal()" style="padding: 10px 20px; background: #e44d26; color: white; border: none; border-radius: 4px; cursor: pointer;">Place Order</button>
+    </div>
+</div>
+
+<!-- <progress> and <meter> -->
+<div class="tag-card">
+    <div class="tag-name">&lt;progress&gt; and &lt;meter&gt;</div>
+
+    <div class="code-block"><span class="comment">&lt;!-- Progress bar (task completion) --&gt;</span>
+&lt;label for="upload"&gt;Upload progress:&lt;/label&gt;
+&lt;progress id="upload" value="70" max="100"&gt;70%&lt;/progress&gt;
+
+<span class="comment">&lt;!-- Indeterminate progress (loading...) --&gt;</span>
+&lt;progress&gt;Loading...&lt;/progress&gt;
+
+<span class="comment">&lt;!-- Meter (a measurement within a known range) --&gt;</span>
+&lt;label for="disk"&gt;Disk usage:&lt;/label&gt;
+&lt;meter id="disk" value="0.7" min="0" max="1"
+       low="0.3" high="0.7" optimum="0.1"&gt;70%&lt;/meter&gt;</div>
+
+    <div class="rendered">
+        <div class="rendered-label">How they render:</div>
+        <p>Upload progress: <progress value="70" max="100">70%</progress></p>
+        <p>Loading: <progress>Loading...</progress></p>
+        <p>Disk usage: <meter value="0.7" min="0" max="1" low="0.3" high="0.7" optimum="0.1">70%</meter></p>
+    </div>
+
+    <div class="why-box">💡 <strong>progress vs meter:</strong>
+        <br>• <code>&lt;progress&gt;</code> = task completion (uploading, loading, steps completed)
+        <br>• <code>&lt;meter&gt;</code> = a measurement (disk space, temperature, score)
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Complete Semantic Page Example</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Here's how all these elements come together in a real page:</p>
+
+    <div class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Coffee Corner Blog&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    <span class="comment">&lt;!-- ===== SITE HEADER ===== --&gt;</span>
+    &lt;header&gt;
+        &lt;a href="/"&gt;&lt;img src="logo.svg" alt="Coffee Corner"&gt;&lt;/a&gt;
+        &lt;nav aria-label="Main navigation"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/menu"&gt;Menu&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/blog"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    <span class="comment">&lt;!-- ===== BREADCRUMB ===== --&gt;</span>
+    &lt;nav aria-label="Breadcrumb"&gt;
+        &lt;ol&gt;
+            &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/blog"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;How to Brew Espresso&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/nav&gt;
+
+    <span class="comment">&lt;!-- ===== MAIN CONTENT ===== --&gt;</span>
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;header&gt;
+                &lt;h1&gt;How to Brew the Perfect Espresso&lt;/h1&gt;
+                &lt;p&gt;By &lt;a href="/authors/jane"&gt;Jane Doe&lt;/a&gt; |
+                &lt;time datetime="2026-03-19"&gt;March 19, 2026&lt;/time&gt; |
+                5 min read&lt;/p&gt;
+            &lt;/header&gt;
+
+            &lt;figure&gt;
+                &lt;img src="espresso-machine.jpg"
+                     alt="Espresso being extracted from a portafilter"
+                     width="800" height="450"&gt;
+                &lt;figcaption&gt;A perfect espresso extraction in progress.&lt;/figcaption&gt;
+            &lt;/figure&gt;
+
+            &lt;section&gt;
+                &lt;h2&gt;What You'll Need&lt;/h2&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;Espresso machine&lt;/li&gt;
+                    &lt;li&gt;Burr grinder&lt;/li&gt;
+                    &lt;li&gt;Fresh coffee beans&lt;/li&gt;
+                    &lt;li&gt;Scale&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/section&gt;
+
+            &lt;section&gt;
+                &lt;h2&gt;Step-by-Step Instructions&lt;/h2&gt;
+                &lt;ol&gt;
+                    &lt;li&gt;Grind 18g of beans to a fine consistency&lt;/li&gt;
+                    &lt;li&gt;Distribute and tamp the grounds evenly&lt;/li&gt;
+                    &lt;li&gt;Extract for 25-30 seconds&lt;/li&gt;
+                &lt;/ol&gt;
+            &lt;/section&gt;
+
+            &lt;footer&gt;
+                &lt;p&gt;Tags: &lt;a href="/tags/espresso"&gt;Espresso&lt;/a&gt;,
+                &lt;a href="/tags/brewing"&gt;Brewing&lt;/a&gt;&lt;/p&gt;
+            &lt;/footer&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+
+    <span class="comment">&lt;!-- ===== SIDEBAR ===== --&gt;</span>
+    &lt;aside&gt;
+        &lt;section&gt;
+            &lt;h2&gt;Related Posts&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="/blog/latte-art"&gt;Beginner's Guide to Latte Art&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/blog/grinders"&gt;Best Coffee Grinders in 2026&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+    &lt;/aside&gt;
+
+    <span class="comment">&lt;!-- ===== SITE FOOTER ===== --&gt;</span>
+    &lt;footer&gt;
+        &lt;p&gt;&lt;small&gt;&amp;copy; 2026 Coffee Corner Cafe. All rights reserved.&lt;/small&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Choosing the Right Element: Decision Flowchart</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>Not sure which element to use? Follow these questions:</p>
+    <ol>
+        <li><strong>Is it the page header with logo/nav?</strong> → <code>&lt;header&gt;</code></li>
+        <li><strong>Is it navigation links?</strong> → <code>&lt;nav&gt;</code></li>
+        <li><strong>Is it the main unique content of the page?</strong> → <code>&lt;main&gt;</code></li>
+        <li><strong>Could it be published independently?</strong> (blog post, product, comment) → <code>&lt;article&gt;</code></li>
+        <li><strong>Is it a themed section with a heading?</strong> → <code>&lt;section&gt;</code></li>
+        <li><strong>Is it secondary/supplementary content?</strong> (sidebar, related links) → <code>&lt;aside&gt;</code></li>
+        <li><strong>Is it the page/article footer?</strong> → <code>&lt;footer&gt;</code></li>
+        <li><strong>None of the above?</strong> → Use <code>&lt;div&gt;</code> (generic container)</li>
+    </ol>
+
+    <div class="why-box">💡 <strong>Golden rule:</strong> Use semantic elements whenever they apply. Only fall back to <code>&lt;div&gt;</code> when no semantic element fits.</div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="05-forms-and-inputs.html">← Forms & Inputs</a>
+    <strong>Next up:</strong> <a href="../css-reference/01-css-basics-selectors.html">CSS Basics & Selectors →</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Practice: Build a Responsive Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .exercise { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .goal { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .solution-toggle { background: #264de4; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin: 10px 0; font-size: 0.95em; }
+        .solution { display: none; background: #e8f4f8; border: 1px solid #bee5eb; border-radius: 8px; padding: 20px; margin: 10px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 5px 0; padding-left: 30px; position: relative; }
+        .checklist li::before { content: "☐"; position: absolute; left: 0; font-size: 1.2em; }
+        .difficulty { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+
+<h1>📱 CSS Practice: Build a Responsive Page</h1>
+
+<div class="nav-links">
+    <a href="03-grid-challenges.html">← Grid Challenges</a>
+    <a href="../final-project/index.html">Final Project →</a>
+</div>
+
+<p>This is the capstone CSS exercise. You'll build a complete, responsive landing page from scratch, applying everything you've learned. Create two files: <code>landing.html</code> and <code>landing.css</code> (external stylesheet!). Reference: <a href="../../css-reference/06-responsive-design.html">Responsive Design Reference</a></p>
+
+<!-- ============================================================ -->
+<h2>The Project: "TechLaunch" Landing Page</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <p>You're building a landing page for a fictional product called "TechLaunch." The page must work on phones, tablets, and desktops.</p>
+
+    <h3>Mobile First!</h3>
+    <div class="hint">💡 <strong>Start with the mobile layout (single column, stacked).</strong> Then add <code>@media (min-width: 768px)</code> rules to adapt for larger screens. This is the professional approach.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Step 1: HTML Structure</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Write the semantic HTML for the landing page.</div>
+
+    <h3>Sections needed:</h3>
+    <ul class="checklist">
+        <li><strong>Header/Nav:</strong> Logo text + 4 nav links + a "Sign Up" button</li>
+        <li><strong>Hero Section:</strong> Big headline, subtitle paragraph, CTA button</li>
+        <li><strong>Features Section:</strong> Heading + 3 feature cards (icon/emoji, title, description)</li>
+        <li><strong>Testimonials Section:</strong> 2 testimonial quotes with author names</li>
+        <li><strong>CTA Section:</strong> "Ready to get started?" heading + email input + button</li>
+        <li><strong>Footer:</strong> 3 columns (links) + copyright bar</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol1')">Show Solution</button>
+    <div class="solution" id="sol1">
+        <div class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;TechLaunch - Ship Faster&lt;/title&gt;
+    &lt;link rel="stylesheet" href="landing.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;header class="header"&gt;
+    &lt;div class="container"&gt;
+        &lt;a href="#" class="logo"&gt;TechLaunch&lt;/a&gt;
+        &lt;nav class="nav"&gt;
+            &lt;ul class="nav-links"&gt;
+                &lt;li&gt;&lt;a href="#features"&gt;Features&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#testimonials"&gt;Reviews&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#pricing"&gt;Pricing&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+        &lt;a href="#" class="btn btn--primary"&gt;Sign Up&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;section class="hero"&gt;
+    &lt;div class="container"&gt;
+        &lt;h1&gt;Ship your product&lt;br&gt;10x faster&lt;/h1&gt;
+        &lt;p&gt;The all-in-one platform for building, testing,
+        and deploying your web applications.&lt;/p&gt;
+        &lt;a href="#" class="btn btn--large"&gt;Get Started Free&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="features" class="features"&gt;
+    &lt;div class="container"&gt;
+        &lt;h2&gt;Why TechLaunch?&lt;/h2&gt;
+        &lt;div class="feature-grid"&gt;
+            &lt;div class="feature-card"&gt;
+                &lt;div class="feature-icon"&gt;⚡&lt;/div&gt;
+                &lt;h3&gt;Lightning Fast&lt;/h3&gt;
+                &lt;p&gt;Deploy in seconds with our optimized build pipeline.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="feature-card"&gt;
+                &lt;div class="feature-icon"&gt;🔒&lt;/div&gt;
+                &lt;h3&gt;Secure by Default&lt;/h3&gt;
+                &lt;p&gt;SSL certificates and DDoS protection included.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="feature-card"&gt;
+                &lt;div class="feature-icon"&gt;📈&lt;/div&gt;
+                &lt;h3&gt;Auto Scaling&lt;/h3&gt;
+                &lt;p&gt;Handle traffic spikes without breaking a sweat.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="testimonials" class="testimonials"&gt;
+    &lt;div class="container"&gt;
+        &lt;h2&gt;What developers say&lt;/h2&gt;
+        &lt;div class="testimonial-grid"&gt;
+            &lt;blockquote class="testimonial"&gt;
+                &lt;p&gt;"TechLaunch cut our deployment time from hours to minutes.
+                Game changer for our team."&lt;/p&gt;
+                &lt;footer&gt;— Sarah K., CTO at WidgetCo&lt;/footer&gt;
+            &lt;/blockquote&gt;
+            &lt;blockquote class="testimonial"&gt;
+                &lt;p&gt;"The easiest hosting platform I've ever used.
+                Migrated our entire stack in one afternoon."&lt;/p&gt;
+                &lt;footer&gt;— James M., Indie Developer&lt;/footer&gt;
+            &lt;/blockquote&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="contact" class="cta-section"&gt;
+    &lt;div class="container"&gt;
+        &lt;h2&gt;Ready to get started?&lt;/h2&gt;
+        &lt;p&gt;Join 10,000+ developers shipping faster with TechLaunch.&lt;/p&gt;
+        &lt;form class="cta-form"&gt;
+            &lt;input type="email" placeholder="you@example.com" required&gt;
+            &lt;button type="submit" class="btn btn--primary"&gt;Start Free Trial&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;footer class="site-footer"&gt;
+    &lt;div class="container"&gt;
+        &lt;div class="footer-grid"&gt;
+            &lt;div&gt;
+                &lt;h4&gt;Product&lt;/h4&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Features&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Pricing&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Changelog&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;h4&gt;Company&lt;/h4&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Careers&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;h4&gt;Support&lt;/h4&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Documentation&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Status&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2025 TechLaunch. All rights reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Step 2: Mobile-First Base CSS</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Write the mobile styles (default — no media queries yet).</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>CSS Reset: <code>box-sizing: border-box</code>, zero margins/padding</li>
+        <li>CSS Variables for colors, fonts, spacing</li>
+        <li>Container: <code>max-width: 1100px</code>, centered, with padding</li>
+        <li>Everything stacks in a single column</li>
+        <li>Nav links hidden on mobile (we won't add a burger menu, just <code>display: none</code>)</li>
+        <li>Hero: centered text, large heading</li>
+        <li>Feature cards: stacked vertically with gap</li>
+        <li>Buttons: styled with padding, rounded corners, primary color</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol2')">Show Solution</button>
+    <div class="solution" id="sol2">
+        <div class="code-block"><span class="comment">/* ===== CSS VARIABLES ===== */</span>
+:root {
+    --color-primary: #264de4;
+    --color-primary-dark: #1a3ab5;
+    --color-text: #333;
+    --color-text-light: #666;
+    --color-bg: #ffffff;
+    --color-bg-light: #f8f9fa;
+    --color-dark: #1a1a2e;
+    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+<span class="comment">/* ===== RESET ===== */</span>
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; }
+ul { list-style: none; }
+
+<span class="comment">/* ===== UTILITIES ===== */</span>
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn--primary:hover {
+    background: var(--color-primary-dark);
+}
+
+.btn--large {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    background: var(--color-primary);
+    color: white;
+}
+
+<span class="comment">/* ===== HEADER (mobile) ===== */</span>
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.nav-links {
+    display: none;  <span class="comment">/* hidden on mobile */</span>
+}
+
+<span class="comment">/* ===== HERO (mobile) ===== */</span>
+.hero {
+    text-align: center;
+    padding: 60px 0;
+    background: var(--color-bg-light);
+}
+
+.hero h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+<span class="comment">/* ===== FEATURES (mobile) ===== */</span>
+.features {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.feature-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+<span class="comment">/* ===== TESTIMONIALS & CTA (mobile): single column ===== */</span>
+.testimonials, .cta-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.testimonials { background: var(--color-bg-light); }
+
+.testimonials h2, .cta-section h2 {
+    margin-bottom: 30px;
+}
+
+.testimonial-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.testimonial {
+    background: white;
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--color-primary);
+    text-align: left;
+    font-style: italic;
+}
+
+.testimonial footer {
+    margin-top: 10px;
+    font-style: normal;
+    font-weight: bold;
+    color: var(--color-text-light);
+}
+
+.cta-section {
+    background: var(--color-dark);
+    color: white;
+}
+
+.cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    margin: 20px auto 0;
+}
+
+.cta-form input {
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 2px solid #ccc;
+    font-size: 1rem;
+}
+
+<span class="comment">/* ===== FOOTER (mobile) ===== */</span>
+.site-footer {
+    background: #111;
+    color: #999;
+    padding: 40px 0 20px;
+}
+
+.footer-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-grid h4 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.footer-grid a {
+    color: #999;
+    display: block;
+    padding: 3px 0;
+}
+
+.footer-grid a:hover { color: white; }
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    text-align: center;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Step 3: Tablet & Desktop Media Queries</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Add breakpoints so the layout adapts for larger screens.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li><strong>768px+:</strong> Show nav links, feature cards in a 3-column row, testimonials side by side, CTA form is horizontal (input + button in a row), footer columns in a row</li>
+        <li><strong>1024px+:</strong> Larger hero heading, more padding</li>
+        <li>Use fluid typography: <code>clamp()</code> for headings</li>
+        <li>Images should be responsive: <code>max-width: 100%</code></li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol3')">Show Solution</button>
+    <div class="solution" id="sol3">
+        <div class="code-block"><span class="comment">/* ===== TABLET (768px+) ===== */</span>
+@media (min-width: 768px) {
+    .nav-links {
+        display: flex;
+        gap: 25px;
+    }
+
+    .nav-links a {
+        color: var(--color-text);
+        transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+        color: var(--color-primary);
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .feature-grid {
+        flex-direction: row;
+    }
+
+    .feature-card {
+        flex: 1;
+    }
+
+    .testimonial-grid {
+        flex-direction: row;
+    }
+
+    .testimonial {
+        flex: 1;
+    }
+
+    .cta-form {
+        flex-direction: row;
+        max-width: 500px;
+    }
+
+    .cta-form input {
+        flex: 1;
+    }
+
+    .footer-grid {
+        flex-direction: row;
+    }
+
+    .footer-grid &gt; div {
+        flex: 1;
+    }
+}
+
+<span class="comment">/* ===== DESKTOP (1024px+) ===== */</span>
+@media (min-width: 1024px) {
+    .hero {
+        padding: 100px 0;
+    }
+
+    .features, .testimonials, .cta-section {
+        padding: 80px 0;
+    }
+
+    .feature-card {
+        padding: 40px;
+    }
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Step 4: Polish & Finishing Touches</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Add the details that make a page feel professional.</div>
+
+    <h3>Finishing touches:</h3>
+    <ul class="checklist">
+        <li>Smooth scrolling: <code>html { scroll-behavior: smooth; }</code></li>
+        <li>Hover transitions on buttons and cards</li>
+        <li>Feature cards lift on hover (<code>transform: translateY(-5px)</code>)</li>
+        <li>Focus styles on form inputs (<code>:focus</code> with outline/border-color)</li>
+        <li>Reduced motion: <code>@media (prefers-reduced-motion: reduce)</code></li>
+        <li>Test by resizing your browser from 320px to 1400px wide</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Testing Tip:</strong> Open Chrome DevTools → toggle device toolbar (Ctrl+Shift+M) → drag the viewport width to test all sizes. Check: iPhone SE (375px), iPad (768px), and Desktop (1200px).</div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="03-grid-challenges.html">← Grid Challenges</a>
+    <strong>Ready for the final project?</strong> <a href="../final-project/index.html">Final Project →</a>
+</div>
+
+</body>
+</html>

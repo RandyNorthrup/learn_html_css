@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Practice: Build a Registration Form</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .exercise { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .goal { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .solution-toggle { background: #264de4; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin: 10px 0; font-size: 0.95em; }
+        .solution { display: none; background: #e8f4f8; border: 1px solid #bee5eb; border-radius: 8px; padding: 20px; margin: 10px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 5px 0; padding-left: 30px; position: relative; }
+        .checklist li::before { content: "☐"; position: absolute; left: 0; font-size: 1.2em; }
+        .difficulty { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+
+<h1>📝 HTML Practice: Build a Registration Form</h1>
+
+<div class="nav-links">
+    <a href="01-build-a-blog.html">← Blog Exercise</a>
+    <a href="03-tables-and-lists.html">Next Exercise →</a>
+</div>
+
+<p>Forms are one of the most important parts of web development. In this exercise, you'll build a complete registration form using every major form element. Create a new file called <code>my-form.html</code>.</p>
+
+<!-- ============================================================ -->
+<h2>Exercise 1: Basic Text Inputs</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Create a form with basic text inputs and proper labels.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>A <code>&lt;form&gt;</code> element</li>
+        <li>First Name — text input, required</li>
+        <li>Last Name — text input, required</li>
+        <li>Email — email input, required</li>
+        <li>Every input has a <code>&lt;label&gt;</code> linked with <code>for</code>/<code>id</code></li>
+        <li>A submit button</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> Always use <code>&lt;label for="inputId"&gt;</code> matching the input's <code>id</code>. Never leave inputs without labels — screen readers need them.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol1')">Show Solution</button>
+    <div class="solution" id="sol1">
+        <div class="code-block">&lt;form action="#" method="post"&gt;
+    &lt;div&gt;
+        &lt;label for="firstName"&gt;First Name&lt;/label&gt;
+        &lt;input type="text" id="firstName" name="firstName" required&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="lastName"&gt;Last Name&lt;/label&gt;
+        &lt;input type="text" id="lastName" name="lastName" required&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="email"&gt;Email Address&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" required
+               placeholder="you@example.com"&gt;
+    &lt;/div&gt;
+
+    &lt;button type="submit"&gt;Sign Up&lt;/button&gt;
+&lt;/form&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 2: Password & Validation</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Add password fields with HTML validation.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Password field — type="password", required, minimum 8 characters</li>
+        <li>Confirm Password field — same requirements</li>
+        <li>Use the <code>minlength</code> attribute for minimum length</li>
+        <li>Use the <code>pattern</code> attribute to require at least one number</li>
+        <li>Wrap in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> "Account Security"</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol2')">Show Solution</button>
+    <div class="solution" id="sol2">
+        <div class="code-block">&lt;fieldset&gt;
+    &lt;legend&gt;Account Security&lt;/legend&gt;
+
+    &lt;div&gt;
+        &lt;label for="password"&gt;Password&lt;/label&gt;
+        &lt;input type="password" id="password" name="password"
+               required minlength="8"
+               pattern=".*[0-9].*"
+               title="Must be 8+ characters and contain at least one number"&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="confirmPassword"&gt;Confirm Password&lt;/label&gt;
+        &lt;input type="password" id="confirmPassword"
+               name="confirmPassword" required minlength="8"&gt;
+    &lt;/div&gt;
+&lt;/fieldset&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 3: Personal Details</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Add various input types for personal information.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Date of Birth — <code>type="date"</code></li>
+        <li>Phone Number — <code>type="tel"</code></li>
+        <li>Website — <code>type="url"</code> (optional)</li>
+        <li>Country — Use a <code>&lt;select&gt;</code> dropdown with at least 5 options plus a disabled placeholder option</li>
+        <li>Wrap in a <code>&lt;fieldset&gt;</code> with legend "Personal Details"</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol3')">Show Solution</button>
+    <div class="solution" id="sol3">
+        <div class="code-block">&lt;fieldset&gt;
+    &lt;legend&gt;Personal Details&lt;/legend&gt;
+
+    &lt;div&gt;
+        &lt;label for="dob"&gt;Date of Birth&lt;/label&gt;
+        &lt;input type="date" id="dob" name="dob"&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="phone"&gt;Phone Number&lt;/label&gt;
+        &lt;input type="tel" id="phone" name="phone"
+               placeholder="(555) 123-4567"&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="website"&gt;Website (optional)&lt;/label&gt;
+        &lt;input type="url" id="website" name="website"
+               placeholder="https://yoursite.com"&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="country"&gt;Country&lt;/label&gt;
+        &lt;select id="country" name="country" required&gt;
+            &lt;option value="" disabled selected&gt;Select your country&lt;/option&gt;
+            &lt;option value="us"&gt;United States&lt;/option&gt;
+            &lt;option value="ca"&gt;Canada&lt;/option&gt;
+            &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+            &lt;option value="au"&gt;Australia&lt;/option&gt;
+            &lt;option value="de"&gt;Germany&lt;/option&gt;
+            &lt;option value="other"&gt;Other&lt;/option&gt;
+        &lt;/select&gt;
+    &lt;/div&gt;
+&lt;/fieldset&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 4: Choices (Radio, Checkbox, Range)</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Use radio buttons, checkboxes, range slider, and textarea.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Gender — radio buttons (Male, Female, Other, Prefer not to say). All share the same <code>name</code></li>
+        <li>Interests — checkboxes (Web Dev, Design, Data Science, Mobile Dev). Each can be independently selected</li>
+        <li>Experience Level — range slider (1-10)</li>
+        <li>Bio — <code>&lt;textarea&gt;</code> with rows="4", placeholder text, and maxlength="500"</li>
+        <li>Wrap in a <code>&lt;fieldset&gt;</code> with legend "Preferences"</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol4')">Show Solution</button>
+    <div class="solution" id="sol4">
+        <div class="code-block">&lt;fieldset&gt;
+    &lt;legend&gt;Preferences&lt;/legend&gt;
+
+    &lt;div&gt;
+        &lt;p&gt;&lt;strong&gt;Gender:&lt;/strong&gt;&lt;/p&gt;
+        &lt;label&gt;
+            &lt;input type="radio" name="gender" value="male"&gt; Male
+        &lt;/label&gt;
+        &lt;label&gt;
+            &lt;input type="radio" name="gender" value="female"&gt; Female
+        &lt;/label&gt;
+        &lt;label&gt;
+            &lt;input type="radio" name="gender" value="other"&gt; Other
+        &lt;/label&gt;
+        &lt;label&gt;
+            &lt;input type="radio" name="gender" value="na"&gt; Prefer not to say
+        &lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;p&gt;&lt;strong&gt;Interests:&lt;/strong&gt;&lt;/p&gt;
+        &lt;label&gt;
+            &lt;input type="checkbox" name="interests" value="webdev"&gt;
+            Web Development
+        &lt;/label&gt;
+        &lt;label&gt;
+            &lt;input type="checkbox" name="interests" value="design"&gt;
+            Design
+        &lt;/label&gt;
+        &lt;label&gt;
+            &lt;input type="checkbox" name="interests" value="data"&gt;
+            Data Science
+        &lt;/label&gt;
+        &lt;label&gt;
+            &lt;input type="checkbox" name="interests" value="mobile"&gt;
+            Mobile Dev
+        &lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="experience"&gt;Experience Level (1-10):&lt;/label&gt;
+        &lt;input type="range" id="experience" name="experience"
+               min="1" max="10" value="5"&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="bio"&gt;Short Bio&lt;/label&gt;
+        &lt;textarea id="bio" name="bio" rows="4"
+                  maxlength="500"
+                  placeholder="Tell us about yourself..."&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+&lt;/fieldset&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 5: Complete Registration Form</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Combine all exercises into one complete, well-organized registration form.</div>
+
+    <h3>Full form requirements:</h3>
+    <ul class="checklist">
+        <li>Proper <code>&lt;form&gt;</code> wrapper</li>
+        <li>Four fieldsets: Account Info, Security, Personal Details, Preferences</li>
+        <li>All form elements from exercises 1-4</li>
+        <li>A "Terms and Conditions" checkbox (required)</li>
+        <li>A file upload for profile picture (<code>type="file"</code>, accept images only)</li>
+        <li>A <code>&lt;datalist&gt;</code> for "How did you hear about us?" with options</li>
+        <li>Submit and Reset buttons</li>
+        <li>Proper use of <code>required</code>, <code>placeholder</code>, <code>minlength</code></li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> For the datalist, you'll need an <code>&lt;input&gt;</code> with a <code>list</code> attribute pointing to a <code>&lt;datalist id="..."&gt;</code>. Check the <a href="../../html-reference/05-forms-and-inputs.html">Forms Reference</a> for syntax.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol5')">Show Solution</button>
+    <div class="solution" id="sol5">
+        <p>Start with the full HTML skeleton, then assemble the fieldsets from exercises 1-4 inside a single <code>&lt;form&gt;</code>. Add these new elements at the end:</p>
+        <div class="code-block"><span class="comment">&lt;!-- Add inside the form, after the other fieldsets --&gt;</span>
+
+&lt;fieldset&gt;
+    &lt;legend&gt;Final Steps&lt;/legend&gt;
+
+    &lt;div&gt;
+        &lt;label for="profilePic"&gt;Profile Picture&lt;/label&gt;
+        &lt;input type="file" id="profilePic" name="profilePic"
+               accept="image/*"&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for="referral"&gt;How did you hear about us?&lt;/label&gt;
+        &lt;input type="text" id="referral" name="referral"
+               list="referralOptions"&gt;
+        &lt;datalist id="referralOptions"&gt;
+            &lt;option value="Google Search"&gt;
+            &lt;option value="Social Media"&gt;
+            &lt;option value="Friend or Colleague"&gt;
+            &lt;option value="Blog Post"&gt;
+            &lt;option value="YouTube"&gt;
+        &lt;/datalist&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label&gt;
+            &lt;input type="checkbox" name="terms" required&gt;
+            I agree to the &lt;a href="#"&gt;Terms and Conditions&lt;/a&gt;
+        &lt;/label&gt;
+    &lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;div&gt;
+    &lt;button type="submit"&gt;Create Account&lt;/button&gt;
+    &lt;button type="reset"&gt;Clear Form&lt;/button&gt;
+&lt;/div&gt;</div>
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="01-build-a-blog.html">← Blog Exercise</a>
+    <a href="03-tables-and-lists.html">Next: Tables & Lists Exercise →</a>
+</div>
+
+</body>
+</html>

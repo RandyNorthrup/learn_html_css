@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Practice: Build a Blog Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #e44d26; border-bottom: 3px solid #e44d26; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #e44d26; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .exercise { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .goal { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .solution-toggle { background: #264de4; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin: 10px 0; font-size: 0.95em; }
+        .solution { display: none; background: #e8f4f8; border: 1px solid #bee5eb; border-radius: 8px; padding: 20px; margin: 10px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e44d26; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 5px 0; padding-left: 30px; position: relative; }
+        .checklist li::before { content: "☐"; position: absolute; left: 0; font-size: 1.2em; }
+        .difficulty { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+
+<h1>🏗️ HTML Practice: Build a Blog Page</h1>
+
+<div class="nav-links">
+    <a href="../../css-reference/08-css-variables-advanced.html">← CSS Reference</a>
+    <a href="02-build-a-form.html">Next Exercise →</a>
+</div>
+
+<p>Practice your HTML skills by building a complete blog page from scratch. Each exercise builds on the previous one. Create a new file called <code>my-blog.html</code> and work through these exercises in order.</p>
+
+<!-- ============================================================ -->
+<h2>Exercise 1: Page Skeleton</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Create the basic HTML document structure with proper head elements.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Correct DOCTYPE declaration</li>
+        <li><code>&lt;html&gt;</code> with <code>lang="en"</code></li>
+        <li>Character encoding set to UTF-8</li>
+        <li>Viewport meta tag for responsive design</li>
+        <li>Page title: "My Awesome Blog"</li>
+        <li>A meta description tag</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> Every HTML page needs the same skeleton. Check the <a href="../../html-reference/01-document-structure.html">Document Structure reference</a> if you're stuck.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol1')">Show Solution</button>
+    <div class="solution" id="sol1">
+        <div class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="A blog about web development, HTML, and CSS."&gt;
+    &lt;title&gt;My Awesome Blog&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    <span class="comment">&lt;!-- Content goes here --&gt;</span>
+&lt;/body&gt;
+&lt;/html&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 2: Semantic Page Layout</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Add semantic layout elements to create the page structure.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>A <code>&lt;header&gt;</code> with a blog title (<code>&lt;h1&gt;</code>) and tagline (<code>&lt;p&gt;</code>)</li>
+        <li>A <code>&lt;nav&gt;</code> with links: Home, About, Archives, Contact</li>
+        <li>A <code>&lt;main&gt;</code> element for the main content area</li>
+        <li>An <code>&lt;aside&gt;</code> for an "About the Author" sidebar</li>
+        <li>A <code>&lt;footer&gt;</code> with copyright text</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> Use <code>&lt;a href="#"&gt;</code> for placeholder links. Don't worry about styling — focus on correct, semantic HTML.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol2')">Show Solution</button>
+    <div class="solution" id="sol2">
+        <div class="code-block">&lt;header&gt;
+    &lt;h1&gt;My Awesome Blog&lt;/h1&gt;
+    &lt;p&gt;Thoughts on web development, design, and code.&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Archives&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+    <span class="comment">&lt;!-- Blog posts go here --&gt;</span>
+&lt;/main&gt;
+
+&lt;aside&gt;
+    &lt;h2&gt;About the Author&lt;/h2&gt;
+    &lt;p&gt;Hi! I'm a web developer learning HTML and CSS.&lt;/p&gt;
+&lt;/aside&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2025 My Awesome Blog. All rights reserved.&lt;/p&gt;
+&lt;/footer&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 3: Write a Blog Post</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Create a full blog post using proper HTML elements inside <code>&lt;main&gt;</code>.</div>
+
+    <h3>Requirements — each post should include:</h3>
+    <ul class="checklist">
+        <li>Wrapped in an <code>&lt;article&gt;</code> element</li>
+        <li>Post title using <code>&lt;h2&gt;</code></li>
+        <li>Publication date using <code>&lt;time&gt;</code> with a <code>datetime</code> attribute</li>
+        <li>Author name</li>
+        <li>At least two paragraphs of content</li>
+        <li>A <code>&lt;blockquote&gt;</code> with a citation</li>
+        <li>Text with <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> for emphasis</li>
+        <li>An image with proper <code>alt</code> text using <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code></li>
+        <li>A "Read more" link</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> Use placeholder images from <code>https://picsum.photos/600/300</code>. Wrap metadata (date, author) in a <code>&lt;div&gt;</code> or <code>&lt;p&gt;</code> with a class for styling later.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol3')">Show Solution</button>
+    <div class="solution" id="sol3">
+        <div class="code-block">&lt;article&gt;
+    &lt;h2&gt;Getting Started with HTML&lt;/h2&gt;
+    &lt;p class="post-meta"&gt;
+        Published on &lt;time datetime="2025-01-15"&gt;January 15, 2025&lt;/time&gt;
+        by &lt;strong&gt;Jane Developer&lt;/strong&gt;
+    &lt;/p&gt;
+
+    &lt;figure&gt;
+        &lt;img src="https://picsum.photos/600/300" alt="A laptop showing HTML code"&gt;
+        &lt;figcaption&gt;HTML is the foundation of every website.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+
+    &lt;p&gt;
+        Learning HTML is the &lt;strong&gt;first step&lt;/strong&gt; in becoming a web
+        developer. HTML provides the &lt;em&gt;structure&lt;/em&gt; and meaning of
+        content on the web. Without it, browsers wouldn't know how to
+        display text, images, or links.
+    &lt;/p&gt;
+
+    &lt;blockquote cite="https://www.w3.org/html/"&gt;
+        &lt;p&gt;"HTML is the standard markup language for creating web pages
+        and web applications."&lt;/p&gt;
+        &lt;footer&gt;— &lt;cite&gt;W3C&lt;/cite&gt;&lt;/footer&gt;
+    &lt;/blockquote&gt;
+
+    &lt;p&gt;
+        Once you understand how elements like headings, paragraphs,
+        and links work, you'll be able to build any page structure
+        you can imagine. The key is practicing with &lt;em&gt;real projects&lt;/em&gt;.
+    &lt;/p&gt;
+
+    &lt;a href="#"&gt;Read more &amp;rarr;&lt;/a&gt;
+&lt;/article&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 4: Add a Second Post with a List</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Add another blog post that includes ordered and unordered lists.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>A second <code>&lt;article&gt;</code> element</li>
+        <li>Title: "5 Tips for Writing Clean HTML"</li>
+        <li>An ordered list (<code>&lt;ol&gt;</code>) with 5 tips</li>
+        <li>At least one list item contains a nested unordered list</li>
+        <li>Use <code>&lt;code&gt;</code> elements when mentioning HTML tags in the text</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol4')">Show Solution</button>
+    <div class="solution" id="sol4">
+        <div class="code-block">&lt;article&gt;
+    &lt;h2&gt;5 Tips for Writing Clean HTML&lt;/h2&gt;
+    &lt;p class="post-meta"&gt;
+        Published on &lt;time datetime="2025-01-20"&gt;January 20, 2025&lt;/time&gt;
+        by &lt;strong&gt;Jane Developer&lt;/strong&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;Writing clean, semantic HTML makes your code easier to
+    maintain and more accessible. Here are my top five tips:&lt;/p&gt;
+
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;strong&gt;Always use semantic elements.&lt;/strong&gt;
+            Use &lt;code&gt;&amp;lt;article&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;nav&amp;gt;&lt;/code&gt;,
+            and &lt;code&gt;&amp;lt;section&amp;gt;&lt;/code&gt; instead of generic
+            &lt;code&gt;&amp;lt;div&amp;gt;&lt;/code&gt; elements.
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;strong&gt;Write descriptive alt text&lt;/strong&gt; for every image.
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;strong&gt;Use headings in order.&lt;/strong&gt; Don't skip from
+            &lt;code&gt;&amp;lt;h1&amp;gt;&lt;/code&gt; to &lt;code&gt;&amp;lt;h3&amp;gt;&lt;/code&gt;.
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;strong&gt;Validate your HTML.&lt;/strong&gt; Use tools like:
+            &lt;ul&gt;
+                &lt;li&gt;The W3C Validator&lt;/li&gt;
+                &lt;li&gt;Your browser's DevTools&lt;/li&gt;
+                &lt;li&gt;VS Code extensions like HTMLHint&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;strong&gt;Indent your code consistently.&lt;/strong&gt;
+            It makes everything easier to read.
+        &lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/article&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 5: Enhanced Sidebar</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build out the sidebar with multiple sections.</div>
+
+    <h3>Requirements for the <code>&lt;aside&gt;</code>:</h3>
+    <ul class="checklist">
+        <li>An "About the Author" section with a small bio and a placeholder image</li>
+        <li>A "Categories" section with an unordered list of categories</li>
+        <li>A "Recent Posts" section with links</li>
+        <li>A "Newsletter Signup" section with a simple email form (see <a href="../../html-reference/05-forms-and-inputs.html">Forms Reference</a>)</li>
+        <li>Use <code>&lt;section&gt;</code> to separate each part</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol5')">Show Solution</button>
+    <div class="solution" id="sol5">
+        <div class="code-block">&lt;aside&gt;
+    &lt;section&gt;
+        &lt;h3&gt;About the Author&lt;/h3&gt;
+        &lt;img src="https://picsum.photos/100/100" alt="Author photo"&gt;
+        &lt;p&gt;Hi! I'm Jane, a front-end developer who loves building
+        things with HTML and CSS.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+        &lt;h3&gt;Categories&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#"&gt;HTML&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;CSS&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;JavaScript&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Web Design&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Accessibility&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+        &lt;h3&gt;Recent Posts&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Getting Started with HTML&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;5 Tips for Clean HTML&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Introduction to CSS Grid&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+        &lt;h3&gt;Newsletter&lt;/h3&gt;
+        &lt;form action="#" method="post"&gt;
+            &lt;label for="email"&gt;Get updates in your inbox:&lt;/label&gt;
+            &lt;input type="email" id="email" name="email"
+                   placeholder="you@example.com" required&gt;
+            &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/section&gt;
+&lt;/aside&gt;</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Exercise 6: Complete Blog (Full Challenge)</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty hard">HARD</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Combine everything into a complete, well-structured blog page.</div>
+
+    <h3>Your final blog page should have:</h3>
+    <ul class="checklist">
+        <li>Full document structure (DOCTYPE, head, meta tags)</li>
+        <li>Semantic header with site title and navigation</li>
+        <li>At least 2 blog posts, each in their own <code>&lt;article&gt;</code></li>
+        <li>Each post: title, date, author, paragraphs, an image, a link</li>
+        <li>At least one post has a list, another has a blockquote</li>
+        <li>A sidebar with author bio, categories, recent posts, newsletter form</li>
+        <li>A footer with copyright and social media links</li>
+        <li>Proper heading hierarchy (h1 → h2 → h3, no skipping)</li>
+        <li>All images have descriptive alt text</li>
+        <li>All links make semantic sense</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Hint:</strong> Don't peek at the solution! Build it yourself first using the exercises above. If you get stuck, reference the HTML reference guides. When done, validate your HTML at <code>https://validator.w3.org/</code>.</div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="../../css-reference/08-css-variables-advanced.html">← Back to CSS Reference</a>
+    <a href="02-build-a-form.html">Next: Build a Form →</a>
+    <a href="03-tables-and-lists.html">Tables & Lists Exercise →</a>
+</div>
+
+</body>
+</html>

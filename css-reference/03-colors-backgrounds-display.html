@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Reference: Colors, Backgrounds & Display</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .tag-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 15px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+        .do-box { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .dont-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .why-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background: #264de4; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<h1>🎨 CSS Reference: Colors, Backgrounds & Display</h1>
+
+<div class="nav-links">
+    <a href="02-box-model-typography.html">← Box Model</a>
+    <a href="04-flexbox.html">Flexbox →</a>
+</div>
+
+<!-- ============================================================ -->
+<h2>Color Formats</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <p>CSS supports multiple ways to specify colors. They all do the same thing — pick whichever you prefer:</p>
+
+    <div class="code-block"><span class="comment">/* ===== NAMED COLORS ===== */</span>
+<span class="comment">/* 140+ built-in color names */</span>
+color: red;
+color: navy;
+color: coral;
+color: tomato;
+color: steelblue;
+color: rebeccapurple;
+background: transparent;     <span class="comment">/* no color (default for backgrounds) */</span>
+
+<span class="comment">/* ===== HEX COLORS (most common) ===== */</span>
+<span class="comment">/* #RRGGBB — two hex digits each for Red, Green, Blue */</span>
+color: #ff0000;   <span class="comment">/* pure red */</span>
+color: #00ff00;   <span class="comment">/* pure green */</span>
+color: #0000ff;   <span class="comment">/* pure blue */</span>
+color: #333333;   <span class="comment">/* dark gray */</span>
+color: #f5f5f5;   <span class="comment">/* very light gray */</span>
+
+<span class="comment">/* Shorthand: #RGB when digits repeat */</span>
+color: #333;      <span class="comment">/* same as #333333 */</span>
+color: #f00;      <span class="comment">/* same as #ff0000 */</span>
+
+<span class="comment">/* HEX with alpha (transparency) */</span>
+color: #ff000080; <span class="comment">/* 50% transparent red */</span>
+
+<span class="comment">/* ===== RGB / RGBA ===== */</span>
+<span class="comment">/* rgb(red, green, blue) — values 0-255 */</span>
+color: rgb(255, 0, 0);       <span class="comment">/* red */</span>
+color: rgb(51, 51, 51);      <span class="comment">/* dark gray */</span>
+
+<span class="comment">/* rgba — with alpha transparency (0 = invisible, 1 = fully opaque) */</span>
+color: rgba(0, 0, 0, 0.5);   <span class="comment">/* 50% transparent black */</span>
+background: rgba(255, 255, 255, 0.9);  <span class="comment">/* slightly transparent white */</span>
+
+<span class="comment">/* ===== HSL / HSLA (more intuitive) ===== */</span>
+<span class="comment">/* hsl(hue, saturation, lightness) */</span>
+<span class="comment">/* Hue: 0-360 (color wheel), Sat: 0-100%, Light: 0-100% */</span>
+color: hsl(0, 100%, 50%);    <span class="comment">/* pure red */</span>
+color: hsl(120, 100%, 50%);  <span class="comment">/* pure green */</span>
+color: hsl(240, 100%, 50%);  <span class="comment">/* pure blue */</span>
+color: hsl(210, 70%, 45%);   <span class="comment">/* nice blue */</span>
+
+<span class="comment">/* hsla — with transparency */</span>
+background: hsla(210, 70%, 45%, 0.3);  <span class="comment">/* transparent blue */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">Color formats — all producing similar blues:</div>
+        <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+            <div style="background: steelblue; color: white; padding: 10px; border-radius: 4px; text-align: center; min-width: 120px;">steelblue</div>
+            <div style="background: #4682b4; color: white; padding: 10px; border-radius: 4px; text-align: center; min-width: 120px;">#4682b4</div>
+            <div style="background: rgb(70,130,180); color: white; padding: 10px; border-radius: 4px; text-align: center; min-width: 120px;">rgb(70,130,180)</div>
+            <div style="background: hsl(207,44%,49%); color: white; padding: 10px; border-radius: 4px; text-align: center; min-width: 120px;">hsl(207,44%,49%)</div>
+        </div>
+    </div>
+
+    <div class="rendered">
+        <div class="rendered-label">The HSL color wheel — hue values:</div>
+        <div style="display: flex; gap: 3px; flex-wrap: wrap;">
+            <div style="background: hsl(0,80%,55%); padding: 8px 12px; color: white; border-radius: 4px;">0° Red</div>
+            <div style="background: hsl(30,80%,55%); padding: 8px 12px; color: white; border-radius: 4px;">30° Orange</div>
+            <div style="background: hsl(60,80%,50%); padding: 8px 12px; color: #333; border-radius: 4px;">60° Yellow</div>
+            <div style="background: hsl(120,60%,45%); padding: 8px 12px; color: white; border-radius: 4px;">120° Green</div>
+            <div style="background: hsl(180,60%,45%); padding: 8px 12px; color: white; border-radius: 4px;">180° Cyan</div>
+            <div style="background: hsl(240,70%,55%); padding: 8px 12px; color: white; border-radius: 4px;">240° Blue</div>
+            <div style="background: hsl(280,60%,55%); padding: 8px 12px; color: white; border-radius: 4px;">280° Purple</div>
+            <div style="background: hsl(330,70%,55%); padding: 8px 12px; color: white; border-radius: 4px;">330° Pink</div>
+        </div>
+    </div>
+
+    <div class="why-box">💡 <strong>Which color format to use?</strong>
+        <br>• <strong>Hex (#264de4)</strong> — most widely used, compact, easy to copy from design tools
+        <br>• <strong>rgba()</strong> — when you need transparency
+        <br>• <strong>HSL</strong> — easiest to adjust by hand (change hue, lighten/darken)
+        <br>• <strong>Named colors</strong> — for quick prototyping and learning
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Background Properties</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>background-color</h3>
+    <div class="code-block">.box { background-color: #f8f9fa; }
+.overlay { background-color: rgba(0, 0, 0, 0.5); }</div>
+</div>
+
+<div class="tag-card">
+    <h3>background-image</h3>
+    <div class="code-block"><span class="comment">/* Image background */</span>
+.hero {
+    background-image: url('images/hero.jpg');
+    background-size: cover;        <span class="comment">/* fill entire area */</span>
+    background-position: center;   <span class="comment">/* center the image */</span>
+    background-repeat: no-repeat;  <span class="comment">/* don't tile */</span>
+}
+
+<span class="comment">/* Shorthand */</span>
+.hero {
+    background: url('images/hero.jpg') center/cover no-repeat;
+}
+
+<span class="comment">/* Multiple backgrounds */</span>
+.fancy {
+    background:
+        url('overlay.png') center/cover,
+        linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7)),
+        url('photo.jpg') center/cover;
+}</div>
+
+    <table>
+        <tr><th>Property</th><th>Values</th><th>What it does</th></tr>
+        <tr><td><code>background-size</code></td><td><code>cover</code>, <code>contain</code>, <code>100px 200px</code></td><td><code>cover</code> fills area (may crop), <code>contain</code> fits inside (may leave gaps)</td></tr>
+        <tr><td><code>background-position</code></td><td><code>center</code>, <code>top left</code>, <code>50% 30%</code></td><td>Where the image is positioned</td></tr>
+        <tr><td><code>background-repeat</code></td><td><code>no-repeat</code>, <code>repeat</code>, <code>repeat-x</code></td><td>Whether the image tiles</td></tr>
+        <tr><td><code>background-attachment</code></td><td><code>scroll</code>, <code>fixed</code></td><td><code>fixed</code> = parallax-like effect (image stays still when scrolling)</td></tr>
+    </table>
+</div>
+
+<div class="tag-card">
+    <h3>CSS Gradients</h3>
+    <div class="code-block"><span class="comment">/* Linear gradient (most common) */</span>
+.box { background: linear-gradient(to right, #264de4, #e44d26); }
+.box { background: linear-gradient(to bottom, #f8f9fa, #dee2e6); }
+.box { background: linear-gradient(135deg, #667eea, #764ba2); }
+
+<span class="comment">/* Multiple color stops */</span>
+.rainbow {
+    background: linear-gradient(
+        to right,
+        red, orange, yellow, green, blue, indigo, violet
+    );
+}
+
+<span class="comment">/* Radial gradient (circular) */</span>
+.spotlight { background: radial-gradient(circle, #fff, #264de4); }
+
+<span class="comment">/* Practical gradients */</span>
+.subtle-bg {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+}
+
+.button-gradient {
+    background: linear-gradient(to bottom, #4facfe, #00f2fe);
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Gradient examples:</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <div style="background: linear-gradient(to right, #264de4, #e44d26); color: white; padding: 15px; border-radius: 8px; width: 200px; text-align: center;">Linear (left to right)</div>
+            <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 15px; border-radius: 8px; width: 200px; text-align: center;">Linear (135 degrees)</div>
+            <div style="background: radial-gradient(circle, #ffffff, #264de4); color: white; padding: 15px; border-radius: 8px; width: 200px; text-align: center;">Radial</div>
+        </div>
+        <div style="background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet); padding: 15px; border-radius: 8px; margin-top: 10px; text-align: center; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Rainbow gradient</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>The <code>display</code> Property</h2>
+<!-- ============================================================ -->
+
+<p>The most fundamental layout property. It controls how an element behaves in the page flow.</p>
+
+<div class="tag-card">
+    <h3>display: block</h3>
+    <p>Takes up the <strong>full width</strong> available. Starts on a <strong>new line</strong>. You CAN set width/height.</p>
+    <div class="code-block"><span class="comment">/* Block elements by default: div, p, h1-h6, section, article, li, form */</span>
+div {
+    display: block;   <span class="comment">/* already the default */</span>
+    width: 300px;     <span class="comment">/* you CAN control width */</span>
+    margin: 0 auto;   <span class="comment">/* you CAN center it */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Block elements:</div>
+        <div style="background: #bbdefb; padding: 10px; margin: 5px 0; border: 1px solid #1976d2;">Block: I take the full width</div>
+        <div style="background: #c8e6c9; padding: 10px; margin: 5px 0; border: 1px solid #388e3c;">Block: I start on a new line</div>
+        <div style="background: #ffe082; padding: 10px; margin: 5px 0; border: 1px solid #f9a825; width: 200px;">Block: width: 200px</div>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>display: inline</h3>
+    <p>Only takes up as much width as needed. Does <strong>NOT</strong> start on a new line. You <strong>CANNOT</strong> set width or height. Vertical margin/padding has no effect on layout.</p>
+    <div class="code-block"><span class="comment">/* Inline elements by default: span, a, strong, em, img, code */</span>
+span {
+    display: inline;
+    <span class="comment">/* width: 200px;    — has NO effect! */</span>
+    <span class="comment">/* height: 100px;   — has NO effect! */</span>
+    <span class="comment">/* margin-top: 20px; — has NO effect! */</span>
+    padding: 5px;    <span class="comment">/* horizontal padding works, vertical doesn't affect flow */</span>
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Inline elements:</div>
+        <p>This has <span style="background: #bbdefb; padding: 2px 6px; border: 1px solid #1976d2;">inline span</span> and <span style="background: #c8e6c9; padding: 2px 6px; border: 1px solid #388e3c;">another inline span</span> flowing with the text.</p>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>display: inline-block (Best of Both)</h3>
+    <p>Flows inline (doesn't break to new line), BUT you CAN set width and height.</p>
+    <div class="code-block"><span class="comment">/* Perfect for nav links, tags, buttons sitting side by side */</span>
+.tag {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #e0e0e0;
+    border-radius: 20px;
+    margin: 3px;
+}
+
+.nav-link {
+    display: inline-block;
+    width: 120px;
+    padding: 10px;
+    text-align: center;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Inline-block elements:</div>
+        <span style="display: inline-block; background: #e0e0e0; padding: 5px 12px; border-radius: 20px; margin: 3px;">HTML</span>
+        <span style="display: inline-block; background: #e0e0e0; padding: 5px 12px; border-radius: 20px; margin: 3px;">CSS</span>
+        <span style="display: inline-block; background: #e0e0e0; padding: 5px 12px; border-radius: 20px; margin: 3px;">JavaScript</span>
+        <span style="display: inline-block; background: #e0e0e0; padding: 5px 12px; border-radius: 20px; margin: 3px;">React</span>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>display: none vs visibility: hidden</h3>
+    <div class="code-block"><span class="comment">/* display: none — REMOVES the element from the page entirely */</span>
+.hidden { display: none; }
+<span class="comment">/* Takes up NO space. Screen readers ignore it. */</span>
+
+<span class="comment">/* visibility: hidden — HIDES but keeps the space */</span>
+.invisible { visibility: hidden; }
+<span class="comment">/* Still takes up space. Just invisible. */</span>
+
+<span class="comment">/* opacity: 0 — transparent but still interactive */</span>
+.transparent { opacity: 0; }
+<span class="comment">/* Takes up space AND can still be clicked! */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">Hiding comparison:</div>
+        <div style="display: flex; gap: 10px;">
+            <div style="background: #bbdefb; padding: 10px; border: 1px solid #1976d2;">Visible</div>
+            <div style="visibility: hidden; background: #ffcdd2; padding: 10px; border: 1px solid #e53935;">visibility: hidden (invisible but space is kept →)</div>
+            <div style="background: #c8e6c9; padding: 10px; border: 1px solid #388e3c;">After hidden element</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Positioning</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>position: static (default)</h3>
+    <div class="code-block"><span class="comment">/* Default — element flows normally in the document */</span>
+.box { position: static; }
+<span class="comment">/* top, right, bottom, left have NO effect */</span></div>
+</div>
+
+<div class="tag-card">
+    <h3>position: relative</h3>
+    <p>Element stays in the normal flow, but you can nudge it from its original position:</p>
+    <div class="code-block">.badge {
+    position: relative;
+    top: -10px;     <span class="comment">/* moves UP 10px from where it normally would be */</span>
+    left: 5px;      <span class="comment">/* moves RIGHT 5px from where it normally would be */</span>
+}
+<span class="comment">/* The space it originally occupied is PRESERVED */</span>
+<span class="comment">/* Most commonly used as a reference point for absolute children */</span></div>
+</div>
+
+<div class="tag-card">
+    <h3>position: absolute</h3>
+    <p>Removed from normal flow. Positioned relative to the nearest positioned ancestor:</p>
+    <div class="code-block"><span class="comment">/* The parent MUST have position: relative (or another non-static position) */</span>
+.parent {
+    position: relative;   <span class="comment">/* creates the reference point */</span>
+}
+
+.tooltip {
+    position: absolute;
+    top: 100%;     <span class="comment">/* below the parent */</span>
+    left: 0;       <span class="comment">/* aligned to parent's left edge */</span>
+    width: 200px;
+}
+
+<span class="comment">/* Common pattern: badge on a card */</span>
+.card { position: relative; }
+.card .badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    text-align: center;
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Absolute positioning — badge on a card:</div>
+        <div style="position: relative; background: white; border: 2px solid #264de4; border-radius: 8px; padding: 20px; width: 200px; margin: 15px;">
+            <div style="position: absolute; top: -10px; right: -10px; background: #e53935; color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: bold;">3</div>
+            <strong>Notifications</strong>
+            <p style="font-size: 0.9em; color: #666;">You have new messages</p>
+        </div>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>position: fixed</h3>
+    <p>Positioned relative to the <strong>viewport</strong> (browser window). Stays in place when scrolling:</p>
+    <div class="code-block"><span class="comment">/* Sticky navigation bar */</span>
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+<span class="comment">/* IMPORTANT: Add padding-top to body equal to navbar height
+   so content isn't hidden behind it */</span>
+body { padding-top: 60px; }
+
+<span class="comment">/* Back to top button */</span>
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}</div>
+</div>
+
+<div class="tag-card">
+    <h3>position: sticky</h3>
+    <p>Hybrid of relative and fixed. Scrolls normally until it reaches a threshold, then "sticks":</p>
+    <div class="code-block"><span class="comment">/* Table headers that stick when scrolling */</span>
+thead th {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+<span class="comment">/* Sidebar that sticks to top of viewport */</span>
+.sidebar {
+    position: sticky;
+    top: 20px;  <span class="comment">/* sticks 20px from top of viewport */</span>
+}</div>
+    <div class="do-box">✅ <code>position: sticky</code> is great for section headers, table headers, and sidebar navigation.</div>
+</div>
+
+<div class="tag-card">
+    <h3>z-index (Stacking Order)</h3>
+    <p>Controls which positioned element appears on top when they overlap:</p>
+    <div class="code-block"><span class="comment">/* z-index ONLY works on positioned elements
+   (relative, absolute, fixed, sticky) */</span>
+
+.dropdown { z-index: 100; }    <span class="comment">/* above content */</span>
+.modal-overlay { z-index: 900; }  <span class="comment">/* above almost everything */</span>
+.modal { z-index: 1000; }      <span class="comment">/* above the overlay */</span>
+.tooltip { z-index: 1100; }    <span class="comment">/* above modals */</span></div>
+
+    <div class="why-box">💡 <strong>Tip:</strong> Use consistent z-index values across your site. A common scale:
+        <br>• Content: 1-10
+        <br>• Dropdowns: 100
+        <br>• Sticky elements: 500
+        <br>• Modals/Overlays: 900-1000
+        <br>• Tooltips: 1100
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Opacity and Box Shadow</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <h3>opacity</h3>
+    <div class="code-block"><span class="comment">/* 0 = fully transparent, 1 = fully opaque */</span>
+.faded { opacity: 0.5; }   <span class="comment">/* 50% transparent */</span>
+
+<span class="comment">/* Hover effect */</span>
+.card { opacity: 0.8; }
+.card:hover { opacity: 1; }
+
+<span class="comment">/* NOTE: opacity affects the ENTIRE element AND its children */</span>
+<span class="comment">/* For transparent backgrounds only, use rgba() or hsla() instead */</span></div>
+
+    <div class="rendered">
+        <div class="rendered-label">Opacity levels:</div>
+        <div style="display: flex; gap: 10px;">
+            <div style="background: #264de4; color: white; padding: 15px; border-radius: 4px; opacity: 1;">1.0</div>
+            <div style="background: #264de4; color: white; padding: 15px; border-radius: 4px; opacity: 0.75;">0.75</div>
+            <div style="background: #264de4; color: white; padding: 15px; border-radius: 4px; opacity: 0.5;">0.5</div>
+            <div style="background: #264de4; color: white; padding: 15px; border-radius: 4px; opacity: 0.25;">0.25</div>
+        </div>
+    </div>
+</div>
+
+<div class="tag-card">
+    <h3>box-shadow</h3>
+    <div class="code-block"><span class="comment">/* box-shadow: offset-x offset-y blur-radius spread-radius color */</span>
+
+<span class="comment">/* Subtle shadow (most common) */</span>
+.card { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+
+<span class="comment">/* Medium shadow */</span>
+.card { box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); }
+
+<span class="comment">/* Large shadow (elevated feel) */</span>
+.modal { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+
+<span class="comment">/* Hover effect — lift up */</span>
+.card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+<span class="comment">/* Colored shadow */</span>
+.button { box-shadow: 0 4px 12px rgba(38, 77, 228, 0.4); }
+
+<span class="comment">/* Inner shadow (inset) */</span>
+.pressed { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); }
+
+<span class="comment">/* Multiple shadows */</span>
+.deep {
+    box-shadow:
+        0 1px 3px rgba(0,0,0,0.12),
+        0 4px 8px rgba(0,0,0,0.08);
+}</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Box shadow examples:</div>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; padding: 20px;">
+            <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 130px; text-align: center;">Subtle</div>
+            <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 130px; text-align: center;">Medium</div>
+            <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); width: 130px; text-align: center;">Large</div>
+            <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(38,77,228,0.4); width: 130px; text-align: center;">Colored</div>
+            <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.2); width: 130px; text-align: center;">Inset</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Display Property Summary</h2>
+<!-- ============================================================ -->
+
+<div class="tag-card">
+    <table>
+        <tr><th>Value</th><th>Behavior</th><th>Set width/height?</th><th>Common use</th></tr>
+        <tr><td><code>block</code></td><td>Full width, new line</td><td>Yes</td><td>Sections, divs, paragraphs</td></tr>
+        <tr><td><code>inline</code></td><td>Flows with text</td><td>No</td><td>Links, spans, emphasis</td></tr>
+        <tr><td><code>inline-block</code></td><td>Flows with text</td><td>Yes</td><td>Buttons, tags, nav items</td></tr>
+        <tr><td><code>flex</code></td><td>Flex container</td><td>Yes</td><td>Layouts (next lesson!)</td></tr>
+        <tr><td><code>grid</code></td><td>Grid container</td><td>Yes</td><td>Complex layouts (lesson 5!)</td></tr>
+        <tr><td><code>none</code></td><td>Removed from page</td><td>N/A</td><td>Show/hide elements</td></tr>
+    </table>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="02-box-model-typography.html">← Box Model & Typography</a>
+    <strong>Next up:</strong> <a href="04-flexbox.html">Flexbox Layout →</a>
+</div>
+
+</body>
+</html>

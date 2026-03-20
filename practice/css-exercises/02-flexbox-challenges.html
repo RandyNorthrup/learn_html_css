@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Practice: Flexbox Challenges</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #264de4; border-bottom: 3px solid #264de4; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #264de4; padding-left: 12px; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 10px; }
+        .exercise { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9em; margin: 10px 0; white-space: pre; }
+        .comment { color: #6a9955; }
+        .goal { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+        .solution-toggle { background: #264de4; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin: 10px 0; font-size: 0.95em; }
+        .solution { display: none; background: #e8f4f8; border: 1px solid #bee5eb; border-radius: 8px; padding: 20px; margin: 10px 0; }
+        .nav-links { background: #e8f4f8; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+        .nav-links a { color: #0066cc; margin-right: 15px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #264de4; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 5px 0; padding-left: 30px; position: relative; }
+        .checklist li::before { content: "☐"; position: absolute; left: 0; font-size: 1.2em; }
+        .difficulty { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.85em; font-weight: bold; margin-bottom: 10px; }
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+        .rendered { background: white; border: 2px dashed #007bff; padding: 20px; border-radius: 6px; margin: 10px 0; }
+        .rendered-label { font-size: 0.8em; color: #007bff; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+    </style>
+    <script>
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+
+<h1>💪 CSS Practice: Flexbox Challenges</h1>
+
+<div class="nav-links">
+    <a href="01-style-a-card.html">← Card Exercise</a>
+    <a href="03-grid-challenges.html">Next: Grid Challenges →</a>
+</div>
+
+<p>Flexbox is the most important CSS layout tool. Master it by completing these challenges. For each one, create the HTML and CSS from scratch. Reference: <a href="../../css-reference/04-flexbox.html">Flexbox Reference</a></p>
+
+<!-- ============================================================ -->
+<h2>Challenge 1: Center Everything</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Center a box both horizontally and vertically in the viewport.</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Target (imagine this filling the whole screen):</div>
+        <div style="display: flex; justify-content: center; align-items: center; height: 200px; background: #f0f0f0; border-radius: 8px;">
+            <div style="background: #264de4; color: white; padding: 30px 50px; border-radius: 12px; font-size: 1.2em; font-weight: bold;">I'm Centered!</div>
+        </div>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>A full-screen container (<code>height: 100vh</code>)</li>
+        <li>A box perfectly centered both ways</li>
+        <li>Use only 3 Flexbox properties on the container</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol1')">Show Solution</button>
+    <div class="solution" id="sol1">
+        <div class="code-block"><span class="comment">/* HTML: */</span>
+&lt;div class="center-container"&gt;
+    &lt;div class="center-box"&gt;I'm Centered!&lt;/div&gt;
+&lt;/div&gt;
+
+<span class="comment">/* CSS: */</span>
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.center-box {
+    background: #264de4;
+    color: white;
+    padding: 30px 50px;
+    border-radius: 12px;
+    font-size: 1.2em;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Challenge 2: Navigation Bar</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty easy">EASY</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a horizontal navigation bar with logo on the left and links on the right.</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Target:</div>
+        <nav style="display: flex; justify-content: space-between; align-items: center; background: #2c3e50; padding: 15px 20px; border-radius: 8px;">
+            <div style="color: white; font-size: 1.3em; font-weight: bold;">MyBrand</div>
+            <div style="display: flex; gap: 25px;">
+                <a href="#" style="color: #ccc; text-decoration: none;">Home</a>
+                <a href="#" style="color: #ccc; text-decoration: none;">About</a>
+                <a href="#" style="color: #ccc; text-decoration: none;">Services</a>
+                <a href="#" style="color: white; text-decoration: none; font-weight: bold;">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Logo text on the far left</li>
+        <li>Nav links on the far right</li>
+        <li>Links are horizontal with even spacing</li>
+        <li>Everything vertically centered</li>
+        <li>Dark background with light text</li>
+    </ul>
+
+    <div class="hint">💡 <strong>Key pattern:</strong> <code>justify-content: space-between</code> pushes the first and last items to opposite edges.</div>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol2')">Show Solution</button>
+    <div class="solution" id="sol2">
+        <div class="code-block"><span class="comment">/* HTML: */</span>
+&lt;nav class="navbar"&gt;
+    &lt;div class="logo"&gt;MyBrand&lt;/div&gt;
+    &lt;ul class="nav-links"&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Services&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#" class="active"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+<span class="comment">/* CSS: */</span>
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2c3e50;
+    padding: 15px 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Challenge 3: Holy Grail Layout</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build the "Holy Grail" layout: header, footer, and a 3-column main area.</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Target layout:</div>
+        <div style="display: flex; flex-direction: column; min-height: 300px; border: 2px solid #dee2e6; border-radius: 8px; overflow: hidden;">
+            <header style="background: #264de4; color: white; padding: 15px; text-align: center; font-weight: bold;">Header</header>
+            <div style="display: flex; flex: 1;">
+                <aside style="background: #f0f0f0; width: 150px; padding: 15px; text-align: center;">Sidebar</aside>
+                <main style="flex: 1; padding: 15px; background: white;">Main Content Area<br><small style="color: #999;">This area should grow to fill available space.</small></main>
+                <aside style="background: #f0f0f0; width: 150px; padding: 15px; text-align: center;">Ads</aside>
+            </div>
+            <footer style="background: #2c3e50; color: white; padding: 15px; text-align: center;">Footer</footer>
+        </div>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>Overall page: <code>flex-direction: column</code>, <code>min-height: 100vh</code></li>
+        <li>Middle row: <code>display: flex</code> with <code>flex: 1</code> (fills remaining space)</li>
+        <li>Left sidebar: fixed 200px width</li>
+        <li>Main content: <code>flex: 1</code> (takes remaining space)</li>
+        <li>Right sidebar: fixed 200px width</li>
+        <li>Footer sticks to the bottom</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol3')">Show Solution</button>
+    <div class="solution" id="sol3">
+        <div class="code-block"><span class="comment">/* HTML: */</span>
+&lt;div class="page"&gt;
+    &lt;header class="page-header"&gt;Header&lt;/header&gt;
+    &lt;div class="page-body"&gt;
+        &lt;aside class="sidebar"&gt;Sidebar&lt;/aside&gt;
+        &lt;main class="content"&gt;Main Content&lt;/main&gt;
+        &lt;aside class="sidebar sidebar-right"&gt;Ads&lt;/aside&gt;
+    &lt;/div&gt;
+    &lt;footer class="page-footer"&gt;Footer&lt;/footer&gt;
+&lt;/div&gt;
+
+<span class="comment">/* CSS: */</span>
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.page-header {
+    background: #264de4;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.page-body {
+    display: flex;
+    flex: 1;   <span class="comment">/* grow to fill remaining vertical space */</span>
+}
+
+.sidebar {
+    width: 200px;
+    background: #f0f0f0;
+    padding: 20px;
+}
+
+.content {
+    flex: 1;   <span class="comment">/* grow to fill remaining horizontal space */</span>
+    padding: 20px;
+}
+
+.page-footer {
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Challenge 4: Pricing Cards</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a pricing comparison section with 3 cards.</div>
+
+    <div class="rendered">
+        <div class="rendered-label">Target:</div>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <div style="background: white; border: 2px solid #dee2e6; border-radius: 12px; padding: 30px; text-align: center; width: 220px;">
+                <h3 style="color: #666; margin-bottom: 15px;">Basic</h3>
+                <div style="font-size: 2.5em; font-weight: bold; color: #264de4;">$9</div>
+                <div style="color: #999; margin-bottom: 20px;">/month</div>
+                <ul style="list-style: none; padding: 0; margin-bottom: 20px; text-align: left;">
+                    <li style="padding: 5px 0; border-bottom: 1px solid #f0f0f0;">✓ 5 Projects</li>
+                    <li style="padding: 5px 0; border-bottom: 1px solid #f0f0f0;">✓ 1GB Storage</li>
+                    <li style="padding: 5px 0; color: #ccc;">✗ Priority Support</li>
+                </ul>
+                <a href="#" style="display: block; padding: 10px; background: white; border: 2px solid #264de4; color: #264de4; border-radius: 6px; text-decoration: none; font-weight: bold;">Choose Plan</a>
+            </div>
+            <div style="background: #264de4; border: 2px solid #264de4; border-radius: 12px; padding: 30px; text-align: center; width: 220px; color: white; transform: scale(1.05);">
+                <h3 style="margin-bottom: 15px;">Pro</h3>
+                <div style="font-size: 2.5em; font-weight: bold;">$29</div>
+                <div style="opacity: 0.8; margin-bottom: 20px;">/month</div>
+                <ul style="list-style: none; padding: 0; margin-bottom: 20px; text-align: left;">
+                    <li style="padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.2);">✓ Unlimited Projects</li>
+                    <li style="padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.2);">✓ 50GB Storage</li>
+                    <li style="padding: 5px 0;">✓ Priority Support</li>
+                </ul>
+                <a href="#" style="display: block; padding: 10px; background: white; color: #264de4; border-radius: 6px; text-decoration: none; font-weight: bold;">Choose Plan</a>
+            </div>
+            <div style="background: white; border: 2px solid #dee2e6; border-radius: 12px; padding: 30px; text-align: center; width: 220px;">
+                <h3 style="color: #666; margin-bottom: 15px;">Enterprise</h3>
+                <div style="font-size: 2.5em; font-weight: bold; color: #264de4;">$99</div>
+                <div style="color: #999; margin-bottom: 20px;">/month</div>
+                <ul style="list-style: none; padding: 0; margin-bottom: 20px; text-align: left;">
+                    <li style="padding: 5px 0; border-bottom: 1px solid #f0f0f0;">✓ Unlimited Everything</li>
+                    <li style="padding: 5px 0; border-bottom: 1px solid #f0f0f0;">✓ 500GB Storage</li>
+                    <li style="padding: 5px 0;">✓ Dedicated Support</li>
+                </ul>
+                <a href="#" style="display: block; padding: 10px; background: white; border: 2px solid #264de4; color: #264de4; border-radius: 6px; text-decoration: none; font-weight: bold;">Choose Plan</a>
+            </div>
+        </div>
+    </div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>3 cards side by side with Flexbox (<code>justify-content: center</code>)</li>
+        <li>Middle "Pro" card is highlighted (different background, slightly larger with <code>transform: scale(1.05)</code>)</li>
+        <li>Each card: plan name, price, feature list, CTA button</li>
+        <li>Feature list has no bullets (<code>list-style: none</code>)</li>
+        <li>Cards wrap on small screens (<code>flex-wrap: wrap</code>)</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol4')">Show Solution</button>
+    <div class="solution" id="sol4">
+        <div class="code-block"><span class="comment">/* HTML structure: */</span>
+&lt;div class="pricing"&gt;
+    &lt;div class="price-card"&gt;
+        &lt;h3&gt;Basic&lt;/h3&gt;
+        &lt;div class="price"&gt;$9&lt;/div&gt;
+        &lt;div class="period"&gt;/month&lt;/div&gt;
+        &lt;ul class="features"&gt;
+            &lt;li&gt;✓ 5 Projects&lt;/li&gt;
+            &lt;li&gt;✓ 1GB Storage&lt;/li&gt;
+            &lt;li class="disabled"&gt;✗ Priority Support&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;a href="#" class="cta"&gt;Choose Plan&lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;div class="price-card price-card--featured"&gt;
+        &lt;h3&gt;Pro&lt;/h3&gt;
+        <span class="comment">&lt;!-- ... same structure ... --&gt;</span>
+    &lt;/div&gt;
+
+    &lt;div class="price-card"&gt;
+        <span class="comment">&lt;!-- ... Enterprise ... --&gt;</span>
+    &lt;/div&gt;
+&lt;/div&gt;
+
+<span class="comment">/* CSS: */</span>
+.pricing {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 40px 20px;
+}
+
+.price-card {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+}
+
+.price-card--featured {
+    background: #264de4;
+    color: white;
+    border-color: #264de4;
+    transform: scale(1.05);
+}
+
+.price {
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+.features {
+    list-style: none;
+    padding: 0;
+    flex: 1;
+    text-align: left;
+}
+
+.features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.price-card--featured .features li {
+    border-color: rgba(255,255,255,0.2);
+}
+
+.features .disabled {
+    color: #ccc;
+}
+
+.cta {
+    display: block;
+    padding: 12px;
+    border: 2px solid #264de4;
+    color: #264de4;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.price-card--featured .cta {
+    background: white;
+}</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<h2>Challenge 5: Footer with Multiple Columns</h2>
+<!-- ============================================================ -->
+
+<div class="exercise">
+    <span class="difficulty medium">MEDIUM</span>
+    <div class="goal">🎯 <strong>Goal:</strong> Build a multi-column website footer.</div>
+
+    <h3>Requirements:</h3>
+    <ul class="checklist">
+        <li>4 columns side by side: Company, Products, Resources, Social</li>
+        <li>Each column has a heading and a vertical list of links</li>
+        <li>Bottom row: copyright text on left, "Back to top" on right</li>
+        <li>Use <code>flex-wrap: wrap</code> so columns stack on mobile</li>
+        <li>Dark background with light text</li>
+    </ul>
+
+    <button class="solution-toggle" onclick="toggleSolution('sol5')">Show Solution</button>
+    <div class="solution" id="sol5">
+        <div class="code-block"><span class="comment">/* HTML: */</span>
+&lt;footer class="site-footer"&gt;
+    &lt;div class="footer-columns"&gt;
+        &lt;div class="footer-col"&gt;
+            &lt;h4&gt;Company&lt;/h4&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Careers&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+        <span class="comment">&lt;!-- Repeat for Products, Resources, Social --&gt;</span>
+    &lt;/div&gt;
+    &lt;div class="footer-bottom"&gt;
+        &lt;p&gt;&amp;copy; 2025 MyBrand&lt;/p&gt;
+        &lt;a href="#"&gt;Back to top &amp;uarr;&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/footer&gt;
+
+<span class="comment">/* CSS: */</span>
+.site-footer {
+    background: #1a1a2e;
+    color: #ccc;
+    padding: 40px 20px 20px;
+}
+
+.footer-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto 30px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col li {
+    margin-bottom: 8px;
+}
+
+.footer-col a {
+    color: #999;
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-bottom a {
+    color: #999;
+    text-decoration: none;
+}</div>
+    </div>
+</div>
+
+<br>
+<div class="nav-links">
+    <a href="01-style-a-card.html">← Card Exercise</a>
+    <a href="03-grid-challenges.html">Next: Grid Challenges →</a>
+</div>
+
+</body>
+</html>
