@@ -91,3 +91,9 @@ Build a complete multi-page responsive website from scratch:
 
 ### Week 9+: Final Project
 11. Build the final project using everything you've learned!
+
+## Support this project
+
+If this project saves you time, you can
+[buy me a coffee](https://www.paypal.com/donate/?hosted_button_id=Q9VC7B42R7K82)
+via PayPal. Thank you!
